@@ -370,6 +370,33 @@ var TRANSLATIONS = {
 		cc_di_p: "opticore-dependency-inject ships SContainer, a minimal container with singleton/transient scopes. Register factories once, then resolve fully-wired instances anywhere in your app  the container builds the graph so your use cases never call new on their own dependencies.",
 		cc_legacy_b: "Looking for an @opticore/core package? ",
 		cc_legacy: "There isn't one, on purpose. An early opticore-core-module package still exists but is superseded by the combination shown on this page and should not be used in new projects.",
+		cc_entities_ex_fields: "private fields  nothing outside the class can mutate them directly, so every invariant the entity enforces stays true for its whole lifetime.",
+		cc_entities_ex_ctor: "the only way to build an instance; it runs validate() immediately, so an invalid InvoiceEntity can never exist even for a moment.",
+		cc_entities_ex_getters: "public read-only accessors  callers can read id and amount, but there is no set id()/set amount(), so they cannot overwrite them from outside.",
+		cc_entities_ex_touch: "the only public method allowed to mutate state. Naming it after a real business action (instead of a generic setAmount()) keeps every mutation explicit and searchable.",
+		cc_entities_ex_validate: "a private invariant check, only ever called from the constructor. It throws immediately if id is empty or amount is negative, so the object can never be constructed in a broken state.",
+		cc_uc_ex_port: "the port (an interface) this use case depends on, imported from application/ports  never from a concrete class, so the use case has no idea which adapter is really behind it.",
+		cc_uc_ex_ctor: "constructor injection. The use case only knows the repository through its interface type; which concrete adapter gets passed in (Postgres, in-memory, a mock in tests) is decided elsewhere, in the DI container.",
+		cc_uc_ex_methods: "each method fetches domain entities through the port, then immediately maps them  entities never leak past the use case boundary and reach the HTTP layer directly.",
+		cc_uc_ex_mapper: "converts internal InvoiceEntity objects into InvoiceResponseDto, the only shape allowed to travel further out toward a controller or an HTTP response.",
+		cc_ports_ex_iface: "the port itself: a contract with zero implementation, declared under application/ports/repositories so the application layer can depend on it without knowing about Postgres, Mongo, or anything else.",
+		cc_ports_ex_methods: "method signatures that only ever mention domain types (InvoiceEntity), never a raw database row  the contract hides persistence details from whoever consumes it.",
+		cc_ports_ex_impl: "marks this class as the adapter for the port above. The compiler enforces that every method of IInvoiceRepository is actually implemented here.",
+		cc_ports_ex_ctor: "the only dependency injected into the adapter is the low-level connection (Sql), not another repository or use case  adapters sit at the outermost layer.",
+		cc_ports_ex_query: "opticore-postgres's fluent query builder: chain conditions, then call execute()/first() against the injected connection to actually run the SQL.",
+		cc_ports_ex_map: "raw database rows are converted back into domain entities before leaving the adapter, so the rest of the application never has to reason about a row's shape.",
+		cc_routing_ex_factory: "builds a typed route table bound to one controller, instead of chaining app.get()/app.post() calls by hand across the codebase.",
+		cc_routing_ex_fields: "each route is declared, not imperative: path is the URL pattern, method the HTTP verb, middlewares an array of functions to run first, and handler the function that answers the request.",
+		cc_routing_ex_ctx: "every handler receives a single ctx object exposing .req/.res, instead of the usual Express (req, res, next) signature.",
+		cc_routing_ex_type: "the return type of a router-factory function; it lets OpticoreRoutingFactory type-check the whole route array at compile time.",
+		cc_routing_ex_feature: "the shape every feature router must export so OpticoreRegisterRouter can aggregate all of them into one Express router before the app boots.",
+		cc_di_ex_lang: "the first argument to SContainer is a language code, used only to localize the container's own internal error messages (like a circular-dependency report)  it has nothing to do with your business logic.",
+		cc_di_ex_key: "the string identifier used to register and later resolve() a dependency. It must be unique within the container; think of it as the dependency's name.",
+		cc_di_ex_factory: "a function that builds the instance. It runs lazily  only when the dependency is first resolved  which is why it can safely close over sql or call c.resolve(...) to pull in another registered dependency.",
+		cc_di_ex_scope: "controls the instance's lifetime. \"singleton\" means the same instance is reused for every resolve() call; a \"transient\" scope (not shown here) would build a brand-new instance each time.",
+		cc_di_ex_resolve: "the ContainerCore instance passed into a factory, letting one factory pull in another already-registered dependency by its key.",
+		cc_di_ex_getservice: "resolves a fully-wired instance by key from outside the container, generic-typed so you get back an InvoiceUseCase instead of unknown.",
+		cc_di_ex_list: "a debug helper that prints every registered key and its scope, handy for checking the dependency graph without digging through the container internals.",
 		feat_title: "Features",
 		feat_devtools_h: "Developer tooling",
 		feat_devtools_p: "Three CLIs cover the project lifecycle: opticore-installer scaffolds a brand-new project from a starter template, create-feature-module (from feature-clean-module) generates feature modules inside it, and app-manager (opticore-process-manager) runs and monitors long-lived processes from a live dashboard.",
@@ -380,6 +407,40 @@ var TRANSLATIONS = {
 		feat_env_p: "opticore-env-access centralizes .env loading. getEnvironmentValue() validates the file exists, loads it, and returns a fully-typed IEnvVariables object  every other package reads its configuration through this same function.",
 		feat_validation_h: "Validation",
 		feat_validation_p: "opticore-validator is schema-based, not decorator-based: describe each field as an array of rule objects, then call validate() to get back a map of field to error messages, ready to hand to ResponseHandler.error().",
+		feat_ex_scaffold: "runs the feature-clean-module scaffolder as a one-off through npx (no local install needed). It prompts for a feature name and generates the full folder tree shown below for it.",
+		feat_ex_presenter_methods: "the presenter port. Its return type is unknown on purpose  the interface only promises \"something gets produced from this data\"; the concrete shape (JSON, a view model, GraphQL...) is decided by whichever adapter implements it.",
+		feat_ex_repo_methods: "the five CRUD operations every repository port needs; each one still returns or accepts a domain CartEntity, never a raw row  same rule as the invoice repository on the Core Concepts page.",
+		feat_ex_service_methods: "handleCreate/handleUpdate/handleDelete take a loosely-typed Record<string, unknown> because they usually receive a raw request body straight from a controller, before it has been validated into a typed DTO.",
+		feat_ex_dto_input: "input DTOs describe exactly what a client is allowed to send in  CreateCartDto requires name and email, UpdateCartDto only needs id plus an optional name, so partial updates stay type-safe.",
+		feat_ex_dto_response: "the output DTO: only the fields a client is allowed to see. Note there is no email field here even though CreateCartDto accepted one  the response shape is deliberately narrower than the input.",
+		feat_ex_dto_mapper: "CartDtoMapper.toResponse() converts one entity, toResponseList() reuses it over an array  keeping the entity-to-DTO conversion in one place instead of repeating it in every use-case method.",
+		feat_ex_uc_ctor: "same constructor-injection pattern as InvoiceUseCase: the use case depends on ICartRepository's interface, not on a concrete Postgres/Mongo implementation.",
+		feat_ex_uc_uuid: "the use case generates the entity's id itself with Node's built-in crypto.randomUUID(), instead of letting the database assign one  so the id is already known before the repository is even called.",
+		feat_ex_uc_update: "update() first re-fetches the existing entity, then calls its own mutation methods (updateName(), touch()) rather than constructing a brand-new entity  invariants declared on CartEntity itself stay enforced.",
+		feat_ex_uc_delete: "returns a boolean instead of throwing, so the controller can decide how to respond (e.g. 204 vs 404) based on whether the delete actually matched a row.",
+		feat_ex_tree_clean: "the full four-layer split (domain / application / infrastructure) shown in Core Concepts, generated for every feature the scaffolder creates.",
+		feat_ex_tree_step: "the exact same files as Clean Arch, just grouped by layer instead of by folder nesting  useful when you want to see \"everything domain-related\" or \"everything infrastructure-related\" at a glance.",
+		feat_ex_tree_simple: "a flatter, MVC-like layout with no ports/adapters split  controllers talk to repositories directly. Faster to start with, harder to swap a data source later.",
+		feat_ex_tree_custom: "the scaffolder is a starting point, not a requirement: nothing stops you from organizing a feature your own way, like this app/core/shared layout, once you understand the convention it defaults to.",
+		feat_ex_main_yaml: "YamlParsing reads config/cors/corsOptions.yaml and friends; LocalLanguageLoader loads translation strings for the app's default locale before the server starts accepting requests.",
+		feat_ex_main_webserver: "WebServer wraps the underlying Express app instance together with CORS options, the env path, the active locale, and the logger  a single object holds everything the server needs to boot.",
+		feat_ex_main_onstart: "onStartServer() wires the aggregated feature routes, a factory that creates the database driver connection, and the DI providers together, then returns the underlying HTTP server instance.",
+		feat_ex_main_events: "two lifecycle hooks: onListeningOnServerEvent logs once the port is bound, onRequestOnServerEvent logs (or instruments) every incoming request.",
+		feat_ex_devtools_installer: "scaffolds a brand-new OpticoreJS project from a starter template  the very first command you'd run on an empty folder.",
+		feat_ex_devtools_feature: "the same scaffolder used in the \"first feature module\" section above, run again any time you need a new feature inside an existing project.",
+		feat_ex_devtools_manager: "opticore-process-manager under the hood: starts, monitors, and restarts long-lived Node processes, with a live dashboard at http://localhost:3000 to watch them.",
+		feat_ex_hotreload_watch: "every file extension the watcher pays attention to at all; changes outside this list are ignored entirely.",
+		feat_ex_hotreload_hot: "a subset of watchExtensions that gets reloaded in-process (no process restart)  only safe for files like .json/.env that don't need the whole module graph re-evaluated.",
+		feat_ex_hotreload_debounce: "waits this many milliseconds after the last detected change before actually triggering a reload, so a burst of saves (like an editor's auto-format) only reloads once.",
+		feat_ex_hotreload_attach: "wires the watcher to the running HTTP server instance so it can coordinate a restart cleanly instead of killing the process mid-request.",
+		feat_ex_logger_core: "loggerConfig(envPath) reads the log-related environment variables and builds the config object LoggerCore needs  you rarely construct that config by hand.",
+		feat_ex_logger_levels: "each level takes a structured object instead of a bare string; title is a short label, message the details, and (for error) stackTrace lets the transport print or ship the full trace.",
+		feat_ex_env_get: "validates that the .env file at envPath actually exists and loads it once; call it during bootstrap, not per-request.",
+		feat_ex_env_typed: "every field on the returned object is already typed by IEnvVariables  no manual process.env.APP_PORT string-to-number casting scattered through the codebase.",
+		feat_ex_val_schema: "each key names a field on the incoming payload; its value is an ordered array of rule objects  rules run in the order they're listed, and message overrides the default error text for that rule.",
+		feat_ex_val_args: "some rules take extra parameters via args (here, the minimum length); the rule name plus args together fully describe the check being performed.",
+		feat_ex_val_validate: "runs every field's rules against the given object and returns a map of field name to the list of messages that failed  an empty object means validation passed.",
+		feat_ex_val_response: "ResponseHandler.error() and HttpStatusCode keep the error payload shape (status code, message, field errors) consistent across every controller in the app.",
 		helpers_title: "Helpers",
 		helpers_http_h: "HTTP Responses",
 		helpers_http_p: "opticore-http-response standardizes every JSON response: ResponseHandler.success()/error() for the envelope, HttpExceptionService for typed HTTP errors, and an exhaustive HttpStatusCode enum used across the whole ecosystem.",
@@ -391,6 +452,29 @@ var TRANSLATIONS = {
 		helpers_queue_h: "API Gateway",
 		helpers_queue_p: "opticore-api-gateway is a reverse proxy with dynamic routing, four load-balancing strategies, per-route circuit breakers and health-checked service registries. Run it standalone, or feed gateway.getOpticoreRoutes() into WebServer.onStartServer() to mount it inside an existing app.",
 		helpers_security_p: "opticore-asymmetric-cryption wraps RSA sign/verify/encrypt/decrypt behind two directional services (public-key-first and private-key-first). Generate a key pair once with npx opticore-gen-keys, then read the PEM files at runtime.",
+		helpers_ex_http_rh: "the two halves of the standardized envelope  success() takes the payload, a message, and a status code; error() takes a message and a status code (plus optional field errors), so every endpoint in the app replies with the same JSON shape.",
+		helpers_ex_http_status: "an enum of every HTTP status the ecosystem uses, so controllers never hardcode a magic number like 404  it's both type-checked and greppable.",
+		helpers_ex_http_catch: "any exception thrown deeper in the call stack (the use case, the repository, a driver) is caught right here at the controller boundary and turned into a consistent error response instead of crashing the request.",
+		helpers_ex_pg_ctor: "positional constructor arguments for the connection; the \"en\" argument, like SContainer's, only picks the language for the driver's own internal error messages  it isn't a database setting.",
+		helpers_ex_pg_conn: "connection() opens the pool; getConnection() then hands you the raw sql handle that QueryBuilder.execute() and every repository adapter expect to receive.",
+		helpers_ex_pg_query: "the same fluent QueryBuilder used by the invoice repository on the Core Concepts page  chain where()/orderBy()/limit(), then execute() against the connection to run the compiled SQL.",
+		helpers_ex_mysql_query: "opticore-mysqldb skips the QueryBuilder and exposes repository-style calls directly: query() takes a parameterized sql string plus a values array (never string-concatenated  that's what prevents SQL injection), and insert() takes a table name and a plain object.",
+		helpers_ex_mongo_ops: "the same fluent chain adapted to Mongo's vocabulary: comparison operators are passed as strings (\"gte\" instead of \">=\"), and .sort({ field: -1 }) replaces .orderBy(field, \"DESC\").",
+		helpers_ex_orm_init: "an interactive prompt to pick which ORM (Prisma, TypeORM, Drizzle, MikroORM, or Sequelize) this project will use, then wires up its config files  run once, at the start of a project.",
+		helpers_ex_orm_make: "a wizard that asks for field names, types, and relations, then generates the schema/model file in whichever format the ORM chosen in init expects.",
+		helpers_ex_orm_list: "prints every model currently defined for the active ORM  a quick sanity check that a generated model actually registered correctly.",
+		helpers_ex_cache_storage: "where cached responses live: \"memory\" is fastest but cleared on restart, \"disk\" survives restarts at diskDir, and \"hybrid\" keeps a hot subset in memory backed by disk for everything else.",
+		helpers_ex_cache_ttl: "defaultTTL (in ms) is how long an entry stays valid before being treated as stale; maxSize caps how many entries this cache namespace can hold before evicting the oldest ones.",
+		helpers_ex_cache_get: "fetches the URL only if there's no valid cached entry yet; on a cache hit it returns the stored response without making a network call at all.",
+		helpers_ex_cache_meta: "every cached response gets a _metadata.source field so calling code (or a debug log) can tell whether a given value came from \"cache\" or a live \"api\" call.",
+		helpers_ex_cache_invalidate: "accepts a glob-style pattern, so one call can purge every cached entry under a path prefix instead of invalidating keys one at a time.",
+		helpers_ex_gw_lb: "the strategy used to pick which upstream instance handles the next request when a service has more than one URL registered; \"round-robin\" cycles through them evenly.",
+		helpers_ex_gw_services: "the registry of upstream services the gateway can route to; healthCheck is the path the gateway polls to decide whether that service is currently eligible for traffic.",
+		helpers_ex_gw_middlewares: "middleware runs per-route, before the request is proxied  here AuthMiddleware checks the request against the given key(s) and can reject it before it ever reaches user-service.",
+		helpers_ex_gw_breaker: "after failureThreshold consecutive failures the circuit opens and stops forwarding requests to that service for resetTimeout ms, then allows halfOpenMaxAttempts trial requests through before deciding whether to fully close or re-open the circuit.",
+		helpers_ex_sec_loader: "loads the locale-specific error strings this package raises internally (invalid key format, verification failure, etc.)  same \"en\"/\"fr\" convention as the rest of the ecosystem's i18n-aware packages.",
+		helpers_ex_sec_ctor: "the two constructor arguments are the locale for error messages and the path to the .env file, not the keys themselves  the keys are read separately from disk, once, and passed into each method call.",
+		helpers_ex_sec_verify: "checks that a signature over the given payload was produced by the matching private/public key pair  returns a boolean rather than throwing, so callers decide how to react to a failed verification.",
 		config_title: "Configuration",
 		config_service_h: "Config Service",
 		config_service_p: "getEnvironmentValue() from opticore-env-access is the single entry point every package uses to read configuration. It resolves the .env path, validates it exists, loads it, and returns a typed object  no scattered process.env reads.",
@@ -400,6 +484,21 @@ var TRANSLATIONS = {
 		config_yaml_p: "opticore-webapp-core's YamlParsing loads structured files  CORS options, feature flags  relative to the project root. It's a lightweight, framework-specific parser, not a full YAML-spec implementation.",
 		config_i18n_h: "Translations (i18n)",
 		config_i18n_p: "Two layers handle localized messages: opticore-translator is the low-level engine that merges message.translation.<locale>.json files and interpolates {params}, while opticore-loader-translation resolves an installed package's own bundled translations by name so every package can localize its own errors and logs.",
+		config_ex_service_get: "resolves envPath, checks the .env file actually exists, loads it once, and returns a fully-typed object  call it once during bootstrap rather than reading process.env directly in scattered places.",
+		config_ex_service_fields: "every property on the returned object is already typed by IEnvVariables (see below), so appPort is known to be a string and there is no manual casting needed at each call site.",
+		config_ex_env_app: "the host/port pair the WebServer binds to when it starts listening.",
+		config_ex_env_db: "the five fields needed to open a database connection, consumed directly by the driver constructors shown on the Helpers page (PostgresCore, OptiCoreMySQLDriver, ...).",
+		config_ex_env_locale: "defaultLocal picks the language used by LocalLanguageLoader and every i18n-aware package at boot; apiVersion is a plain string exposed for routes or headers that need to report it.",
+		config_ex_env_log: "logLevelInfo sets the minimum severity LoggerCore actually emits; logFileEnabled toggles the rotating-file transport on top of the console one.",
+		config_ex_env_hmr: "hmrEnabled turns opticore-watcher's hot-reload on or off in development; hmrDebounceMs is the same debounce window shown in the HotReloadWatcher example on the Features page, read from the environment instead of hardcoded.",
+		config_ex_env_toolbar: "a boolean flag gating the dev-only web toolbar/profiler  meant to stay false in production builds.",
+		config_ex_yaml_ctor: "takes the active locale and the resolved env path so YamlParsing can find locale-specific YAML files relative to the project root, not an absolute path you'd have to hardcode.",
+		config_ex_yaml_read: "reads and parses one YAML file by path, returning a plain JS object  here, the CORS options consumed directly by WebServer's constructor on the Features page's main.ts.",
+		config_ex_i18n_location: "the folder segments (relative to the package) where its message.translation.<locale>.json files live, so opticore-loader-translation knows where to look inside an installed package.",
+		config_ex_i18n_locallang: "the default locale used whenever a call to translate() doesn't explicitly override localeLanguage.",
+		config_ex_i18n_translate: "looks up key in the current package's bundled translations for localeLanguage, then interpolates params (here, {name}) into the resulting string.",
+		config_ex_i18n_load: "the lower-level entry point: eagerly merges every message.translation.<locale>.json file found under the given directory into memory, across all locales at once.",
+		config_ex_i18n_t: "looks a key up directly against the in-memory translations loaded above for one specific locale, interpolating params  this is what translate() calls internally once a package's location has been resolved.",
 		comp_title: "Components",
 		comp_middlewares_h: "Middlewares",
 		comp_middlewares_p: "Middlewares plug into the request pipeline with a standard Express-style (req, res, next) signature. opticore-api-gateway ships ready-made ones (Auth, RateLimit, Logging, Validation) plus a BaseMiddleware class to extend, and opticore-webapp-core adds a raw-body-buffering parser (MBodyParser) for the framework's core server.",
@@ -409,6 +508,19 @@ var TRANSLATIONS = {
 		comp_guards_p: "Route-level authentication is a third argument, not a decorator: pass a Passport-compatible TAuthenticatorFunction to OpticoreRoutingFactory.routes(), and opticore-router runs it before any handler in that collection.",
 		comp_exceptions_h: "Exception Handling",
 		comp_exceptions_p: "opticore-catch-exception-error is the framework's process-wide safety net. StackTraceError is the typed, HTTP-aware error class used across every package; ServerListenEventError wires it to Node's uncaughtException, unhandledRejection and shutdown signals so nothing crashes silently.",
+		comp_ex_mw_base: "the class every custom middleware extends; it only requires implementing handle(), which must return the actual (req, res, next) function the request pipeline will call.",
+		comp_ex_mw_nullish: "the ??= (nullish assignment) operator only sets x-request-id if it isn't already set  so an id supplied by an upstream proxy is preserved instead of overwritten, while requests without one still get a fresh crypto.randomUUID().",
+		comp_ex_mw_add: "registers a middleware globally on the gateway; middlewares run in the order they're added, before the request reaches any per-route handler.",
+		comp_ex_mw_ratelimit: "the two constructor arguments are the request budget and the time window in milliseconds  here, 100 requests per 60 000 ms (one minute) per client.",
+		comp_ex_int_onrequest: "hooks Node's raw http server, one level below Express/opticore-router  it fires for literally every request, so it's the right place for cross-cutting logging that must never be skipped by a route-specific bug.",
+		comp_ex_int_args: "positional arguments: the request/response pair to inspect, the host/port identifying which server instance is logging (useful once you run more than one), Date.now() as the timestamp to compute request duration, and envPath plus the locale (\"en\") so the printed log line itself can be localized.",
+		comp_ex_guard_type: "the type every guard function must satisfy  a function compatible with Passport's authenticate() signature, generic over ICustomContext so it type-checks against opticore-router's handler shape.",
+		comp_ex_guard_passport: "builds a Passport JWT strategy authenticator; session: false disables server-side sessions since a JWT already carries everything needed to identify the caller on each request.",
+		comp_ex_guard_thirdarg: "the optional third argument to routes() is the guard: when present, opticore-router runs it before every handler in that route collection, rejecting the request before it ever reaches InvoiceController.create.",
+		comp_ex_err_stacktrace: "four positional arguments: a human-readable message, an internal error name (useful for grouping in logs), the HttpStatusCode this error should map to in a response, and isOperational  true for expected failures (bad input, unreachable dependency) versus false for actual programming bugs.",
+		comp_ex_err_listen: "a single instance wired once at boot, wrapping Node's global uncaughtException/unhandledRejection hooks so every package can report through the same, localized error-handling path instead of each rolling its own process.on() call.",
+		comp_ex_err_event: "CEvent is an enum of Node process event names  using event.uncaughtException instead of the string literal \"uncaughtException\" avoids typos that would silently fail to attach the handler.",
+		comp_ex_err_rejection: "unhandledRejection's handler receives both the rejection reason and the promise that rejected, letting serverListenEvent log which specific promise was never caught.",
 		philo_title: "Philosophy",
 		philo_p1: "In recent years, Node.js has turned JavaScript into a universal language, powering both frontend and backend. Projects like Angular, React, and Vue have revolutionized frontend productivity. But on the server side, despite a wealth of powerful libraries and tools, the real problem of architecture too often remains unsolved.",
 		philo_p2: "OptiCoreJS directly addresses this gap. It provides a ready-to-use application architecture inspired by Clean Architecture: controllers, use cases, entities, and interfaces are strictly decoupled. This separation delivers exceptional testability and maintainability that holds up as your codebase grows.",
@@ -645,6 +757,33 @@ var TRANSLATIONS = {
 		cc_di_p: "opticore-dependency-inject embarque SContainer, un conteneur minimal avec des portées singleton/transient. Enregistrez vos factories une fois, puis résolvez des instances entièrement câblées n'importe où dans votre app  le conteneur construit le graphe pour que vos cas d'usage n'aient jamais à faire new eux-mêmes.",
 		cc_legacy_b: "Vous cherchez un package @opticore/core ? ",
 		cc_legacy: "Il n'y en a pas, volontairement. Un ancien package opticore-core-module existe encore mais est remplacé par la combinaison présentée sur cette page, à ne pas utiliser dans un nouveau projet.",
+		cc_entities_ex_fields: "des champs privés  rien en dehors de la classe ne peut les modifier directement, donc chaque invariant garanti par l'entité reste vrai pendant toute sa durée de vie.",
+		cc_entities_ex_ctor: "le seul moyen de construire une instance ; il appelle validate() immédiatement, donc une InvoiceEntity invalide ne peut jamais exister, même un instant.",
+		cc_entities_ex_getters: "des accesseurs publics en lecture seule  l'appelant peut lire id et amount, mais il n'existe pas de set id()/set amount(), donc il ne peut pas les écraser de l'extérieur.",
+		cc_entities_ex_touch: "la seule méthode publique autorisée à modifier l'état. Lui donner le nom d'une vraie action métier (plutôt qu'un setAmount() générique) rend chaque mutation explicite et facile à retrouver.",
+		cc_entities_ex_validate: "une vérification d'invariant privée, appelée uniquement depuis le constructeur. Elle lève une erreur immédiatement si id est vide ou amount négatif, donc l'objet ne peut jamais être construit dans un état invalide.",
+		cc_uc_ex_port: "le port (une interface) dont dépend ce cas d'usage, importé depuis application/ports  jamais depuis une classe concrète, donc le cas d'usage ignore quel adaptateur se trouve réellement derrière.",
+		cc_uc_ex_ctor: "l'injection par constructeur. Le cas d'usage ne connaît le repository qu'à travers son type d'interface ; quel adaptateur concret est réellement fourni (Postgres, en mémoire, un mock en test) est décidé ailleurs, dans le conteneur d'injection de dépendances.",
+		cc_uc_ex_methods: "chaque méthode récupère des entités du domaine via le port, puis les transforme immédiatement  les entités ne fuient jamais au-delà de la frontière du cas d'usage jusqu'à la couche HTTP.",
+		cc_uc_ex_mapper: "convertit les objets InvoiceEntity internes en InvoiceResponseDto, la seule forme autorisée à voyager plus loin vers un contrôleur ou une réponse HTTP.",
+		cc_ports_ex_iface: "le port lui-même : un contrat sans aucune implémentation, déclaré sous application/ports/repositories afin que la couche application en dépende sans rien savoir de Postgres, Mongo, ou autre chose.",
+		cc_ports_ex_methods: "des signatures de méthodes qui ne mentionnent que des types du domaine (InvoiceEntity), jamais une ligne brute de base de données  le contrat masque les détails de persistance à qui le consomme.",
+		cc_ports_ex_impl: "marque cette classe comme l'adaptateur du port ci-dessus. Le compilateur vérifie que chaque méthode de IInvoiceRepository est bien implémentée ici.",
+		cc_ports_ex_ctor: "la seule dépendance injectée dans l'adaptateur est la connexion bas niveau (Sql), pas un autre repository ni un cas d'usage  les adaptateurs se situent à la couche la plus externe.",
+		cc_ports_ex_query: "le query builder fluide d'opticore-postgres : chaînez des conditions, puis appelez execute()/first() contre la connexion injectée pour exécuter réellement le SQL.",
+		cc_ports_ex_map: "les lignes brutes de la base sont reconverties en entités du domaine avant de sortir de l'adaptateur, donc le reste de l'application n'a jamais à raisonner sur la forme d'une ligne.",
+		cc_routing_ex_factory: "construit une table de routes typée, liée à un seul contrôleur, au lieu d'enchaîner des appels app.get()/app.post() à la main dans tout le code.",
+		cc_routing_ex_fields: "chaque route est déclarative, pas impérative : path est le motif d'URL, method le verbe HTTP, middlewares un tableau de fonctions à exécuter d'abord, et handler la fonction qui répond à la requête.",
+		cc_routing_ex_ctx: "chaque handler reçoit un unique objet ctx exposant .req/.res, au lieu de la signature Express habituelle (req, res, next).",
+		cc_routing_ex_type: "le type de retour d'une fonction factory de router ; il permet à OpticoreRoutingFactory de vérifier le typage de tout le tableau de routes à la compilation.",
+		cc_routing_ex_feature: "la forme que chaque router de feature doit exporter pour qu'OpticoreRegisterRouter puisse tous les agréger en un seul router Express avant le démarrage de l'app.",
+		cc_di_ex_lang: "le premier argument de SContainer est un code de langue, utilisé uniquement pour localiser les messages d'erreur internes du conteneur (comme un rapport de dépendance circulaire)  il n'a rien à voir avec votre logique métier.",
+		cc_di_ex_key: "l'identifiant sous forme de chaîne utilisé pour enregistrer puis résoudre (resolve()) une dépendance. Il doit être unique dans le conteneur ; voyez-le comme le nom de la dépendance.",
+		cc_di_ex_factory: "une fonction qui construit l'instance. Elle s'exécute paresseusement  seulement quand la dépendance est résolue pour la première fois  ce qui lui permet de capturer sql en toute sécurité ou d'appeler c.resolve(...) pour récupérer une autre dépendance enregistrée.",
+		cc_di_ex_scope: "contrôle la durée de vie de l'instance. \"singleton\" signifie que la même instance est réutilisée à chaque appel de resolve() ; une portée \"transient\" (non montrée ici) construirait une toute nouvelle instance à chaque fois.",
+		cc_di_ex_resolve: "l'instance de ContainerCore transmise à une factory, permettant à une factory de récupérer une autre dépendance déjà enregistrée via sa clé.",
+		cc_di_ex_getservice: "résout une instance entièrement câblée par sa clé depuis l'extérieur du conteneur, typée génériquement pour récupérer un InvoiceUseCase plutôt qu'un unknown.",
+		cc_di_ex_list: "un utilitaire de debug qui affiche chaque clé enregistrée et sa portée, pratique pour vérifier le graphe de dépendances sans fouiller dans les internes du conteneur.",
 		feat_title: "Fonctionnalités",
 		feat_devtools_h: "Outils développeur",
 		feat_devtools_p: "Trois CLI couvrent le cycle de vie du projet : opticore-installer échafaude un nouveau projet depuis un template de départ, create-feature-module (de feature-clean-module) génère des modules de fonctionnalité à l'intérieur, et app-manager (opticore-process-manager) exécute et surveille des processus longue durée depuis un tableau de bord en direct.",
@@ -655,6 +794,40 @@ var TRANSLATIONS = {
 		feat_env_p: "opticore-env-access centralise le chargement du .env. getEnvironmentValue() valide que le fichier existe, le charge, et renvoie un objet IEnvVariables entièrement typé  tous les autres packages lisent leur configuration via cette même fonction.",
 		feat_validation_h: "Validation",
 		feat_validation_p: "opticore-validator fonctionne par schéma, pas par décorateurs : décrivez chaque champ comme un tableau d'objets règles, puis appelez validate() pour récupérer une correspondance champ → messages d'erreur, prête à transmettre à ResponseHandler.error().",
+		feat_ex_scaffold: "exécute le scaffolder feature-clean-module à la volée via npx (aucune installation locale nécessaire). Il demande un nom de fonctionnalité et génère l'arborescence complète montrée plus bas pour celle-ci.",
+		feat_ex_presenter_methods: "le port presenter. Son type de retour est unknown volontairement  l'interface promet seulement \"quelque chose est produit à partir de ces données\" ; la forme concrète (JSON, un view model, GraphQL...) est décidée par l'adaptateur qui l'implémente.",
+		feat_ex_repo_methods: "les cinq opérations CRUD dont tout port repository a besoin ; chacune renvoie ou accepte toujours une CartEntity du domaine, jamais une ligne brute  même règle que le repository invoice de la page Concepts fondamentaux.",
+		feat_ex_service_methods: "handleCreate/handleUpdate/handleDelete prennent un Record<string, unknown> peu typé car ils reçoivent généralement un corps de requête brut venant directement d'un contrôleur, avant qu'il ait été validé en DTO typé.",
+		feat_ex_dto_input: "les DTO d'entrée décrivent exactement ce qu'un client est autorisé à envoyer  CreateCartDto exige name et email, UpdateCartDto ne demande que id plus un name optionnel, donc les mises à jour partielles restent type-safe.",
+		feat_ex_dto_response: "le DTO de sortie : uniquement les champs qu'un client est autorisé à voir. Notez l'absence du champ email ici alors que CreateCartDto l'acceptait  la forme de réponse est volontairement plus restreinte que celle d'entrée.",
+		feat_ex_dto_mapper: "CartDtoMapper.toResponse() convertit une entité, toResponseList() le réutilise sur un tableau  la conversion entité → DTO reste centralisée au lieu d'être répétée dans chaque méthode du cas d'usage.",
+		feat_ex_uc_ctor: "même schéma d'injection par constructeur que InvoiceUseCase : le cas d'usage dépend de l'interface ICartRepository, pas d'une implémentation concrète Postgres/Mongo.",
+		feat_ex_uc_uuid: "le cas d'usage génère lui-même l'id de l'entité avec le crypto.randomUUID() natif de Node, plutôt que de laisser la base de données en attribuer un  l'id est donc déjà connu avant même d'appeler le repository.",
+		feat_ex_uc_update: "update() recharge d'abord l'entité existante, puis appelle ses propres méthodes de mutation (updateName(), touch()) plutôt que de construire une entité toute neuve  les invariants déclarés sur CartEntity elle-même restent garantis.",
+		feat_ex_uc_delete: "renvoie un booléen plutôt que de lever une erreur, pour que le contrôleur décide comment répondre (par ex. 204 vs 404) selon que la suppression ait réellement correspondu à une ligne.",
+		feat_ex_tree_clean: "la division complète en quatre couches (domain / application / infrastructure) vue dans Concepts fondamentaux, générée pour chaque fonctionnalité créée par le scaffolder.",
+		feat_ex_tree_step: "exactement les mêmes fichiers que Clean Arch, simplement regroupés par couche plutôt que par imbrication de dossiers  utile pour voir d'un coup d'œil \"tout ce qui touche au domaine\" ou \"tout ce qui touche à l'infrastructure\".",
+		feat_ex_tree_simple: "une disposition plus plate, façon MVC, sans séparation ports/adaptateurs  les contrôleurs parlent directement aux repositories. Plus rapide pour démarrer, plus difficile à faire évoluer plus tard si on change de source de données.",
+		feat_ex_tree_custom: "le scaffolder est un point de départ, pas une obligation : rien n'empêche d'organiser une fonctionnalité à sa façon, comme cette disposition app/core/shared, une fois qu'on comprend la convention par défaut.",
+		feat_ex_main_yaml: "YamlParsing lit config/cors/corsOptions.yaml et consorts ; LocalLanguageLoader charge les chaînes de traduction de la locale par défaut de l'app avant que le serveur n'accepte des requêtes.",
+		feat_ex_main_webserver: "WebServer enveloppe l'instance Express sous-jacente avec les options CORS, le chemin d'env, la locale active et le logger  un seul objet regroupe tout ce dont le serveur a besoin pour démarrer.",
+		feat_ex_main_onstart: "onStartServer() assemble les routes de fonctionnalités agrégées, une factory qui crée la connexion au driver de base de données, et les providers d'injection de dépendances, puis renvoie l'instance du serveur HTTP sous-jacent.",
+		feat_ex_main_events: "deux hooks de cycle de vie : onListeningOnServerEvent journalise une fois le port lié, onRequestOnServerEvent journalise (ou instrumente) chaque requête entrante.",
+		feat_ex_devtools_installer: "échafaude un tout nouveau projet OpticoreJS depuis un template de départ  la toute première commande à lancer sur un dossier vide.",
+		feat_ex_devtools_feature: "le même scaffolder utilisé dans la section \"premier module de fonctionnalité\" ci-dessus, relancé chaque fois qu'il faut une nouvelle fonctionnalité dans un projet existant.",
+		feat_ex_devtools_manager: "opticore-process-manager en coulisses : démarre, surveille et redémarre des processus Node longue durée, avec un tableau de bord en direct sur http://localhost:3000 pour les observer.",
+		feat_ex_hotreload_watch: "toutes les extensions de fichier surveillées par le watcher ; les changements en dehors de cette liste sont totalement ignorés.",
+		feat_ex_hotreload_hot: "un sous-ensemble de watchExtensions rechargé directement en mémoire (sans redémarrage du processus)  fiable seulement pour des fichiers comme .json/.env qui n'exigent pas de ré-évaluer tout le graphe de modules.",
+		feat_ex_hotreload_debounce: "attend ce nombre de millisecondes après le dernier changement détecté avant de déclencher réellement un rechargement, pour qu'une rafale d'enregistrements (comme un auto-format d'éditeur) ne recharge qu'une seule fois.",
+		feat_ex_hotreload_attach: "relie le watcher à l'instance du serveur HTTP en cours d'exécution pour qu'il puisse coordonner un redémarrage proprement au lieu de tuer le processus en pleine requête.",
+		feat_ex_logger_core: "loggerConfig(envPath) lit les variables d'environnement liées aux logs et construit l'objet de config dont LoggerCore a besoin  on construit rarement cette config à la main.",
+		feat_ex_logger_levels: "chaque niveau prend un objet structuré plutôt qu'une simple chaîne ; title est un court libellé, message le détail, et (pour error) stackTrace permet au transport d'afficher ou d'envoyer la trace complète.",
+		feat_ex_env_get: "vérifie que le fichier .env à envPath existe réellement puis le charge une seule fois ; à appeler au démarrage, pas à chaque requête.",
+		feat_ex_env_typed: "chaque champ de l'objet retourné est déjà typé par IEnvVariables  plus de conversion manuelle process.env.APP_PORT (chaîne vers nombre) dispersée dans le code.",
+		feat_ex_val_schema: "chaque clé nomme un champ du payload entrant ; sa valeur est un tableau ordonné d'objets règles  les règles s'exécutent dans l'ordre listé, et message remplace le texte d'erreur par défaut de cette règle.",
+		feat_ex_val_args: "certaines règles prennent des paramètres supplémentaires via args (ici, la longueur minimale) ; le nom de la règle plus args décrivent ensemble entièrement le contrôle effectué.",
+		feat_ex_val_validate: "exécute les règles de chaque champ contre l'objet donné et renvoie une correspondance nom de champ → liste des messages qui ont échoué  un objet vide signifie que la validation a réussi.",
+		feat_ex_val_response: "ResponseHandler.error() et HttpStatusCode gardent la forme du payload d'erreur (code de statut, message, erreurs de champs) cohérente à travers tous les contrôleurs de l'app.",
 		helpers_title: "Helpers",
 		helpers_http_h: "Réponses HTTP",
 		helpers_http_p: "opticore-http-response standardise chaque réponse JSON : ResponseHandler.success()/error() pour l'enveloppe, HttpExceptionService pour les erreurs HTTP typées, et une enum HttpStatusCode exhaustive utilisée dans tout l'écosystème.",
@@ -666,6 +839,29 @@ var TRANSLATIONS = {
 		helpers_queue_h: "API Gateway",
 		helpers_queue_p: "opticore-api-gateway est un reverse proxy avec routage dynamique, quatre stratégies de répartition de charge, des circuit breakers par route et des registres de services avec health checks. Lancez-le en autonome, ou passez gateway.getOpticoreRoutes() à WebServer.onStartServer() pour le monter dans une app existante.",
 		helpers_security_p: "opticore-asymmetric-cryption encapsule signature/vérification/chiffrement/déchiffrement RSA derrière deux services directionnels (clé publique d'abord, ou clé privée d'abord). Générez une paire de clés une fois avec npx opticore-gen-keys, puis lisez les fichiers PEM à l'exécution.",
+		helpers_ex_http_rh: "les deux moitiés de l'enveloppe standardisée  success() prend le payload, un message et un code de statut ; error() prend un message et un code de statut (plus des erreurs de champ optionnelles), afin que chaque endpoint de l'app réponde avec la même forme JSON.",
+		helpers_ex_http_status: "une enum de chaque statut HTTP utilisé dans l'écosystème, pour que les contrôleurs n'écrivent jamais un nombre magique comme 404 en dur  c'est à la fois typé et facilement recherchable.",
+		helpers_ex_http_catch: "toute exception levée plus bas dans la pile d'appel (le cas d'usage, le repository, un driver) est interceptée ici même, à la frontière du contrôleur, et transformée en réponse d'erreur cohérente au lieu de faire planter la requête.",
+		helpers_ex_pg_ctor: "des arguments positionnels de constructeur pour la connexion ; l'argument \"en\", comme pour SContainer, ne fait que choisir la langue des messages d'erreur internes du driver  ce n'est pas un paramètre de base de données.",
+		helpers_ex_pg_conn: "connection() ouvre le pool ; getConnection() vous remet ensuite le handle sql brut que QueryBuilder.execute() et chaque adapter repository s'attendent à recevoir.",
+		helpers_ex_pg_query: "le même QueryBuilder fluide que celui du repository invoice de la page Concepts fondamentaux  chaînez where()/orderBy()/limit(), puis execute() contre la connexion pour exécuter le SQL compilé.",
+		helpers_ex_mysql_query: "opticore-mysqldb se passe du QueryBuilder et expose des appels de type repository directement : query() prend une chaîne sql paramétrée plus un tableau values (jamais de concaténation de chaînes  c'est ce qui empêche l'injection SQL), et insert() prend un nom de table et un objet simple.",
+		helpers_ex_mongo_ops: "la même chaîne fluide adaptée au vocabulaire de Mongo : les opérateurs de comparaison sont passés sous forme de chaînes (\"gte\" au lieu de \">=\"), et .sort({ field: -1 }) remplace .orderBy(field, \"DESC\").",
+		helpers_ex_orm_init: "une invite interactive pour choisir quel ORM (Prisma, TypeORM, Drizzle, MikroORM ou Sequelize) ce projet utilisera, puis met en place ses fichiers de config  à lancer une fois, au démarrage d'un projet.",
+		helpers_ex_orm_make: "un assistant qui demande les noms de champs, types et relations, puis génère le fichier de schéma/modèle dans le format attendu par l'ORM choisi lors de init.",
+		helpers_ex_orm_list: "affiche chaque modèle actuellement défini pour l'ORM actif  une vérification rapide qu'un modèle généré s'est bien enregistré.",
+		helpers_ex_cache_storage: "où vivent les réponses mises en cache : \"memory\" est le plus rapide mais effacé au redémarrage, \"disk\" survit aux redémarrages dans diskDir, et \"hybrid\" garde un sous-ensemble chaud en mémoire adossé au disque pour le reste.",
+		helpers_ex_cache_ttl: "defaultTTL (en ms) définit combien de temps une entrée reste valide avant d'être considérée comme périmée ; maxSize plafonne le nombre d'entrées que ce namespace de cache peut contenir avant d'évincer les plus anciennes.",
+		helpers_ex_cache_get: "ne récupère l'URL que s'il n'existe pas encore d'entrée en cache valide ; en cas de hit, elle renvoie la réponse stockée sans faire le moindre appel réseau.",
+		helpers_ex_cache_meta: "chaque réponse mise en cache reçoit un champ _metadata.source pour que le code appelant (ou un log de debug) puisse savoir si une valeur donnée vient du \"cache\" ou d'un appel \"api\" en direct.",
+		helpers_ex_cache_invalidate: "accepte un motif de type glob, donc un seul appel peut purger toutes les entrées en cache sous un préfixe de chemin plutôt que d'invalider les clés une par une.",
+		helpers_ex_gw_lb: "la stratégie utilisée pour choisir quelle instance amont traite la prochaine requête quand un service a plusieurs URL enregistrées ; \"round-robin\" les fait tourner équitablement.",
+		helpers_ex_gw_services: "le registre des services amont vers lesquels la gateway peut router ; healthCheck est le chemin que la gateway interroge pour décider si ce service est actuellement éligible au trafic.",
+		helpers_ex_gw_middlewares: "les middlewares s'exécutent par route, avant que la requête ne soit proxifiée  ici AuthMiddleware vérifie la requête contre la ou les clés fournies et peut la rejeter avant qu'elle n'atteigne user-service.",
+		helpers_ex_gw_breaker: "après failureThreshold échecs consécutifs, le circuit s'ouvre et arrête de transmettre des requêtes à ce service pendant resetTimeout ms, puis laisse passer halfOpenMaxAttempts requêtes d'essai avant de décider de refermer complètement le circuit ou de le rouvrir.",
+		helpers_ex_sec_loader: "charge les chaînes d'erreur spécifiques à la locale que ce package lève en interne (format de clé invalide, échec de vérification, etc.)  même convention \"en\"/\"fr\" que les autres packages i18n de l'écosystème.",
+		helpers_ex_sec_ctor: "les deux arguments du constructeur sont la locale des messages d'erreur et le chemin du fichier .env, pas les clés elles-mêmes  les clés sont lues séparément depuis le disque, une fois, puis passées à chaque appel de méthode.",
+		helpers_ex_sec_verify: "vérifie qu'une signature sur le payload donné a bien été produite par la paire de clés privée/publique correspondante  renvoie un booléen plutôt que de lever une erreur, pour que l'appelant décide comment réagir à un échec de vérification.",
 		config_title: "Configuration",
 		config_service_h: "Service de configuration",
 		config_service_p: "getEnvironmentValue() d'opticore-env-access est le point d'entrée unique que tous les packages utilisent pour lire la configuration. Il résout le chemin du .env, valide qu'il existe, le charge, et renvoie un objet typé  fini les lectures éparpillées de process.env.",
@@ -675,6 +871,21 @@ var TRANSLATIONS = {
 		config_yaml_p: "YamlParsing d'opticore-webapp-core charge des fichiers structurés  options CORS, feature flags  relatifs à la racine du projet. C'est un parseur léger et propre au framework, pas une implémentation complète de la spec YAML.",
 		config_i18n_h: "Traductions (i18n)",
 		config_i18n_p: "Deux couches gèrent les messages localisés : opticore-translator est le moteur bas niveau qui fusionne les fichiers message.translation.<locale>.json et interpole les {params}, tandis qu'opticore-loader-translation résout les traductions embarquées d'un package installé par son nom, pour que chaque package puisse localiser ses propres erreurs et logs.",
+		config_ex_service_get: "résout envPath, vérifie que le fichier .env existe réellement, le charge une seule fois, et renvoie un objet entièrement typé  à appeler une fois au démarrage plutôt que de lire process.env directement à divers endroits.",
+		config_ex_service_fields: "chaque propriété de l'objet retourné est déjà typée par IEnvVariables (voir plus bas), donc appPort est connu comme une chaîne et aucun cast manuel n'est nécessaire à chaque appel.",
+		config_ex_env_app: "la paire hôte/port sur laquelle WebServer se lie quand il commence à écouter.",
+		config_ex_env_db: "les cinq champs nécessaires pour ouvrir une connexion à la base de données, consommés directement par les constructeurs de driver montrés sur la page Helpers (PostgresCore, OptiCoreMySQLDriver, ...).",
+		config_ex_env_locale: "defaultLocal choisit la langue utilisée par LocalLanguageLoader et par tous les packages i18n au démarrage ; apiVersion est une simple chaîne exposée pour les routes ou en-têtes qui doivent la signaler.",
+		config_ex_env_log: "logLevelInfo fixe la sévérité minimale que LoggerCore émet réellement ; logFileEnabled active le transport fichier rotatif en plus de la console.",
+		config_ex_env_hmr: "hmrEnabled active ou désactive le rechargement à chaud d'opticore-watcher en développement ; hmrDebounceMs est la même fenêtre de debounce que celle montrée dans l'exemple HotReloadWatcher de la page Fonctionnalités, lue depuis l'environnement plutôt que codée en dur.",
+		config_ex_env_toolbar: "un flag booléen qui contrôle la barre d'outils/profiler de développement  destiné à rester false dans les builds de production.",
+		config_ex_yaml_ctor: "prend la locale active et le chemin d'env résolu pour que YamlParsing puisse trouver les fichiers YAML spécifiques à la locale relativement à la racine du projet, pas un chemin absolu à coder en dur.",
+		config_ex_yaml_read: "lit et parse un fichier YAML par chemin, renvoyant un objet JS simple  ici, les options CORS consommées directement par le constructeur de WebServer dans le main.ts de la page Fonctionnalités.",
+		config_ex_i18n_location: "les segments de dossier (relatifs au package) où vivent ses fichiers message.translation.<locale>.json, pour qu'opticore-loader-translation sache où chercher à l'intérieur d'un package installé.",
+		config_ex_i18n_locallang: "la locale par défaut utilisée chaque fois qu'un appel à translate() ne redéfinit pas explicitement localeLanguage.",
+		config_ex_i18n_translate: "recherche key dans les traductions embarquées du package actuel pour localeLanguage, puis interpole params (ici, {name}) dans la chaîne résultante.",
+		config_ex_i18n_load: "le point d'entrée bas niveau : fusionne en mémoire, de façon anticipée, chaque fichier message.translation.<locale>.json trouvé sous le répertoire donné, pour toutes les locales à la fois.",
+		config_ex_i18n_t: "recherche une clé directement dans les traductions en mémoire chargées ci-dessus pour une locale précise, en interpolant params  c'est ce que translate() appelle en interne une fois l'emplacement d'un package résolu.",
 		comp_title: "Composants",
 		comp_middlewares_h: "Middlewares",
 		comp_middlewares_p: "Les middlewares se branchent sur le pipeline de requêtes avec une signature standard façon Express (req, res, next). opticore-api-gateway en fournit des prêts à l'emploi (Auth, RateLimit, Logging, Validation) ainsi qu'une classe BaseMiddleware à étendre, et opticore-webapp-core ajoute un parseur à tampon de corps brut (MBodyParser) pour le serveur cœur du framework.",
@@ -684,6 +895,19 @@ var TRANSLATIONS = {
 		comp_guards_p: "L'authentification au niveau des routes est un troisième argument, pas un décorateur : passez une TAuthenticatorFunction compatible Passport à OpticoreRoutingFactory.routes(), et opticore-router l'exécute avant tout handler de cette collection.",
 		comp_exceptions_h: "Gestion des exceptions",
 		comp_exceptions_p: "opticore-catch-exception-error est le filet de sécurité du framework à l'échelle du processus. StackTraceError est la classe d'erreur typée et compatible HTTP utilisée dans tous les packages ; ServerListenEventError la relie aux événements uncaughtException, unhandledRejection et aux signaux d'arrêt de Node, pour qu'aucun crash ne passe inaperçu.",
+		comp_ex_mw_base: "la classe que chaque middleware personnalisé étend ; elle exige seulement d'implémenter handle(), qui doit renvoyer la véritable fonction (req, res, next) que le pipeline de requêtes appellera.",
+		comp_ex_mw_nullish: "l'opérateur ??= (affectation nullish) ne définit x-request-id que s'il n'est pas déjà défini  un id fourni par un proxy en amont est donc préservé au lieu d'être écrasé, tandis que les requêtes qui n'en ont pas reçoivent un nouveau crypto.randomUUID().",
+		comp_ex_mw_add: "enregistre un middleware globalement sur la gateway ; les middlewares s'exécutent dans l'ordre où ils sont ajoutés, avant que la requête n'atteigne un handler spécifique à une route.",
+		comp_ex_mw_ratelimit: "les deux arguments du constructeur sont le budget de requêtes et la fenêtre de temps en millisecondes  ici, 100 requêtes par 60 000 ms (une minute) et par client.",
+		comp_ex_int_onrequest: "s'accroche au serveur http brut de Node, un niveau en dessous d'Express/opticore-router  il se déclenche littéralement pour chaque requête, ce qui en fait le bon endroit pour un logging transversal qui ne doit jamais être court-circuité par un bug spécifique à une route.",
+		comp_ex_int_args: "arguments positionnels : la paire requête/réponse à inspecter, l'hôte/port identifiant quelle instance de serveur journalise (utile dès qu'on en fait tourner plusieurs), Date.now() comme horodatage pour calculer la durée de la requête, et envPath plus la locale (\"en\") pour que la ligne de log elle-même puisse être localisée.",
+		comp_ex_guard_type: "le type que doit satisfaire chaque fonction guard  une fonction compatible avec la signature authenticate() de Passport, générique sur ICustomContext pour être vérifiée par le typage contre la forme des handlers d'opticore-router.",
+		comp_ex_guard_passport: "construit un authenticator de stratégie JWT Passport ; session: false désactive les sessions côté serveur puisqu'un JWT porte déjà tout ce qu'il faut pour identifier l'appelant à chaque requête.",
+		comp_ex_guard_thirdarg: "le troisième argument optionnel de routes() est le guard : s'il est présent, opticore-router l'exécute avant chaque handler de cette collection de routes, rejetant la requête avant même qu'elle n'atteigne InvoiceController.create.",
+		comp_ex_err_stacktrace: "quatre arguments positionnels : un message lisible, un nom d'erreur interne (utile pour regrouper dans les logs), le HttpStatusCode auquel cette erreur doit correspondre dans une réponse, et isOperational  true pour les échecs attendus (entrée invalide, dépendance injoignable) contre false pour de véritables bugs de programmation.",
+		comp_ex_err_listen: "une instance unique câblée une fois au démarrage, enveloppant les hooks globaux uncaughtException/unhandledRejection de Node afin que chaque package puisse rapporter via le même chemin de gestion d'erreurs localisé, au lieu que chacun ait son propre appel process.on().",
+		comp_ex_err_event: "CEvent est une enum des noms d'événements du processus Node  utiliser event.uncaughtException plutôt que le littéral \"uncaughtException\" évite les fautes de frappe qui feraient échouer silencieusement l'attachement du handler.",
+		comp_ex_err_rejection: "le handler d'unhandledRejection reçoit à la fois la raison du rejet et la promesse rejetée, permettant à serverListenEvent de journaliser précisément quelle promesse n'a jamais été capturée.",
 		philo_title: "Philosophie",
 		philo_p1: "Ces dernières années, Node.js a fait de JavaScript un langage universel, aussi bien côté frontend que backend. Des projets comme Angular, React ou Vue ont révolutionné la productivité frontend. Mais côté serveur, malgré une multitude de bibliothèques et d'outils performants, le véritable problème de l'architecture reste trop souvent non résolu.",
 		philo_p2: "OptiCoreJS répond précisément à ce vide. Il propose une architecture applicative prête à l'emploi, inspirée de la Clean Architecture : contrôleurs, usecase, entités et interfaces sont strictement découplés. Cette séparation offre une testabilité hors pair et une maintenabilité qui résiste à la croissance du code.",
@@ -1384,7 +1608,7 @@ var TWEAKS_STYLE = `
     border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;overflow-wrap:anywhere}
   .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
     background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
-  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle[data-on="1"]{background:#0B5DF4}
   .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
     background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
   .twk-toggle[data-on="1"] i{transform:translateX(14px)}
@@ -1909,7 +2133,7 @@ var MAIN_CODE_LINES = [
 	["com", "// → ✓ 12 use cases · 4 adapters · ready in 184ms"]
 ];
 var TWEAK_DEFAULTS$6 = {
-	accent: "#f59042",
+	accent: "#0B5DF4",
 	theme: "dark",
 	density: "comfortable"
 };
@@ -1932,7 +2156,7 @@ function Landing() {
 	};
 	const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS$6);
 	useEffect(() => {
-		document.documentElement.style.setProperty("--accent", tw.accent);
+		document.documentElement.style.setProperty("--brand", tw.accent);
 		document.documentElement.dataset.theme = tw.theme;
 		document.documentElement.dataset.density = tw.density;
 	}, [
@@ -2154,33 +2378,15 @@ function Landing() {
 									className: "desc",
 									children: t.arch_layer_1_desc
 								})] })] }),
-								/* @__PURE__ */ jsxs("li", { children: [/* @__PURE__ */ jsx("span", {
-									className: "ring",
-									style: {
-										background: "#ffb273",
-										boxShadow: "0 0 0 4px rgba(255,178,115,0.18)"
-									}
-								}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("b", { children: t.arch_layer_2 }), /* @__PURE__ */ jsx("span", {
+								/* @__PURE__ */ jsxs("li", { children: [/* @__PURE__ */ jsx("span", { className: "ring l2" }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("b", { children: t.arch_layer_2 }), /* @__PURE__ */ jsx("span", {
 									className: "desc",
 									children: t.arch_layer_2_desc
 								})] })] }),
-								/* @__PURE__ */ jsxs("li", { children: [/* @__PURE__ */ jsx("span", {
-									className: "ring",
-									style: {
-										background: "#a4abc0",
-										boxShadow: "0 0 0 4px rgba(164,171,192,0.18)"
-									}
-								}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("b", { children: t.arch_layer_3 }), /* @__PURE__ */ jsx("span", {
+								/* @__PURE__ */ jsxs("li", { children: [/* @__PURE__ */ jsx("span", { className: "ring l3" }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("b", { children: t.arch_layer_3 }), /* @__PURE__ */ jsx("span", {
 									className: "desc",
 									children: t.arch_layer_3_desc
 								})] })] }),
-								/* @__PURE__ */ jsxs("li", { children: [/* @__PURE__ */ jsx("span", {
-									className: "ring",
-									style: {
-										background: "#6b7290",
-										boxShadow: "0 0 0 4px rgba(107,114,144,0.18)"
-									}
-								}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("b", { children: t.arch_layer_4 }), /* @__PURE__ */ jsx("span", {
+								/* @__PURE__ */ jsxs("li", { children: [/* @__PURE__ */ jsx("span", { className: "ring l4" }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("b", { children: t.arch_layer_4 }), /* @__PURE__ */ jsx("span", {
 									className: "desc",
 									children: t.arch_layer_4_desc
 								})] })] })
@@ -2513,10 +2719,10 @@ function Landing() {
 					value: tw.accent,
 					onChange: (v) => setTweak("accent", v),
 					options: [
-						"#f59042",
-						"#2A6FDB",
-						"#1F8A5B",
-						"#c84a8a"
+						"#0B5DF4",
+						"#276FF5",
+						"#094CC8",
+						"#073B9C"
 					]
 				})
 			}), /* @__PURE__ */ jsxs(TweakSection, {
@@ -3026,7 +3232,7 @@ var installNpm = `npm create opticore@latest my-app\ncd my-app\nnpm run dev`;
 var installPnpm = `pnpm create opticore my-app\ncd my-app\npnpm dev`;
 var installYarn = `yarn create opticore my-app\ncd my-app\nyarn dev`;
 var TWEAK_DEFAULTS$5 = {
-	accent: "#f59042",
+	accent: "#0B5DF4",
 	theme: "dark",
 	density: "comfortable"
 };
@@ -3116,7 +3322,7 @@ function Docs() {
 	}, []);
 	const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS$5);
 	useEffect(() => {
-		document.documentElement.style.setProperty("--accent", tw.accent);
+		document.documentElement.style.setProperty("--brand", tw.accent);
 		document.documentElement.dataset.theme = tw.theme;
 		document.documentElement.dataset.density = tw.density;
 	}, [
@@ -3345,10 +3551,10 @@ function Docs() {
 					value: tw.accent,
 					onChange: (v) => setTweak("accent", v),
 					options: [
-						"#f59042",
-						"#2A6FDB",
-						"#1F8A5B",
-						"#c84a8a"
+						"#0B5DF4",
+						"#276FF5",
+						"#094CC8",
+						"#073B9C"
 					]
 				})
 			}), /* @__PURE__ */ jsxs(TweakSection, {
@@ -3441,14 +3647,13 @@ export class InvoiceUseCase {
     return entity ? InvoiceDtoMapper.toResponse(entity) : null;
   }
 }`;
-var portExample = `
-export interface IInvoiceRepository {
+var portInterfaceExample = `export interface IInvoiceRepository {
   findAll(): Promise<InvoiceEntity[]>;
   findById(id: string): Promise<InvoiceEntity | null>;
   create(entity: InvoiceEntity): Promise<InvoiceEntity>;
-}
-
-import { QueryBuilder, Sql } from "opticore-postgres";
+}`;
+var portImplExample = `import { QueryBuilder, Sql } from "opticore-postgres";
+import { IInvoiceRepository } from "../ports/repositories/invoice.repository.interface";
 
 export class InvoiceRepository implements IInvoiceRepository {
   constructor(private readonly sql: Sql) {}
@@ -3465,6 +3670,11 @@ export class InvoiceRepository implements IInvoiceRepository {
         .where("id", id)
         .first(this.sql);
     return row ? new InvoiceEntity(row.id, row.amount, row.updatedAt) : null;
+  }
+
+  async create(entity: InvoiceEntity): Promise<InvoiceEntity> {
+    await new QueryBuilder("invoices").insert(entity).execute(this.sql);
+    return entity;
   }
 }`;
 var routingExample = `
@@ -3513,7 +3723,7 @@ const container = new SContainer("en", [
 const invoiceUseCase = container.getService<InvoiceUseCase>("InvoiceUseCase");
 container.listDependencies();`;
 var TWEAK_DEFAULTS$4 = {
-	accent: "#f59042",
+	accent: "#0B5DF4",
 	theme: "dark",
 	density: "comfortable"
 };
@@ -3567,7 +3777,7 @@ function CoreConcepts() {
 	}, []);
 	const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS$4);
 	useEffect(() => {
-		document.documentElement.style.setProperty("--accent", tw.accent);
+		document.documentElement.style.setProperty("--brand", tw.accent);
 		document.documentElement.dataset.theme = tw.theme;
 		document.documentElement.dataset.density = tw.density;
 	}, [
@@ -3630,6 +3840,33 @@ function CoreConcepts() {
 							tabs: ["invoice.entity.ts"],
 							codes: [entityExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "_id / _amount / _updatedAt" }),
+								" — ",
+								t.cc_entities_ex_fields
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "constructor(id, amount, updatedAt)" }),
+								" — ",
+								t.cc_entities_ex_ctor
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "get id() / get amount()" }),
+								" — ",
+								t.cc_entities_ex_getters
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "touch()" }),
+								" — ",
+								t.cc_entities_ex_touch
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "validate()" }),
+								" — ",
+								t.cc_entities_ex_validate
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "use-cases",
 							className: "major",
@@ -3640,6 +3877,29 @@ function CoreConcepts() {
 							tabs: ["invoice.usecase.ts"],
 							codes: [useCaseExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "IInvoiceRepository" }),
+								" — ",
+								t.cc_uc_ex_port
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "constructor(private readonly repository)" }),
+								" —",
+								" ",
+								t.cc_uc_ex_ctor
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "findAll() / findById(id)" }),
+								" — ",
+								t.cc_uc_ex_methods
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "InvoiceDtoMapper" }),
+								" — ",
+								t.cc_uc_ex_mapper
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "ports",
 							className: "major",
@@ -3648,8 +3908,44 @@ function CoreConcepts() {
 						/* @__PURE__ */ jsx("p", { children: t.cc_ports_p }),
 						/* @__PURE__ */ jsx(SyntaxCodeBlock, {
 							tabs: ["invoice.repository.interface.ts", "invoice.repository.ts"],
-							codes: [portExample, portExample]
+							codes: [portInterfaceExample, portImplExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "interface IInvoiceRepository" }),
+								" — ",
+								t.cc_ports_ex_iface
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "findAll() / findById() / create()" }),
+								" —",
+								" ",
+								t.cc_ports_ex_methods
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "implements IInvoiceRepository" }),
+								" — ",
+								t.cc_ports_ex_impl
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "constructor(private readonly sql: Sql)" }),
+								" —",
+								" ",
+								t.cc_ports_ex_ctor
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "new QueryBuilder(...).execute(this.sql)" }),
+								" —",
+								" ",
+								t.cc_ports_ex_query
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "new InvoiceEntity(r.id, r.amount, r.updatedAt)" }),
+								" —",
+								" ",
+								t.cc_ports_ex_map
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "routing",
 							className: "major",
@@ -3660,6 +3956,35 @@ function CoreConcepts() {
 							tabs: ["invoice.router.handler.ts"],
 							codes: [routingExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "OpticoreRoutingFactory.routes(Controller, [...])" }),
+								" —",
+								" ",
+								t.cc_routing_ex_factory
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "path / method / middlewares / handler" }),
+								" —",
+								" ",
+								t.cc_routing_ex_fields
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "(ctx: ICustomContext) => ..." }),
+								" — ",
+								t.cc_routing_ex_ctx
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "IMultipleRouteDefinition" }),
+								" — ",
+								t.cc_routing_ex_type
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "TFeatureRoutes" }),
+								" — ",
+								t.cc_routing_ex_feature
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "di",
 							className: "major",
@@ -3670,6 +3995,44 @@ function CoreConcepts() {
 							tabs: ["container.ts"],
 							codes: [diExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "new SContainer(\"en\", [...])" }),
+								" — ",
+								t.cc_di_ex_lang
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "key" }),
+								" — ",
+								t.cc_di_ex_key
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "factory" }),
+								" — ",
+								t.cc_di_ex_factory
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "scope: \"singleton\"" }),
+								" — ",
+								t.cc_di_ex_scope
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "c?.resolve(\"InvoiceRepository\")" }),
+								" — ",
+								t.cc_di_ex_resolve
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "container.getService<T>(\"Key\")" }),
+								" —",
+								" ",
+								t.cc_di_ex_getservice
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "container.listDependencies()" }),
+								" — ",
+								t.cc_di_ex_list
+							] })
+						] }),
 						/* @__PURE__ */ jsxs("div", {
 							className: "callout",
 							children: [/* @__PURE__ */ jsx(Icon, {
@@ -3723,10 +4086,10 @@ function CoreConcepts() {
 					value: tw.accent,
 					onChange: (v) => setTweak("accent", v),
 					options: [
-						"#f59042",
-						"#2A6FDB",
-						"#1F8A5B",
-						"#c84a8a"
+						"#0B5DF4",
+						"#276FF5",
+						"#094CC8",
+						"#073B9C"
 					]
 				})
 			}), /* @__PURE__ */ jsxs(TweakSection, {
@@ -4155,7 +4518,7 @@ if (Object.keys(errors).length) {
     return ResponseHandler.error("Validation failed", HttpStatusCode.BAD_REQUEST, errors);
 }`;
 var TWEAK_DEFAULTS$3 = {
-	accent: "#f59042",
+	accent: "#0B5DF4",
 	theme: "dark",
 	density: "comfortable"
 };
@@ -4219,7 +4582,7 @@ function Features() {
 	}, []);
 	const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS$3);
 	useEffect(() => {
-		document.documentElement.style.setProperty("--accent", tw.accent);
+		document.documentElement.style.setProperty("--brand", tw.accent);
 		document.documentElement.dataset.theme = tw.theme;
 		document.documentElement.dataset.density = tw.density;
 	}, [
@@ -4279,31 +4642,95 @@ function Features() {
 							codes: [scaffoldCmd],
 							lang: "sh"
 						}),
+						/* @__PURE__ */ jsx("ul", { children: /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "npx create-feature-module" }),
+							" — ",
+							t.feat_ex_scaffold
+						] }) }),
 						/* @__PURE__ */ jsx("p", { children: t.docs_presenter_p }),
 						/* @__PURE__ */ jsx(SyntaxCodeBlock, {
 							tabs: ["cart.presenter.interface.ts"],
 							codes: [cartPresenterInterface]
 						}),
+						/* @__PURE__ */ jsx("ul", { children: /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "presentOne / presentMany / presentNotFound" }),
+							" —",
+							" ",
+							t.feat_ex_presenter_methods
+						] }) }),
 						/* @__PURE__ */ jsx("p", { children: t.docs_repo_p }),
 						/* @__PURE__ */ jsx(SyntaxCodeBlock, {
 							tabs: ["cart.repository.interface.ts"],
 							codes: [cartRepositoryInterface]
 						}),
+						/* @__PURE__ */ jsx("ul", { children: /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "findAll / findById / create / update / delete" }),
+							" —",
+							" ",
+							t.feat_ex_repo_methods
+						] }) }),
 						/* @__PURE__ */ jsx("p", { children: t.docs_service_p }),
 						/* @__PURE__ */ jsx(SyntaxCodeBlock, {
 							tabs: ["cart.service.interface.ts"],
 							codes: [cartServiceInterface]
 						}),
+						/* @__PURE__ */ jsx("ul", { children: /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "handleCreate / handleUpdate / handleDelete" }),
+							" —",
+							" ",
+							t.feat_ex_service_methods
+						] }) }),
 						/* @__PURE__ */ jsx("p", { children: t.docs_dto_p }),
 						/* @__PURE__ */ jsx(SyntaxCodeBlock, {
 							tabs: ["cart.dto.ts"],
 							codes: [cartDto]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "CreateCartDto / UpdateCartDto" }),
+								" — ",
+								t.feat_ex_dto_input
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "CartResponseDto" }),
+								" — ",
+								t.feat_ex_dto_response
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "CartDtoMapper.toResponse(List)" }),
+								" — ",
+								t.feat_ex_dto_mapper
+							] })
+						] }),
 						/* @__PURE__ */ jsx("p", { children: t.docs_use_case_p }),
 						/* @__PURE__ */ jsx(SyntaxCodeBlock, {
 							tabs: ["cart.use-case.ts"],
 							codes: [cartUseCase]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "constructor(private readonly repository)" }),
+								" —",
+								" ",
+								t.feat_ex_uc_ctor
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "crypto.randomUUID()" }),
+								" — ",
+								t.feat_ex_uc_uuid
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "existing.updateName(dto.name) / existing.touch()" }),
+								" —",
+								" ",
+								t.feat_ex_uc_update
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "delete(id): Promise<boolean>" }),
+								" — ",
+								t.feat_ex_uc_delete
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "structure",
 							className: "major",
@@ -4324,6 +4751,28 @@ function Features() {
 								structureCustom
 							]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "Clean Arch" }),
+								" — ",
+								t.feat_ex_tree_clean
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "Step by Step" }),
+								" — ",
+								t.feat_ex_tree_step
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "Simple" }),
+								" — ",
+								t.feat_ex_tree_simple
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "Custom" }),
+								" — ",
+								t.feat_ex_tree_custom
+							] })
+						] }),
 						/* @__PURE__ */ jsxs("div", {
 							className: "callout",
 							children: [/* @__PURE__ */ jsx(Icon, {
@@ -4348,6 +4797,37 @@ function Features() {
 							codes: [mainTs],
 							lang: "ts"
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "YamlParsing / LocalLanguageLoader" }),
+								" — ",
+								t.feat_ex_main_yaml
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsxs("code", { children: [
+									"new WebServer(",
+									"{",
+									" app, corsOriginOptions, ... ",
+									"}",
+									")"
+								] }),
+								" —",
+								" ",
+								t.feat_ex_main_webserver
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "app.onStartServer(routes, driverFactory, deps)" }),
+								" —",
+								" ",
+								t.feat_ex_main_onstart
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "onListeningOnServerEvent / onRequestOnServerEvent" }),
+								" —",
+								" ",
+								t.feat_ex_main_events
+							] })
+						] }),
 						/* @__PURE__ */ jsxs("p", { children: [
 							t.docs_running_after_a,
 							/* @__PURE__ */ jsx("code", { children: "GET /cart" }),
@@ -4364,12 +4844,51 @@ function Features() {
 							codes: [devtoolsCli],
 							lang: "sh"
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "opticore-installer" }),
+								" — ",
+								t.feat_ex_devtools_installer
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "create-feature-module" }),
+								" — ",
+								t.feat_ex_devtools_feature
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "app-manager" }),
+								" — ",
+								t.feat_ex_devtools_manager
+							] })
+						] }),
 						/* @__PURE__ */ jsx("p", { children: t.feat_devtools_p2 }),
 						/* @__PURE__ */ jsx(SyntaxCodeBlock, {
 							tabs: ["server.ts"],
 							codes: [hotReloadExample],
 							lang: "ts"
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "watchExtensions" }),
+								" — ",
+								t.feat_ex_hotreload_watch
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "hotReloadExtensions" }),
+								" — ",
+								t.feat_ex_hotreload_hot
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "debounceMs" }),
+								" — ",
+								t.feat_ex_hotreload_debounce
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "hotReload.attach(server)" }),
+								" — ",
+								t.feat_ex_hotreload_attach
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "logger",
 							className: "major",
@@ -4380,6 +4899,23 @@ function Features() {
 							tabs: ["logger.ts"],
 							codes: [loggerExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [/* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "new LoggerCore(loggerConfig(envPath))" }),
+							" —",
+							" ",
+							t.feat_ex_logger_core
+						] }), /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsxs("code", { children: [
+								"logger.info / warn / error(",
+								"{",
+								" title, message ",
+								"}",
+								")"
+							] }),
+							" —",
+							" ",
+							t.feat_ex_logger_levels
+						] })] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "environment",
 							className: "major",
@@ -4390,6 +4926,15 @@ function Features() {
 							tabs: ["env.ts"],
 							codes: [envExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [/* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "getEnvironmentValue(envPath)" }),
+							" — ",
+							t.feat_ex_env_get
+						] }), /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "env.appPort / env.defaultLocal" }),
+							" — ",
+							t.feat_ex_env_typed
+						] })] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "validation",
 							className: "major",
@@ -4400,6 +4945,44 @@ function Features() {
 							tabs: ["create-order.dto.ts"],
 							codes: [validationExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsxs("code", { children: [
+									"schema: ",
+									"{",
+									" field: [",
+									"{",
+									" rule, message ",
+									"}",
+									"] ",
+									"}"
+								] }),
+								" —",
+								" ",
+								t.feat_ex_val_schema
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsxs("code", { children: [
+									"{",
+									" rule: \"minLength\", args: [8] ",
+									"}"
+								] }),
+								" —",
+								" ",
+								t.feat_ex_val_args
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "new Validator(schema).validate(req.body)" }),
+								" —",
+								" ",
+								t.feat_ex_val_validate
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "ResponseHandler.error(...)" }),
+								" — ",
+								t.feat_ex_val_response
+							] })
+						] }),
 						/* @__PURE__ */ jsxs("div", {
 							className: "page-foot",
 							children: [/* @__PURE__ */ jsxs("a", {
@@ -4445,10 +5028,10 @@ function Features() {
 					value: tw.accent,
 					onChange: (v) => setTweak("accent", v),
 					options: [
-						"#f59042",
-						"#2A6FDB",
-						"#1F8A5B",
-						"#c84a8a"
+						"#0B5DF4",
+						"#276FF5",
+						"#094CC8",
+						"#073B9C"
 					]
 				})
 			}), /* @__PURE__ */ jsxs(TweakSection, {
@@ -4605,7 +5188,7 @@ const publicKey = fs.readFileSync("keys/public.pem", "utf8");
 const crypto = new SAsymmetricCryptionDataWithPublicRSAKey("en", ".env");
 const signature = crypto.verifyPublicRSAKey(privateKey, publicKey, "payload to sign");`;
 var TWEAK_DEFAULTS$2 = {
-	accent: "#f59042",
+	accent: "#0B5DF4",
 	theme: "dark",
 	density: "comfortable"
 };
@@ -4659,7 +5242,7 @@ function Helpers() {
 	}, []);
 	const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS$2);
 	useEffect(() => {
-		document.documentElement.style.setProperty("--accent", tw.accent);
+		document.documentElement.style.setProperty("--brand", tw.accent);
 		document.documentElement.dataset.theme = tw.theme;
 		document.documentElement.dataset.density = tw.density;
 	}, [
@@ -4718,6 +5301,24 @@ function Helpers() {
 							tabs: ["invoice.controller.ts"],
 							codes: [httpExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "ResponseHandler.success / .error" }),
+								" — ",
+								t.helpers_ex_http_rh
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "HttpStatusCode.NOT_FOUND / .OK / ..." }),
+								" —",
+								" ",
+								t.helpers_ex_http_status
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "try / catch" }),
+								" — ",
+								t.helpers_ex_http_catch
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "databases",
 							className: "major",
@@ -4736,12 +5337,72 @@ function Helpers() {
 								mongoExample
 							]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "new PostgresCore(user, pass, host, port, \"en\", db)" }),
+								" —",
+								" ",
+								t.helpers_ex_pg_ctor
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "db.connection() / db.getConnection()" }),
+								" —",
+								" ",
+								t.helpers_ex_pg_conn
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "QueryBuilder(\"users\").where(...).execute(sql)" }),
+								" —",
+								" ",
+								t.helpers_ex_pg_query
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsxs("code", { children: [
+									"db.query(",
+									"{",
+									" sql, values ",
+									"}",
+									")"
+								] }),
+								" — ",
+								t.helpers_ex_mysql_query
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsxs("code", { children: [
+									"where(\"age\", \"gte\", 18) / .sort(",
+									"{",
+									" ... ",
+									"}",
+									")"
+								] }),
+								" —",
+								" ",
+								t.helpers_ex_mongo_ops
+							] })
+						] }),
 						/* @__PURE__ */ jsx("p", { children: t.helpers_orm_p }),
 						/* @__PURE__ */ jsx(SyntaxCodeBlock, {
 							tabs: ["shell"],
 							codes: [ormOrchestratorExample],
 							lang: "sh"
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "init" }),
+								" — ",
+								t.helpers_ex_orm_init
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "make:model" }),
+								" — ",
+								t.helpers_ex_orm_make
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "list" }),
+								" — ",
+								t.helpers_ex_orm_list
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "cache",
 							className: "major",
@@ -4752,6 +5413,34 @@ function Helpers() {
 							tabs: ["cache.ts"],
 							codes: [cacheExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "storageType: \"memory\" | \"disk\" | \"hybrid\"" }),
+								" —",
+								" ",
+								t.helpers_ex_cache_storage
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "defaultTTL / maxSize" }),
+								" — ",
+								t.helpers_ex_cache_ttl
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "getWithCache(url)" }),
+								" — ",
+								t.helpers_ex_cache_get
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "_metadata.source" }),
+								" — ",
+								t.helpers_ex_cache_meta
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "invalidateCache(\"/posts/*\")" }),
+								" — ",
+								t.helpers_ex_cache_invalidate
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "gateway",
 							className: "major",
@@ -4762,6 +5451,41 @@ function Helpers() {
 							tabs: ["gateway.ts"],
 							codes: [gatewayExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "loadBalancer: \"round-robin\"" }),
+								" — ",
+								t.helpers_ex_gw_lb
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsxs("code", { children: [
+									"services: [",
+									"{",
+									" name, url, healthCheck ",
+									"}",
+									"]"
+								] }),
+								" —",
+								" ",
+								t.helpers_ex_gw_services
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "routes[].middlewares" }),
+								" — ",
+								t.helpers_ex_gw_middlewares
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsxs("code", { children: [
+									"circuitBreaker: ",
+									"{",
+									" failureThreshold, resetTimeout ",
+									"}"
+								] }),
+								" ",
+								"— ",
+								t.helpers_ex_gw_breaker
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "security",
 							className: "major",
@@ -4772,6 +5496,25 @@ function Helpers() {
 							tabs: ["sign.ts"],
 							codes: [securityExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "loaderTranslationFile(\"en\")" }),
+								" — ",
+								t.helpers_ex_sec_loader
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "new SAsymmetricCryptionDataWithPublicRSAKey(\"en\", \".env\")" }),
+								" ",
+								"— ",
+								t.helpers_ex_sec_ctor
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "verifyPublicRSAKey(privateKey, publicKey, payload)" }),
+								" —",
+								" ",
+								t.helpers_ex_sec_verify
+							] })
+						] }),
 						/* @__PURE__ */ jsxs("div", {
 							className: "page-foot",
 							children: [/* @__PURE__ */ jsxs("a", {
@@ -4817,10 +5560,10 @@ function Helpers() {
 					value: tw.accent,
 					onChange: (v) => setTweak("accent", v),
 					options: [
-						"#f59042",
-						"#2A6FDB",
-						"#1F8A5B",
-						"#c84a8a"
+						"#0B5DF4",
+						"#276FF5",
+						"#094CC8",
+						"#073B9C"
 					]
 				})
 			}), /* @__PURE__ */ jsxs(TweakSection, {
@@ -4910,7 +5653,7 @@ TranslationLoader.loadTranslations(path.join("src", "utils", "translations"));
 
 const message = TranslationLoader.t("mongoServerError", "en", { dbHost: "127.0.0.1" });`;
 var TWEAK_DEFAULTS$1 = {
-	accent: "#f59042",
+	accent: "#0B5DF4",
 	theme: "dark",
 	density: "comfortable"
 };
@@ -4959,7 +5702,7 @@ function Config() {
 	}, []);
 	const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS$1);
 	useEffect(() => {
-		document.documentElement.style.setProperty("--accent", tw.accent);
+		document.documentElement.style.setProperty("--brand", tw.accent);
 		document.documentElement.dataset.theme = tw.theme;
 		document.documentElement.dataset.density = tw.density;
 	}, [
@@ -5018,6 +5761,16 @@ function Config() {
 							tabs: ["config.service.ts"],
 							codes: [configServiceExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [/* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "getEnvironmentValue(envPath)" }),
+							" — ",
+							t.config_ex_service_get
+						] }), /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "env.appHost / env.appPort / env.dataBaseName" }),
+							" —",
+							" ",
+							t.config_ex_service_fields
+						] })] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "env-vars",
 							className: "major",
@@ -5028,6 +5781,39 @@ function Config() {
 							tabs: ["env.ts"],
 							codes: [envVarsExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "appHost / appPort" }),
+								" — ",
+								t.config_ex_env_app
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "dataBaseHost / ...Port / ...User / ...Password / ...Name" }),
+								" ",
+								"— ",
+								t.config_ex_env_db
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "defaultLocal / apiVersion" }),
+								" — ",
+								t.config_ex_env_locale
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "logLevelInfo / logFileEnabled" }),
+								" — ",
+								t.config_ex_env_log
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "hmrEnabled / hmrDebounceMs" }),
+								" — ",
+								t.config_ex_env_hmr
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "profileWebToolbar" }),
+								" — ",
+								t.config_ex_env_toolbar
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "yaml",
 							className: "major",
@@ -5038,6 +5824,17 @@ function Config() {
 							tabs: ["yaml.ts"],
 							codes: [yamlExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [/* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "new YamlParsing(env.defaultLocal, envPath)" }),
+							" —",
+							" ",
+							t.config_ex_yaml_ctor
+						] }), /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "yaml.readFile(environment.corsOptions)" }),
+							" —",
+							" ",
+							t.config_ex_yaml_read
+						] })] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "i18n",
 							className: "major",
@@ -5048,6 +5845,43 @@ function Config() {
 							tabs: ["opticore-loader-translation", "opticore-translator"],
 							codes: [i18nExample, i18nLowLevelExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "locationTranslationFile: [\"utils\", \"translations\"]" }),
+								" —",
+								" ",
+								t.config_ex_i18n_location
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "localLang: \"en\"" }),
+								" — ",
+								t.config_ex_i18n_locallang
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsxs("code", { children: [
+									"translate(",
+									"{",
+									" key, localeLanguage, params ",
+									"}",
+									")"
+								] }),
+								" —",
+								" ",
+								t.config_ex_i18n_translate
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "TranslationLoader.loadTranslations(dir)" }),
+								" —",
+								" ",
+								t.config_ex_i18n_load
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "TranslationLoader.t(key, locale, params)" }),
+								" —",
+								" ",
+								t.config_ex_i18n_t
+							] })
+						] }),
 						/* @__PURE__ */ jsxs("div", {
 							className: "page-foot",
 							children: [/* @__PURE__ */ jsxs("a", {
@@ -5093,10 +5927,10 @@ function Config() {
 					value: tw.accent,
 					onChange: (v) => setTweak("accent", v),
 					options: [
-						"#f59042",
-						"#2A6FDB",
-						"#1F8A5B",
-						"#c84a8a"
+						"#0B5DF4",
+						"#276FF5",
+						"#094CC8",
+						"#073B9C"
 					]
 				})
 			}), /* @__PURE__ */ jsxs(TweakSection, {
@@ -5204,7 +6038,7 @@ process.on(event.unhandledRejection, (reason, promise) =>
     serverListenEvent.unhandledRejection(reason, promise)
 );`;
 var TWEAK_DEFAULTS = {
-	accent: "#f59042",
+	accent: "#0B5DF4",
 	theme: "dark",
 	density: "comfortable"
 };
@@ -5253,7 +6087,7 @@ function Components() {
 	}, []);
 	const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS);
 	useEffect(() => {
-		document.documentElement.style.setProperty("--accent", tw.accent);
+		document.documentElement.style.setProperty("--brand", tw.accent);
 		document.documentElement.dataset.theme = tw.theme;
 		document.documentElement.dataset.density = tw.density;
 	}, [
@@ -5312,6 +6146,30 @@ function Components() {
 							tabs: ["middlewares.ts"],
 							codes: [middlewaresExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "extends BaseMiddleware" }),
+								" — ",
+								t.comp_ex_mw_base
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "req.headers[\"x-request-id\"] ??= ..." }),
+								" —",
+								" ",
+								t.comp_ex_mw_nullish
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "gateway.addMiddleware(...)" }),
+								" — ",
+								t.comp_ex_mw_add
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "new RateLimitMiddleware(100, 60000)" }),
+								" —",
+								" ",
+								t.comp_ex_mw_ratelimit
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "interceptors",
 							className: "major",
@@ -5322,6 +6180,16 @@ function Components() {
 							tabs: ["requestCallsEvent.ts"],
 							codes: [interceptorsExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [/* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "server.on(\"request\", ...)" }),
+							" — ",
+							t.comp_ex_int_onrequest
+						] }), /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: "requestCallsEvent(req, res, host, port, ts, envPath, \"en\")" }),
+							" ",
+							"— ",
+							t.comp_ex_int_args
+						] })] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "guards",
 							className: "major",
@@ -5332,6 +6200,32 @@ function Components() {
 							tabs: ["invoice.router.ts"],
 							codes: [guardsExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "TAuthenticatorFunction<ICustomContext>" }),
+								" —",
+								" ",
+								t.comp_ex_guard_type
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsxs("code", { children: [
+									"passport.authenticate(\"jwt\", ",
+									"{",
+									" session: false ",
+									"}",
+									")"
+								] }),
+								" ",
+								"— ",
+								t.comp_ex_guard_passport
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "routes(Controller, routes, jwtAuthenticator)" }),
+								" —",
+								" ",
+								t.comp_ex_guard_thirdarg
+							] })
+						] }),
 						/* @__PURE__ */ jsx("h2", {
 							id: "exceptions",
 							className: "major",
@@ -5342,6 +6236,30 @@ function Components() {
 							tabs: ["errors.ts"],
 							codes: [exceptionsExample]
 						}),
+						/* @__PURE__ */ jsxs("ul", { children: [
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "new StackTraceError(message, name, status, isOperational)" }),
+								" ",
+								"— ",
+								t.comp_ex_err_stacktrace
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "new ServerListenEventError(\"en\")" }),
+								" — ",
+								t.comp_ex_err_listen
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "event.uncaughtException / event.unhandledRejection" }),
+								" —",
+								" ",
+								t.comp_ex_err_event
+							] }),
+							/* @__PURE__ */ jsxs("li", { children: [
+								/* @__PURE__ */ jsx("code", { children: "(reason, promise) => ..." }),
+								" — ",
+								t.comp_ex_err_rejection
+							] })
+						] }),
 						/* @__PURE__ */ jsxs("div", {
 							className: "page-foot",
 							children: [/* @__PURE__ */ jsxs("a", {
@@ -5387,10 +6305,10 @@ function Components() {
 					value: tw.accent,
 					onChange: (v) => setTweak("accent", v),
 					options: [
-						"#f59042",
-						"#2A6FDB",
-						"#1F8A5B",
-						"#c84a8a"
+						"#0B5DF4",
+						"#276FF5",
+						"#094CC8",
+						"#073B9C"
 					]
 				})
 			}), /* @__PURE__ */ jsxs(TweakSection, {
@@ -5456,9 +6374,9 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": true,
-			"module": "/assets/root-BPuAfn6T.js",
+			"module": "/assets/root-Do_ITnxi.js",
 			"imports": ["/assets/jsx-runtime-DcGadwfq.js"],
-			"css": ["/assets/root-STRFda3-.css"],
+			"css": ["/assets/root-B9I1WpC7.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -5477,8 +6395,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-QfGjzfyI.js",
-			"imports": ["/assets/jsx-runtime-DcGadwfq.js", "/assets/TweaksPanel-D7BLbKnh.js"],
+			"module": "/assets/home-CxCrvcIV.js",
+			"imports": ["/assets/jsx-runtime-DcGadwfq.js", "/assets/TweaksPanel-nua4067s.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -5498,11 +6416,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs-YC8y0vxp.js",
+			"module": "/assets/docs-BV7NOmPa.js",
 			"imports": [
 				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-D7BLbKnh.js",
-				"/assets/SyntaxCodeBlock-CSqx52yS.js"
+				"/assets/TweaksPanel-nua4067s.js",
+				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -5523,11 +6441,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.core-concepts-Bw9rIp8b.js",
+			"module": "/assets/docs.core-concepts-ndS8sH8a.js",
 			"imports": [
 				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-D7BLbKnh.js",
-				"/assets/SyntaxCodeBlock-CSqx52yS.js"
+				"/assets/TweaksPanel-nua4067s.js",
+				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -5548,11 +6466,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.features-D1e2wj4U.js",
+			"module": "/assets/docs.features-DqrxTHDA.js",
 			"imports": [
 				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-D7BLbKnh.js",
-				"/assets/SyntaxCodeBlock-CSqx52yS.js"
+				"/assets/TweaksPanel-nua4067s.js",
+				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -5573,11 +6491,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.helpers-D7274WD-.js",
+			"module": "/assets/docs.helpers-DvMd5eYN.js",
 			"imports": [
 				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-D7BLbKnh.js",
-				"/assets/SyntaxCodeBlock-CSqx52yS.js"
+				"/assets/TweaksPanel-nua4067s.js",
+				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -5598,11 +6516,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.config-dD9SZ8HE.js",
+			"module": "/assets/docs.config-W58QHC_A.js",
 			"imports": [
 				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-D7BLbKnh.js",
-				"/assets/SyntaxCodeBlock-CSqx52yS.js"
+				"/assets/TweaksPanel-nua4067s.js",
+				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -5623,11 +6541,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.components-BMy2UJbN.js",
+			"module": "/assets/docs.components-CdWQVYXv.js",
 			"imports": [
 				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-D7BLbKnh.js",
-				"/assets/SyntaxCodeBlock-CSqx52yS.js"
+				"/assets/TweaksPanel-nua4067s.js",
+				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -5636,8 +6554,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-c1488f89.js",
-	"version": "c1488f89",
+	"url": "/assets/manifest-3fb44f7e.js",
+	"version": "3fb44f7e",
 	"sri": void 0
 };
 //#endregion

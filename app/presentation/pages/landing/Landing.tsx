@@ -249,7 +249,7 @@ const MAIN_CODE_LINES = [
     ["com", "// → ✓ 12 use cases · 4 adapters · ready in 184ms"],
 ] as const;
 
-const TWEAK_DEFAULTS = { accent: "#f59042", theme: "dark", density: "comfortable" };
+const TWEAK_DEFAULTS = { accent: "#0B5DF4", theme: "dark", density: "comfortable" };
 type PkgManager = "npm" | "pnpm" | "yarn" | "bun";
 
 export function Landing() {
@@ -274,7 +274,7 @@ export function Landing() {
 
     const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS);
     useEffect(() => {
-        document.documentElement.style.setProperty("--accent", tw.accent as string);
+        document.documentElement.style.setProperty("--brand", tw.accent as string);
         document.documentElement.dataset.theme = tw.theme as string;
         document.documentElement.dataset.density = tw.density as string;
     }, [tw.accent, tw.theme, tw.density]);
@@ -435,39 +435,21 @@ export function Landing() {
                                     </div>
                                 </li>
                                 <li>
-                                    <span
-                                        className="ring"
-                                        style={{
-                                            background: "#ffb273",
-                                            boxShadow: "0 0 0 4px rgba(255,178,115,0.18)",
-                                        }}
-                                    />
+                                    <span className="ring l2" />
                                     <div>
                                         <b>{t.arch_layer_2}</b>
                                         <span className="desc">{t.arch_layer_2_desc}</span>
                                     </div>
                                 </li>
                                 <li>
-                                    <span
-                                        className="ring"
-                                        style={{
-                                            background: "#a4abc0",
-                                            boxShadow: "0 0 0 4px rgba(164,171,192,0.18)",
-                                        }}
-                                    />
+                                    <span className="ring l3" />
                                     <div>
                                         <b>{t.arch_layer_3}</b>
                                         <span className="desc">{t.arch_layer_3_desc}</span>
                                     </div>
                                 </li>
                                 <li>
-                                    <span
-                                        className="ring"
-                                        style={{
-                                            background: "#6b7290",
-                                            boxShadow: "0 0 0 4px rgba(107,114,144,0.18)",
-                                        }}
-                                    />
+                                    <span className="ring l4" />
                                     <div>
                                         <b>{t.arch_layer_4}</b>
                                         <span className="desc">{t.arch_layer_4_desc}</span>
@@ -709,7 +691,7 @@ export function Landing() {
                         label="Color"
                         value={tw.accent as string}
                         onChange={(v) => setTweak("accent", v)}
-                        options={["#f59042", "#2A6FDB", "#1F8A5B", "#c84a8a"]}
+                        options={["#0B5DF4", "#276FF5", "#094CC8", "#073B9C"]}
                     />
                 </TweakSection>
                 <TweakSection label="Appearance">

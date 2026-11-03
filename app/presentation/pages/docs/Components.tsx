@@ -78,7 +78,7 @@ process.on(event.unhandledRejection, (reason, promise) =>
     serverListenEvent.unhandledRejection(reason, promise)
 );`;
 
-const TWEAK_DEFAULTS = { accent: "#f59042", theme: "dark", density: "comfortable" };
+const TWEAK_DEFAULTS = { accent: "#0B5DF4", theme: "dark", density: "comfortable" };
 
 export function Components() {
     const [searchOpen, setSearchOpen] = useState(false);
@@ -113,7 +113,7 @@ export function Components() {
 
     const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS);
     useEffect(() => {
-        document.documentElement.style.setProperty("--accent", tw.accent as string);
+        document.documentElement.style.setProperty("--brand", tw.accent as string);
         document.documentElement.dataset.theme = tw.theme as string;
         document.documentElement.dataset.density = tw.density as string;
     }, [tw.accent, tw.theme, tw.density]);
@@ -256,7 +256,7 @@ export function Components() {
                         label="Color"
                         value={tw.accent as string}
                         onChange={(v) => setTweak("accent", v)}
-                        options={["#f59042", "#2A6FDB", "#1F8A5B", "#c84a8a"]}
+                        options={["#0B5DF4", "#276FF5", "#094CC8", "#073B9C"]}
                     />
                 </TweakSection>
                 <TweakSection label="Appearance">
