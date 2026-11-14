@@ -12,6 +12,18 @@ import {
 import type { Route } from "./+types/root";
 import "./app.css";
 
+/**
+ * Defensive headers on every document response: no MIME sniffing, no framing (clickjacking), a strict referrer
+ * policy and no access to powerful browser features. Child routes without their own `headers` inherit these.
+ */
+export const headers: Route.HeadersFunction = () => ({
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+});
+
 export const links: Route.LinksFunction = () => [
     { rel: "icon", href: "/assets/opticorejs-logo.png" },
     { rel: "preconnect", href: "https://fonts.googleapis.com" },

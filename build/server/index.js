@@ -5,7 +5,7 @@ import { isbot } from "isbot";
 import { renderToPipeableStream } from "react-dom/server";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Fragment as Fragment$1, useCallback, useEffect, useMemo, useRef, useState } from "react";
-//#region \0rolldown/runtime.js
+// \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, no_symbols) => {
 	let target = {};
@@ -16,8 +16,7 @@ var __exportAll = (all, no_symbols) => {
 	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
 	return target;
 };
-//#endregion
-//#region node_modules/@react-router/dev/dist/config/defaults/entry.server.node.tsx
+// node_modules/@react-router/dev/dist/config/defaults/entry.server.node.tsx
 var entry_server_node_exports = /* @__PURE__ */ __exportAll({
 	default: () => handleRequest,
 	streamTimeout: () => streamTimeout
@@ -32,7 +31,7 @@ function handleRequest(request, responseStatusCode, responseHeaders, routerConte
 		let shellRendered = false;
 		let userAgent = request.headers.get("user-agent");
 		let readyOption = userAgent && isbot(userAgent) || routerContext.isSpaMode ? "onAllReady" : "onShellReady";
-		let timeoutId = setTimeout(() => abort(), streamTimeout + 1e3);
+		let timeoutId = setTimeout(() => abort(), 6e3);
 		const { pipe, abort } = renderToPipeableStream(/* @__PURE__ */ jsx(ServerRouter, {
 			context: routerContext,
 			url: request.url
@@ -62,13 +61,24 @@ function handleRequest(request, responseStatusCode, responseHeaders, routerConte
 		});
 	});
 }
-//#endregion
-//#region app/root.tsx
+// app/root.tsx
 var root_exports = /* @__PURE__ */ __exportAll({
 	ErrorBoundary: () => ErrorBoundary,
 	Layout: () => Layout,
 	default: () => root_default,
+	headers: () => headers,
 	links: () => links
+});
+/**
+* Defensive headers on every document response: no MIME sniffing, no framing (clickjacking), a strict referrer
+* policy and no access to powerful browser features. Child routes without their own `headers` inherit these.
+*/
+var headers = () => ({
+	"X-Content-Type-Options": "nosniff",
+	"X-Frame-Options": "DENY",
+	"Content-Security-Policy": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+	"Referrer-Policy": "strict-origin-when-cross-origin",
+	"Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()"
 });
 var links = () => [
 	{
@@ -111,7 +121,8 @@ function Layout({ children }) {
 var root_default = UNSAFE_withComponentProps(function App() {
 	const navigation = useNavigation();
 	const location = useLocation();
-	return /* @__PURE__ */ jsxs(Fragment, { children: [navigation.state !== "idle" && /* @__PURE__ */ jsx("div", { className: "nav-progress" }), /* @__PURE__ */ jsx("div", {
+	const isNavigating = navigation.state !== "idle";
+	return /* @__PURE__ */ jsxs(Fragment, { children: [isNavigating && /* @__PURE__ */ jsx("div", { className: "nav-progress" }), /* @__PURE__ */ jsx("div", {
 		className: "page-wrapper",
 		children: /* @__PURE__ */ jsx(Outlet, {})
 	}, location.pathname)] });
@@ -138,8 +149,7 @@ var ErrorBoundary = UNSAFE_withErrorBoundaryProps(function ErrorBoundary({ error
 		]
 	});
 });
-//#endregion
-//#region app/application/hooks/useCmdK.ts
+// app/application/hooks/useCmdK.ts
 function useCmdK(onOpen) {
 	useEffect(() => {
 		const handler = (e) => {
@@ -928,8 +938,7 @@ var TRANSLATIONS = {
 		toc_next: "Étapes suivantes"
 	}
 };
-//#endregion
-//#region app/infrastructure/persistence/localStorage.ts
+// app/infrastructure/persistence/localStorage.ts
 function getItem(key) {
 	if (typeof localStorage === "undefined") return null;
 	return localStorage.getItem(key);
@@ -938,8 +947,7 @@ function setItem(key, value) {
 	if (typeof localStorage === "undefined") return;
 	localStorage.setItem(key, value);
 }
-//#endregion
-//#region app/application/hooks/useLang.ts
+// app/application/hooks/useLang.ts
 function useLang() {
 	const [lang, setLangState] = useState(() => {
 		return getItem("opticore-lang") === "fr" ? "fr" : "en";
@@ -963,8 +971,7 @@ function useLang() {
 		TRANSLATIONS[lang] ?? TRANSLATIONS.en
 	];
 }
-//#endregion
-//#region app/application/hooks/useTweaks.ts
+// app/application/hooks/useTweaks.ts
 function useTweaks(defaults) {
 	const [values, setValues] = useState(defaults);
 	return [values, useCallback((keyOrEdits, val) => {
@@ -982,8 +989,7 @@ function useTweaks(defaults) {
 		}
 	}, [])];
 }
-//#endregion
-//#region app/presentation/components/shared/Icon.tsx
+// app/presentation/components/shared/Icon.tsx
 function Icon({ name, size = 18, ...rest }) {
 	const paths = {
 		arrow: /* @__PURE__ */ jsx("path", {
@@ -1144,8 +1150,7 @@ function Icon({ name, size = 18, ...rest }) {
 		children: paths[name]
 	});
 }
-//#endregion
-//#region app/adapters/search/searchCorpus.ts
+// app/adapters/search/searchCorpus.ts
 var SEARCH_CORPUS = [
 	{
 		group: "Getting Started",
@@ -1220,8 +1225,7 @@ var SEARCH_CORPUS = [
 		href: "/docs#postgres"
 	}
 ];
-//#endregion
-//#region app/presentation/components/shared/SearchDialog.tsx
+// app/presentation/components/shared/SearchDialog.tsx
 function SearchDialog({ open, onClose }) {
 	const [q, setQ] = useState("");
 	const [focused, setFocused] = useState(0);
@@ -1355,8 +1359,7 @@ function SearchDialog({ open, onClose }) {
 		})
 	});
 }
-//#endregion
-//#region app/application/hooks/useTheme.ts
+// app/application/hooks/useTheme.ts
 function useTheme() {
 	const [theme, setThemeState] = useState("dark");
 	useEffect(() => {
@@ -1367,8 +1370,7 @@ function useTheme() {
 	}, [theme]);
 	return [theme, setThemeState];
 }
-//#endregion
-//#region app/presentation/components/shared/LangSwitch.tsx
+// app/presentation/components/shared/LangSwitch.tsx
 function LangSwitch() {
 	const [lang, setLang] = useLang();
 	return /* @__PURE__ */ jsx("div", {
@@ -1401,12 +1403,10 @@ function LangSwitch() {
 		}, l))
 	});
 }
-//#endregion
-//#region app/core/entities/version.ts
+// app/core/entities/version.ts
 var APP_VERSIONS = ["1.0"];
 var DEFAULT_APP_VERSION = APP_VERSIONS[0];
-//#endregion
-//#region app/application/hooks/useVersion.ts
+// app/application/hooks/useVersion.ts
 function useVersion() {
 	const [version, setVersionState] = useState(() => {
 		const stored = getItem("opticore-version");
@@ -1426,8 +1426,7 @@ function useVersion() {
 	}, []);
 	return [version, setVersionState];
 }
-//#endregion
-//#region app/presentation/components/shared/VersionSwitch.tsx
+// app/presentation/components/shared/VersionSwitch.tsx
 function VersionSwitch() {
 	const [version, setVersion] = useVersion();
 	return /* @__PURE__ */ jsxs("span", {
@@ -1448,8 +1447,7 @@ function VersionSwitch() {
 		})]
 	});
 }
-//#endregion
-//#region app/presentation/components/shared/TopNav.tsx
+// app/presentation/components/shared/TopNav.tsx
 function TopNav({ active, onSearch }) {
 	const [theme, setTheme] = useTheme();
 	const [, , t] = useLang();
@@ -1558,8 +1556,7 @@ function TopNav({ active, onSearch }) {
 		})
 	});
 }
-//#endregion
-//#region app/presentation/components/tweaks/TweaksPanel.tsx
+// app/presentation/components/tweaks/TweaksPanel.tsx
 var TWEAKS_STYLE = `
   .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
     max-height:calc(100vh - 32px);display:flex;flex-direction:column;
@@ -1877,9 +1874,10 @@ function TweakSelect({ label, value, options, onChange }) {
 			onChange: (e) => onChange(e.target.value),
 			children: options.map((o) => {
 				const v = typeof o === "object" ? o.value : o;
+				const l = typeof o === "object" ? o.label : o;
 				return /* @__PURE__ */ jsx("option", {
 					value: v,
-					children: typeof o === "object" ? o.label : o
+					children: l
 				}, v);
 			})
 		})
@@ -1926,8 +1924,7 @@ function TweakColor({ label, value, options, onChange }) {
 		})
 	});
 }
-//#endregion
-//#region app/presentation/pages/landing/CodeLines.tsx
+// app/presentation/pages/landing/CodeLines.tsx
 var CLS$1 = {
 	com: "tk-com",
 	key: "tk-key",
@@ -1957,8 +1954,7 @@ function CodeLines({ lines }) {
 		})
 	});
 }
-//#endregion
-//#region app/presentation/pages/landing/Landing.tsx
+// app/presentation/pages/landing/Landing.tsx
 var HERO_CODE_LINES = [
 	["com", "// app/use-cases/create-order.use-case.ts"],
 	["mix", [
@@ -2754,8 +2750,7 @@ function Landing() {
 		})
 	] });
 }
-//#endregion
-//#region app/routes/home.tsx
+// app/routes/home.tsx
 var home_exports = /* @__PURE__ */ __exportAll({
 	default: () => home_default,
 	meta: () => meta$6
@@ -2769,8 +2764,7 @@ function meta$6() {
 var home_default = UNSAFE_withComponentProps(function Home() {
 	return /* @__PURE__ */ jsx(Landing, {});
 });
-//#endregion
-//#region app/presentation/pages/docs/DocsSidebar.tsx
+// app/presentation/pages/docs/DocsSidebar.tsx
 function DocsSidebar({ activeId, onScrollTo }) {
 	const [, , t] = useLang();
 	const { pathname } = useLocation();
@@ -2922,7 +2916,8 @@ function DocsSidebar({ activeId, onScrollTo }) {
 	return /* @__PURE__ */ jsx("aside", {
 		className: "docs-side",
 		children: SIDEBAR.map((group) => {
-			const isCurrent = normPath === group.path.replace(/\/$/, "");
+			const groupPath = group.path.replace(/\/$/, "");
+			const isCurrent = normPath === groupPath;
 			return /* @__PURE__ */ jsxs("div", {
 				className: "side-group",
 				children: [/* @__PURE__ */ jsx(Link, {
@@ -2951,8 +2946,7 @@ function DocsSidebar({ activeId, onScrollTo }) {
 		})
 	});
 }
-//#endregion
-//#region app/presentation/pages/docs/SyntaxCodeBlock.tsx
+// app/presentation/pages/docs/SyntaxCodeBlock.tsx
 var CLS = {
 	key: "tk-key",
 	cls: "tk-cls",
@@ -2964,7 +2958,7 @@ var CLS = {
 	mu: "tk-mu",
 	t: "tk"
 };
-var TS_KW = new Set([
+var TS_KW = /* @__PURE__ */ new Set([
 	"import",
 	"export",
 	"from",
@@ -3018,7 +3012,7 @@ var TS_KW = new Set([
 	"yield",
 	"enum"
 ]);
-var SH_KW = new Set([
+var SH_KW = /* @__PURE__ */ new Set([
 	"cd",
 	"run",
 	"create",
@@ -3226,8 +3220,7 @@ function SyntaxCodeBlock({ tabs, codes, lang = "ts" }) {
 		}, si)), li < lines.length - 1 && "\n"] }, li)) })]
 	});
 }
-//#endregion
-//#region app/presentation/pages/docs/Docs.tsx
+// app/presentation/pages/docs/Docs.tsx
 var installNpm = `npm create opticore@latest my-app\ncd my-app\nnpm run dev`;
 var installPnpm = `pnpm create opticore my-app\ncd my-app\npnpm dev`;
 var installYarn = `yarn create opticore my-app\ncd my-app\nyarn dev`;
@@ -3586,8 +3579,7 @@ function Docs() {
 		})
 	] });
 }
-//#endregion
-//#region app/routes/docs.tsx
+// app/routes/docs.tsx
 var docs_exports = /* @__PURE__ */ __exportAll({
 	default: () => docs_default,
 	meta: () => meta$5
@@ -3601,8 +3593,7 @@ function meta$5() {
 var docs_default = UNSAFE_withComponentProps(function DocsRoute() {
 	return /* @__PURE__ */ jsx(Docs, {});
 });
-//#endregion
-//#region app/presentation/pages/docs/CoreConcepts.tsx
+// app/presentation/pages/docs/CoreConcepts.tsx
 var entityExample = `export class InvoiceEntity {
   private readonly _id: string;
   private _amount: number;
@@ -4121,8 +4112,7 @@ function CoreConcepts() {
 		})
 	] });
 }
-//#endregion
-//#region app/routes/docs.core-concepts.tsx
+// app/routes/docs.core-concepts.tsx
 var docs_core_concepts_exports = /* @__PURE__ */ __exportAll({
 	default: () => docs_core_concepts_default,
 	meta: () => meta$4
@@ -4133,8 +4123,7 @@ function meta$4() {
 var docs_core_concepts_default = UNSAFE_withComponentProps(function CoreConceptsRoute() {
 	return /* @__PURE__ */ jsx(CoreConcepts, {});
 });
-//#endregion
-//#region app/presentation/pages/docs/TreeBlock.tsx
+// app/presentation/pages/docs/TreeBlock.tsx
 function compact(line) {
 	return line.replace(/│   /g, "│ ").replace(/    /g, "  ").replace(/├── /g, "├─ ").replace(/└── /g, "└─ ");
 }
@@ -4255,8 +4244,7 @@ function TreeBlock({ tabs, trees }) {
 		}, si)), li < lines.length - 1 && "\n"] }, li)) })]
 	});
 }
-//#endregion
-//#region app/presentation/pages/docs/Features.tsx
+// app/presentation/pages/docs/Features.tsx
 var scaffoldCmd = `npx create-feature-module`;
 var cartPresenterInterface = `import { CartResponseDto } from "../../dtos/cart.dto";
 
@@ -5063,8 +5051,7 @@ function Features() {
 		})
 	] });
 }
-//#endregion
-//#region app/routes/docs.features.tsx
+// app/routes/docs.features.tsx
 var docs_features_exports = /* @__PURE__ */ __exportAll({
 	default: () => docs_features_default,
 	meta: () => meta$3
@@ -5075,8 +5062,7 @@ function meta$3() {
 var docs_features_default = UNSAFE_withComponentProps(function FeaturesRoute() {
 	return /* @__PURE__ */ jsx(Features, {});
 });
-//#endregion
-//#region app/presentation/pages/docs/Helpers.tsx
+// app/presentation/pages/docs/Helpers.tsx
 var httpExample = `import { Request, Response } from "express";
 import { ResponseHandler, HttpStatusCode } from "opticore-http-response";
 
@@ -5595,8 +5581,7 @@ function Helpers() {
 		})
 	] });
 }
-//#endregion
-//#region app/routes/docs.helpers.tsx
+// app/routes/docs.helpers.tsx
 var docs_helpers_exports = /* @__PURE__ */ __exportAll({
 	default: () => docs_helpers_default,
 	meta: () => meta$2
@@ -5607,8 +5592,7 @@ function meta$2() {
 var docs_helpers_default = UNSAFE_withComponentProps(function HelpersRoute() {
 	return /* @__PURE__ */ jsx(Helpers, {});
 });
-//#endregion
-//#region app/presentation/pages/docs/Config.tsx
+// app/presentation/pages/docs/Config.tsx
 var configServiceExample = `import { getEnvironmentValue } from "opticore-env-access";
 import { envPath } from "opticore-webapp";
 
@@ -5962,8 +5946,7 @@ function Config() {
 		})
 	] });
 }
-//#endregion
-//#region app/routes/docs.config.tsx
+// app/routes/docs.config.tsx
 var docs_config_exports = /* @__PURE__ */ __exportAll({
 	default: () => docs_config_default,
 	meta: () => meta$1
@@ -5974,8 +5957,7 @@ function meta$1() {
 var docs_config_default = UNSAFE_withComponentProps(function ConfigRoute() {
 	return /* @__PURE__ */ jsx(Config, {});
 });
-//#endregion
-//#region app/presentation/pages/docs/Components.tsx
+// app/presentation/pages/docs/Components.tsx
 var middlewaresExample = `import { APIGateway, BaseMiddleware, LoggingMiddleware, RateLimitMiddleware } from "opticore-api-gateway";
 
 class RequestIdMiddleware extends BaseMiddleware {
@@ -6340,8 +6322,7 @@ function Components() {
 		})
 	] });
 }
-//#endregion
-//#region app/routes/docs.components.tsx
+// app/routes/docs.components.tsx
 var docs_components_exports = /* @__PURE__ */ __exportAll({
 	default: () => docs_components_default,
 	meta: () => meta
@@ -6352,12 +6333,11 @@ function meta() {
 var docs_components_default = UNSAFE_withComponentProps(function ComponentsRoute() {
 	return /* @__PURE__ */ jsx(Components, {});
 });
-//#endregion
-//#region \0virtual:react-router/server-manifest
+// \0virtual:react-router/server-manifest
 var server_manifest_default = {
 	"entry": {
-		"module": "/assets/entry.client-mhMX_w3H.js",
-		"imports": ["/assets/jsx-runtime-DcGadwfq.js"],
+		"module": "/assets/entry.client-Dgn1TTJN.js",
+		"imports": ["/assets/jsx-runtime-Yykwgpsd.js"],
 		"css": []
 	},
 	"routes": {
@@ -6374,9 +6354,9 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": true,
-			"module": "/assets/root-Do_ITnxi.js",
-			"imports": ["/assets/jsx-runtime-DcGadwfq.js"],
-			"css": ["/assets/root-B9I1WpC7.css"],
+			"module": "/assets/root-Bf07Ufkv.js",
+			"imports": ["/assets/jsx-runtime-Yykwgpsd.js", "/assets/lib-D4DplKFp.js"],
+			"css": ["/assets/root-CD7MtRPh.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -6395,8 +6375,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-CxCrvcIV.js",
-			"imports": ["/assets/jsx-runtime-DcGadwfq.js", "/assets/TweaksPanel-nua4067s.js"],
+			"module": "/assets/home-KX-As5ym.js",
+			"imports": [
+				"/assets/jsx-runtime-Yykwgpsd.js",
+				"/assets/lib-D4DplKFp.js",
+				"/assets/TweaksPanel-BDqpZgg-.js"
+			],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -6416,11 +6400,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs-BV7NOmPa.js",
+			"module": "/assets/docs-vK0qX-Rs.js",
 			"imports": [
-				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-nua4067s.js",
-				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
+				"/assets/jsx-runtime-Yykwgpsd.js",
+				"/assets/TweaksPanel-BDqpZgg-.js",
+				"/assets/SyntaxCodeBlock-CiGb3YMU.js",
+				"/assets/lib-D4DplKFp.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -6441,11 +6426,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.core-concepts-ndS8sH8a.js",
+			"module": "/assets/docs.core-concepts-B-V-FYgK.js",
 			"imports": [
-				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-nua4067s.js",
-				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
+				"/assets/jsx-runtime-Yykwgpsd.js",
+				"/assets/TweaksPanel-BDqpZgg-.js",
+				"/assets/SyntaxCodeBlock-CiGb3YMU.js",
+				"/assets/lib-D4DplKFp.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -6466,11 +6452,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.features-DqrxTHDA.js",
+			"module": "/assets/docs.features-C37QVpmb.js",
 			"imports": [
-				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-nua4067s.js",
-				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
+				"/assets/jsx-runtime-Yykwgpsd.js",
+				"/assets/TweaksPanel-BDqpZgg-.js",
+				"/assets/SyntaxCodeBlock-CiGb3YMU.js",
+				"/assets/lib-D4DplKFp.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -6491,11 +6478,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.helpers-DvMd5eYN.js",
+			"module": "/assets/docs.helpers-DP9uSw29.js",
 			"imports": [
-				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-nua4067s.js",
-				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
+				"/assets/jsx-runtime-Yykwgpsd.js",
+				"/assets/TweaksPanel-BDqpZgg-.js",
+				"/assets/SyntaxCodeBlock-CiGb3YMU.js",
+				"/assets/lib-D4DplKFp.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -6516,11 +6504,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.config-W58QHC_A.js",
+			"module": "/assets/docs.config-DnnWRBRJ.js",
 			"imports": [
-				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-nua4067s.js",
-				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
+				"/assets/jsx-runtime-Yykwgpsd.js",
+				"/assets/TweaksPanel-BDqpZgg-.js",
+				"/assets/SyntaxCodeBlock-CiGb3YMU.js",
+				"/assets/lib-D4DplKFp.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -6541,11 +6530,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/docs.components-CdWQVYXv.js",
+			"module": "/assets/docs.components-C7hdXmOh.js",
 			"imports": [
-				"/assets/jsx-runtime-DcGadwfq.js",
-				"/assets/TweaksPanel-nua4067s.js",
-				"/assets/SyntaxCodeBlock-BKNdOZ20.js"
+				"/assets/jsx-runtime-Yykwgpsd.js",
+				"/assets/TweaksPanel-BDqpZgg-.js",
+				"/assets/SyntaxCodeBlock-CiGb3YMU.js",
+				"/assets/lib-D4DplKFp.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -6554,24 +6544,21 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-3fb44f7e.js",
-	"version": "3fb44f7e",
+	"url": "/assets/manifest-e80a4319.js",
+	"version": "e80a4319",
 	"sri": void 0
 };
-//#endregion
-//#region \0virtual:react-router/server-build
+// \0virtual:react-router/server-build
 var assetsBuildDirectory = "build/client";
 var basename = "/";
 var future = {
-	"unstable_optimizeDeps": false,
-	"v8_passThroughRequests": false,
-	"unstable_trailingSlashAwareDataRequests": false,
-	"unstable_previewServerPrerendering": false,
-	"v8_middleware": false,
-	"v8_splitRouteModules": false,
-	"v8_viteEnvironmentApi": false
+	"unstable_customRouteDiscovery": false,
+	"unstable_enableNodeReadableStream": false,
+	"unstable_optimizeDeps": false
 };
 var ssr = true;
+var unstable_apiOnly = false;
+var unstable_apiServerOrigin = void 0;
 var isSpaMode = false;
 var prerender = [];
 var routeDiscovery = {
@@ -6647,5 +6634,4 @@ var routes = {
 	}
 };
 var allowedActionOrigins = false;
-//#endregion
-export { allowedActionOrigins, server_manifest_default as assets, assetsBuildDirectory, basename, entry, future, isSpaMode, prerender, publicPath, routeDiscovery, routes, ssr };
+export { allowedActionOrigins, server_manifest_default as assets, assetsBuildDirectory, basename, entry, future, isSpaMode, prerender, publicPath, routeDiscovery, routes, ssr, unstable_apiOnly, unstable_apiServerOrigin };
