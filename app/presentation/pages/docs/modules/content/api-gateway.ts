@@ -25,7 +25,7 @@ const gateway = new APIGateway({
             path: "/api/products",
             method: "get",
             serviceName: "product-service",
-            target: ["http://product-1:4002", "http://product-2:4002"], // array → strategy applied
+            target: ["http://product-1:4002", "http://product-2:4002"], // balanced over both "product-service" instances
         },
         {
             path: "/api/users",
@@ -47,16 +47,20 @@ const configRef = `interface IGatewayConfig {
     globalMiddlewares?: any[];   // (req, res, next) functions or BaseMiddleware instances
     loadBalancer?: "round-robin" | "weighted" | "random" | "least-connections"; // default "round-robin"
     enableLogging?: boolean;     // logs the duration of every proxied call
+    enableMetrics?: boolean;     // per-service counters, read with gateway.getMetrics()
     maxBodySize?: number;        // standalone mode only, default 1 MiB
 }
 
 interface IServiceConfig {
     name: string;                // instances sharing a name are load-balanced
     url: string;
-    healthCheck?: string;
+    healthCheck?: string;        // e.g. "/health", polled with GET (same origin only)
+    healthCheckInterval?: number;// ms between two checks, default 30000
+    healthCheckTimeout?: number; // default: the interval, at most 5000
     weight?: number;             // used by the "weighted" strategy
-    timeout?: number;            // forwarding timeout (ms)
-    retries?: number;
+    timeout?: number;            // forwarding timeout (ms), unless the route sets one
+    retries?: number;            // unless the route sets its own
+    circuitBreaker?: { failureThreshold: number; resetTimeout: number; halfOpenMaxAttempts: number };
 }
 
 interface IRouteConfig {
@@ -65,8 +69,8 @@ interface IRouteConfig {
     target: string | string[];
     serviceName?: string;        // always set it
     middlewares?: any[];
-    timeout?: number;
-    retries?: number;
+    timeout?: number;            // wins over the service's timeout
+    retries?: number;            // extra attempts on another instance (max 10)
     circuitBreaker?: { failureThreshold: number; resetTimeout: number; halfOpenMaxAttempts: number };
 }`;
 
@@ -191,7 +195,8 @@ export const apiGatewayDoc: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`addRoute(cfg)`, `registerService(svc)`, `addMiddleware(fn)` — modify the gateway at runtime.",
-                            "`stop()` — closes the server.",
+                            "`stop()` — stops the health checks and closes the server (call it on shutdown in web-app mode too).",
+                            "`getMetrics()` — requests, errors, retries and average duration per service, when `enableMetrics` is set.",
                             "`getExpressMiddleware()` — the same proxy as an Express middleware.",
                         ],
                     },
@@ -209,16 +214,16 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Instances are taken from the **service registry by `serviceName`**, not from the URLs listed in `target`. To balance between several instances, declare several `services` entries with the **same `name`**.",
+                            "Instances are taken from the **service registry by `serviceName`**: every `services` entry sharing the route's service `name` is an instance. To balance between several instances, declare several `services` entries with the **same `name`**.",
                     },
                     {
                         kind: "list",
                         items: [
                             "`round-robin` (default), `weighted` (uses `weight`), `random`, `least-connections`.",
-                            "`target` as an **array** → the strategy is applied; as a **string** → always the first instance.",
-                            "Without `serviceName`, the name is guessed from the hostname of `target`: always set it explicitly.",
+                            "Whether `target` is a string or an array, the strategy is applied over **every healthy instance** of the service.",
+                            "Without `serviceName`, the declared service whose `url` has the origin of `target` is used (then the hostname of `target`): setting it explicitly stays clearer.",
                             "The request path is forwarded as-is on the instance origin (a base path in `url` is not kept); a target leaving that origin is refused (SSRF protection).",
-                            "Forwarding timeout: `service.timeout`, then the route `timeout`, then 30 000 ms.",
+                            "Forwarding timeout: the `timeout` of the route being served, then `service.timeout`, then 30 000 ms.",
                         ],
                     },
                     { kind: "p", text: "The registry and the balancer are exported for your own tooling:" },
@@ -234,8 +239,8 @@ export const apiGatewayDoc: ModuleDocI18n = {
                         items: [
                             "`new AuthMiddleware(apiKeys)` — reads the `x-api-key` header or `?apiKey=`. Missing → 401, unknown → 403. SHA-256 constant-time comparison; an empty list refuses everything.",
                             "`new RateLimitMiddleware(requestsPerWindow = 100, windowMs = 60000, { trustProxy })` — fixed window per IP, `X-RateLimit-Limit / Remaining / Reset` headers, 429 `{ error, retryAfter }` when exceeded. With `trustProxy`, the last `X-Forwarded-For` address is used.",
-                            "`new LoggingMiddleware()` — logs method, path (without query string), status and duration.",
-                            "`new ValidationMiddleware(schema, \"body\" | \"query\" | \"params\" | \"all\")` — validates with an `opticore-validator` schema and answers 400 `{ message: \"Validation failed\", errors }`.",
+                            "`new LoggingMiddleware(level)` — logs method, path (without query string), status and duration: `\"info\"` (default) every request, `\"debug\"` also a line on arrival, `\"error\"` only the 5xx answers.",
+                            "`new ValidationMiddleware(schema, \"body\" | \"query\" | \"params\" | \"all\")` — validates with an `opticore-validator` schema and answers 400 `{ message: \"Validation failed\", errors }`, mounted in a web app as well as with `start()`.",
                         ],
                     },
                     { kind: "code", tabs: ["validation.ts", "request-id.middleware.ts"], codes: [validation, custom] },
@@ -279,7 +284,24 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Every instance has its own circuit breaker: after **5** consecutive failures it opens and the instance is removed from the healthy pool; after **30 s** it goes half-open and lets **3** attempts through before closing again.",
+                            "Every instance has its own circuit breaker, configured by the service's `circuitBreaker`, else by the `circuitBreaker` of the routes targeting the service, else by the defaults: after **5** failures it opens and the instance leaves the healthy pool; after **30 s** it goes half-open and needs **3** successful probes to close again. " +
+                            "A failure is a network error, a timeout or a **502 / 503 / 504** answer; a 500 is an application error, passed to the client without counting against the instance.",
+                    },
+                    { kind: "h3", id: "retries", text: "Retries" },
+                    {
+                        kind: "list",
+                        items: [
+                            "`retries: n` (route, else service; max 10) sends a failed attempt again, each time to a healthy instance not tried yet when there is one.",
+                            "`GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE` are retried after a network error, a timeout or a 502 / 503 / 504.",
+                            "`POST` and `PATCH` are retried **only when the connection was refused**: the service never received the request, so it cannot be applied twice.",
+                        ],
+                    },
+                    { kind: "h3", id: "health-checks", text: "Health checks" },
+                    {
+                        kind: "p",
+                        text:
+                            "With `healthCheck: \"/health\"`, each instance is polled with GET right away, then every `healthCheckInterval` ms (30 s by default). A 2xx / 3xx answer marks it healthy; anything else, an error or a timeout takes it out of the load balancer until a later check succeeds. " +
+                            "The URL must stay on the instance's origin, and the timers never keep the process alive — `stop()` clears them.",
                     },
                     { kind: "h3", id: "http-client", text: "HttpClient" },
                     {
@@ -295,10 +317,10 @@ export const apiGatewayDoc: ModuleDocI18n = {
                 blocks: [
                     {
                         kind: "callout",
-                        title: "Current limits (v1.0.8).",
+                        title: "Version note.",
                         text:
-                            "The route-level `circuitBreaker` options and `retries` are not applied yet (the breaker uses the fixed 5 / 30 s / 3 values, and failed calls are not retried). " +
-                            "`healthCheck` URLs are not polled yet: instances are marked healthy again every 30 s. `ValidationMiddleware` needs Express responses, so use it when the gateway is mounted in a web app, not with `start()`.",
+                            "Configurable circuit breakers, `retries`, polled `healthCheck` URLs, `getMetrics()`, log levels and `ValidationMiddleware` with `start()` come with the release following v1.0.8. " +
+                            "In v1.0.8 the breaker uses fixed 5 / 30 s / 3 values, failed calls are not retried, health checks are not polled and a string `target` always uses the first instance.",
                     },
                 ],
             },
@@ -339,7 +361,8 @@ export const apiGatewayDoc: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`addRoute(cfg)`, `registerService(svc)`, `addMiddleware(fn)` — modifient la gateway à chaud.",
-                            "`stop()` — ferme le serveur.",
+                            "`stop()` — arrête les health checks et ferme le serveur (à appeler aussi à l'arrêt quand la gateway est montée dans une application web).",
+                            "`getMetrics()` — requêtes, erreurs, retries et durée moyenne par service, quand `enableMetrics` est activé.",
                             "`getExpressMiddleware()` — le même proxy sous forme de middleware Express.",
                         ],
                     },
@@ -357,16 +380,16 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Les instances viennent du **registre de services, par `serviceName`**, et non des URL listées dans `target`. Pour répartir sur plusieurs instances, déclarez plusieurs entrées `services` portant le **même `name`**.",
+                            "Les instances viennent du **registre de services, par `serviceName`** : chaque entrée `services` portant le `name` du service de la route est une instance. Pour répartir sur plusieurs instances, déclarez plusieurs entrées `services` portant le **même `name`**.",
                     },
                     {
                         kind: "list",
                         items: [
                             "`round-robin` (par défaut), `weighted` (utilise `weight`), `random`, `least-connections`.",
-                            "`target` sous forme de **tableau** → la stratégie s'applique ; sous forme de **chaîne** → toujours la première instance.",
-                            "Sans `serviceName`, le nom est déduit du nom d'hôte de `target` : renseignez-le toujours explicitement.",
+                            "Que `target` soit une chaîne ou un tableau, la stratégie s'applique à **toutes les instances saines** du service.",
+                            "Sans `serviceName`, c'est le service déclaré dont l'`url` a l'origine de `target` qui est utilisé (sinon le nom d'hôte de `target`) : le renseigner explicitement reste plus clair.",
                             "Le chemin de la requête est transmis tel quel sur l'origine de l'instance (un chemin de base dans `url` n'est pas conservé) ; une cible qui sortirait de cette origine est refusée (protection SSRF).",
-                            "Délai de transfert : `service.timeout`, puis le `timeout` de la route, puis 30 000 ms.",
+                            "Délai de transfert : le `timeout` de la route appelée, puis `service.timeout`, puis 30 000 ms.",
                         ],
                     },
                     { kind: "p", text: "Le registre et le répartiteur sont exportés pour vos propres outils :" },
@@ -382,8 +405,8 @@ export const apiGatewayDoc: ModuleDocI18n = {
                         items: [
                             "`new AuthMiddleware(apiKeys)` — lit l'en-tête `x-api-key` ou `?apiKey=`. Absente → 401, inconnue → 403. Comparaison SHA-256 en temps constant ; une liste vide refuse tout.",
                             "`new RateLimitMiddleware(requestsPerWindow = 100, windowMs = 60000, { trustProxy })` — fenêtre fixe par IP, en-têtes `X-RateLimit-Limit / Remaining / Reset`, 429 `{ error, retryAfter }` en cas de dépassement. Avec `trustProxy`, la dernière adresse de `X-Forwarded-For` est utilisée.",
-                            "`new LoggingMiddleware()` — journalise la méthode, le chemin (sans query string), le statut et la durée.",
-                            "`new ValidationMiddleware(schema, \"body\" | \"query\" | \"params\" | \"all\")` — valide avec un schéma `opticore-validator` et répond 400 `{ message: \"Validation failed\", errors }`.",
+                            "`new LoggingMiddleware(level)` — journalise la méthode, le chemin (sans query string), le statut et la durée : `\"info\"` (par défaut) chaque requête, `\"debug\"` aussi une ligne à l'arrivée, `\"error\"` uniquement les réponses 5xx.",
+                            "`new ValidationMiddleware(schema, \"body\" | \"query\" | \"params\" | \"all\")` — valide avec un schéma `opticore-validator` et répond 400 `{ message: \"Validation failed\", errors }`, aussi bien montée dans une application web qu'avec `start()`.",
                         ],
                     },
                     { kind: "code", tabs: ["validation.ts", "request-id.middleware.ts"], codes: [validation, custom] },
@@ -423,7 +446,24 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Chaque instance possède son propre disjoncteur : après **5** échecs consécutifs il s'ouvre et l'instance sort du pool sain ; au bout de **30 s** il passe en semi-ouvert et laisse passer **3** tentatives avant de se refermer.",
+                            "Chaque instance possède son propre disjoncteur, configuré par le `circuitBreaker` du service, sinon par celui des routes qui ciblent ce service, sinon par les valeurs par défaut : après **5** échecs il s'ouvre et l'instance sort du pool sain ; au bout de **30 s** il passe en semi-ouvert et doit réussir **3** essais pour se refermer. " +
+                            "Un échec, c'est une erreur réseau, un timeout ou une réponse **502 / 503 / 504** ; un 500 est une erreur applicative, transmise au client sans pénaliser l'instance.",
+                    },
+                    { kind: "h3", id: "retries", text: "Nouvelles tentatives (retries)" },
+                    {
+                        kind: "list",
+                        items: [
+                            "`retries: n` (route, sinon service ; 10 au maximum) renvoie une tentative échouée, à chaque fois vers une instance saine pas encore essayée quand il y en a une.",
+                            "`GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE` sont rejoués après une erreur réseau, un timeout ou un 502 / 503 / 504.",
+                            "`POST` et `PATCH` ne sont rejoués **que si la connexion a été refusée** : le service n'a jamais reçu la requête, elle ne peut donc pas être appliquée deux fois.",
+                        ],
+                    },
+                    { kind: "h3", id: "health-checks", text: "Health checks" },
+                    {
+                        kind: "p",
+                        text:
+                            "Avec `healthCheck: \"/health\"`, chaque instance est interrogée en GET tout de suite, puis toutes les `healthCheckInterval` ms (30 s par défaut). Une réponse 2xx / 3xx la marque saine ; toute autre réponse, une erreur ou un timeout la retire de la répartition jusqu'à ce qu'un check suivant réussisse. " +
+                            "L'URL doit rester sur l'origine de l'instance, et les timers ne maintiennent jamais le processus en vie — `stop()` les arrête.",
                     },
                     { kind: "h3", id: "http-client", text: "HttpClient" },
                     {
@@ -439,10 +479,10 @@ export const apiGatewayDoc: ModuleDocI18n = {
                 blocks: [
                     {
                         kind: "callout",
-                        title: "Limites actuelles (v1.0.8).",
+                        title: "Note de version.",
                         text:
-                            "Les options `circuitBreaker` et `retries` d'une route ne sont pas encore appliquées (le disjoncteur utilise les valeurs fixes 5 / 30 s / 3 et les appels échoués ne sont pas rejoués). " +
-                            "Les URL `healthCheck` ne sont pas encore interrogées : les instances redeviennent saines toutes les 30 s. `ValidationMiddleware` a besoin de réponses Express : utilisez-le quand la gateway est montée dans une application web, pas avec `start()`.",
+                            "Les disjoncteurs configurables, `retries`, les URL `healthCheck` réellement interrogées, `getMetrics()`, les niveaux de log et `ValidationMiddleware` avec `start()` arrivent avec la version qui suit la v1.0.8. " +
+                            "En v1.0.8, le disjoncteur utilise les valeurs fixes 5 / 30 s / 3, les appels échoués ne sont pas rejoués, les health checks ne sont pas interrogés et une `target` sous forme de chaîne utilise toujours la première instance.",
                     },
                 ],
             },
