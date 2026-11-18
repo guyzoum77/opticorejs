@@ -197,37 +197,181 @@ const structureCustom = `src/features/login/
 │   └── constants/
 └── login.router.ts`;
 
-const mainTs = `import { LocalLanguageLoader, loggerConfig, YamlParsing } from "opticore-webapp-core";
-import { express } from "opticore-express";
-import { WebServer, envPath } from "opticore-webapp";
+const bootTree = `<project>/
+├── server.ts
+├── ecosystem.config.js
+├── config/
+│   ├── env/
+│   │   └── .env
+│   └── cors/
+│       └── corsOptions.yaml
+└── src/
+    ├── bootstrap/
+    │   ├── server/
+    │   │   └── webApp.server.ts
+    │   ├── config/
+    │   │   └── app.config.ts
+    │   └── providers/
+    │       ├── webServerOptions.provider.ts
+    │       └── database.provider.ts
+    ├── app/
+    │   └── router/
+    │       └── register.router.ts
+    ├── helpers/
+    │   └── providers/
+    │       └── dependencies.provider.ts
+    └── features/`;
+
+const serverTs = `// server.ts — the entry point run by npm scripts and pm2
+require("./src/bootstrap/server/webApp.server");`;
+
+const webAppServerTs = `// src/bootstrap/server/webApp.server.ts
+import { bootstrapWebServer } from "opticore-webapp";
+import { appConfig } from "../config/app.config";
+
+/**
+ * Starts the web server from its startup configuration: the routes, the database,
+ * the profiler, the server's events — in the order the WebServer sets.
+ */
+bootstrapWebServer(appConfig);`;
+
+const appConfigTs = `// src/bootstrap/config/app.config.ts
+import { envPath, IWebServerConfig } from "opticore-webapp";
 import { getEnvironmentValue, IEnvVariables } from "opticore-env-access";
+import { LoggerCore } from "opticore-logger";
 import { OptiCoreMySQLDriver } from "opticore-mysqldb";
-import { ILoggerConfig, LoggerCore } from "opticore-logger";
+import { FileStorage, instrumentLogger, instrumentMySQL } from "opticore-profiler";
 import { registerRouter } from "../../app/router/register.router";
 import { dependenciesProvider } from "../../helpers/providers/dependencies.provider";
+import { webServerOptions } from "../providers/webServerOptions.provider";
+import { connectMySQL } from "../providers/database.provider";
 
 const environment: IEnvVariables = getEnvironmentValue(envPath);
 
-const yamlParsing: YamlParsing = new YamlParsing(environment.defaultLocal, envPath);
+/**
+ * Only \`server\` and \`routers\` are required. Add the other keys when the project needs them:
+ * guards, bodyParsers, preMiddlewares, postMiddlewares, eventSubscribers, startupTasks,
+ * scheduledJobs, intervals, workers, serverAttachments, serverEvents, shutdown.
+ */
+export const appConfig: IWebServerConfig = {
+    server: webServerOptions,
+    // the DB driver and the logger decorated once for the profiler; business code is never touched
+    instrumentation: [
+        (): void => { instrumentMySQL(OptiCoreMySQLDriver); },
+        (): void => { instrumentLogger(LoggerCore); },
+    ],
+    // web debug toolbar, gated by PROFILE_WEB_TOOL_BAR in config/env/.env
+    profiler: { enabled: environment.profileWebToolbar, storage: new FileStorage(environment.profileCachePath) },
+    routers: registerRouter(),
+    database: connectMySQL,
+    dependencies: dependenciesProvider,
+};`;
 
-new LocalLanguageLoader(environment.defaultLocal, yamlParsing.absolutPath()).load();
+const webServerOptionsTs = `// src/bootstrap/providers/webServerOptions.provider.ts
+import { LocalLanguageLoader, loggerConfig, YamlParsing } from "opticore-webapp-core";
+import { express } from "opticore-express";
+import { envPath, TWebServerOptions } from "opticore-webapp";
+import { getEnvironmentValue, IEnvVariables } from "opticore-env-access";
+import { ILoggerConfig, LoggerCore } from "opticore-logger";
 
-const app: WebServer = new WebServer({
-    app: express(),
-    corsOriginOptions: yamlParsing.readFile("config/cors/corsOptions.yaml"),
-    environmentPath: envPath,
-    localLanguage: environment.defaultLocal,
-    loggerConfig: new LoggerCore(loggerConfig(envPath) as ILoggerConfig),
-});
+export const webServerOptions = (): TWebServerOptions => {
+    const environment: IEnvVariables = getEnvironmentValue(envPath);
+    const yamlParsing: YamlParsing = new YamlParsing(environment.defaultLocal, envPath);
+    new LocalLanguageLoader(environment.defaultLocal, yamlParsing.absolutPath()).load();
 
-const server = app.onStartServer(
-    registerRouter(),
-    () => new OptiCoreMySQLDriver(environment, environment.defaultLocal),
-    dependenciesProvider
-);
+    return {
+        app: express(),
+        corsOriginOptions: yamlParsing.readFile(environment.corsOptions),   // CORS_OPTIONS
+        environmentPath: envPath,
+        localLanguage: environment.defaultLocal,
+        loggerConfig: new LoggerCore(loggerConfig(envPath) as ILoggerConfig),
+        hotReload: {                                                     // HMR_ENABLED=true turns it on
+            rootDir: environment.rootDir,
+            watchExtensions: environment.watchExtensions,
+            ignore: environment.ignore,
+            debounceMs: environment.debounceMs,
+        },
+    };
+};`;
 
-app.onListeningOnServerEvent(server!);
-app.onRequestOnServerEvent(server!);`;
+const dependenciesTs = `// src/helpers/providers/dependencies.provider.ts
+import { TDependency } from "opticore-dependency-inject";
+import { LoggerCore } from "opticore-logger";
+import { OpticoreLogger } from "opticore-server-logger";
+
+export const dependenciesProvider: TDependency[] = [
+    { key: "LoggerCore", factory: (): LoggerCore => new LoggerCore(), scope: "singleton" },
+    { key: "OpticoreLogger", factory: (): OpticoreLogger => new OpticoreLogger(), scope: "singleton" },
+];`;
+
+const registerRouterTs = `// src/app/router/register.router.ts
+import { OpticoreRegisterRouter, TFeatureRoutes } from "opticore-router";
+import { CartRouter } from "../../features/cart/infrastructure/routes/cart.router";
+
+export const registerRouter = (extraRoutes: TFeatureRoutes[] = []): TFeatureRoutes[] =>
+    new OpticoreRegisterRouter().registered([
+        ...extraRoutes,
+        CartRouter,
+        // add new features here (create-feature-module does it for you)
+    ]);`;
+
+const databaseMySQL = `// src/bootstrap/providers/database.provider.ts
+import { IWebServerContext } from "opticore-webapp";
+import { OptiCoreMySQLDriver } from "opticore-mysqldb";
+
+/**
+ * Built once the server listens. It connects on the first query: its connection check
+ * (connect()) ends the process when the database cannot be reached, so it is not run at startup.
+ */
+export const connectMySQL = ({ environment }: IWebServerContext): OptiCoreMySQLDriver =>
+    new OptiCoreMySQLDriver(environment, environment.defaultLocal);`;
+
+const databasePostgres = `// src/bootstrap/providers/database.provider.ts
+import { IWebServerContext } from "opticore-webapp";
+import { PostgresCore } from "opticore-postgres";
+
+/** Opened and checked (select 1) once the server listens; a failure is logged, the server keeps running. */
+export const connectPostgres = ({ environment }: IWebServerContext): PostgresCore => {
+    const postgres: PostgresCore = new PostgresCore(
+        environment.dataBaseUser,
+        environment.dataBasePassword,
+        environment.dataBaseHost,
+        Number.parseInt(environment.dataBasePort),
+        environment.defaultLocal,
+        environment.dataBaseName
+    );
+    postgres.connection();
+    return postgres;
+};`;
+
+const databaseMongo = `// src/bootstrap/providers/database.provider.ts
+import { IWebServerContext } from "opticore-webapp";
+import { MongoClientOptions, MongoCore } from "opticore-mongodb";
+
+/** Checked once the server listens; a failure is logged, the server keeps running. */
+export const connectMongo = ({ environment }: IWebServerContext): MongoCore => {
+    const mongo: MongoCore = new MongoCore(
+        environment.dataBaseUser,
+        environment.dataBasePassword,
+        environment.dataBaseHost,
+        Number(environment.dataBasePort),
+        environment.defaultLocal,
+        environment.dataBaseDefaultAuth,
+        environment.dataBaseParamList,
+        ({} as MongoClientOptions)
+    );
+    mongo.connection();
+    return mongo;
+};`;
+
+const runCommands = `# development: tsx runs server.ts directly, hot reload on (HMR_ENABLED=true)
+npm run start:dev
+
+# production with pm2 (cluster mode, see ecosystem.config.js)
+npm run deploy:prod
+
+# the OptiCore CLI of the project (feature, validator, orm-orchestrator...)
+npm run opticore -- --list`;
 
 const devtoolsCli = `# Scaffold a brand-new OpticoreJS project from a starter template
 npx opticore-installer
@@ -488,24 +632,62 @@ export function Features() {
                         {t.docs_running}
                     </h2>
                     <p>{t.docs_running_p}</p>
-                    <SyntaxCodeBlock tabs={["main.ts"]} codes={[mainTs]} lang="ts" />
+                    <TreeBlock tabs={["Startup files"]} trees={[bootTree]} />
+                    <p>{t.feat_run_chain_p}</p>
+                    <SyntaxCodeBlock
+                        tabs={[
+                            "server.ts",
+                            "webApp.server.ts",
+                            "app.config.ts",
+                            "webServerOptions.provider.ts",
+                            "dependencies.provider.ts",
+                            "register.router.ts",
+                        ]}
+                        codes={[
+                            serverTs,
+                            webAppServerTs,
+                            appConfigTs,
+                            webServerOptionsTs,
+                            dependenciesTs,
+                            registerRouterTs,
+                        ]}
+                        lang="ts"
+                    />
                     <ul>
                         <li>
-                            <code>YamlParsing / LocalLanguageLoader</code> — {t.feat_ex_main_yaml}
+                            <code>server.ts → webApp.server.ts</code> — {t.feat_run_ex_entry}
                         </li>
                         <li>
-                            <code>new WebServer({"{"} app, corsOriginOptions, ... {"}"})</code> —{" "}
-                            {t.feat_ex_main_webserver}
+                            <code>bootstrapWebServer(appConfig)</code> — {t.feat_run_ex_bootstrap}
                         </li>
                         <li>
-                            <code>app.onStartServer(routes, driverFactory, deps)</code> —{" "}
-                            {t.feat_ex_main_onstart}
+                            <code>server: webServerOptions</code> — {t.feat_run_ex_options}
                         </li>
                         <li>
-                            <code>onListeningOnServerEvent / onRequestOnServerEvent</code> —{" "}
-                            {t.feat_ex_main_events}
+                            <code>instrumentation / profiler</code> — {t.feat_run_ex_profiler}
+                        </li>
+                        <li>
+                            <code>routers: registerRouter()</code> — {t.feat_run_ex_routers}
+                        </li>
+                        <li>
+                            <code>dependencies: dependenciesProvider</code> — {t.feat_run_ex_deps}
                         </li>
                     </ul>
+                    <p>{t.feat_run_db_p}</p>
+                    <SyntaxCodeBlock
+                        tabs={["MySQL", "PostgreSQL", "MongoDB"]}
+                        codes={[databaseMySQL, databasePostgres, databaseMongo]}
+                        lang="ts"
+                    />
+                    <p>{t.feat_run_cmd_p}</p>
+                    <SyntaxCodeBlock tabs={["shell"]} codes={[runCommands]} lang="sh" />
+                    <div className="callout">
+                        <Icon name="info" size={20} className="icon" />
+                        <p>
+                            <strong>{t.feat_run_callout_b}</strong>
+                            {t.feat_run_callout}
+                        </p>
+                    </div>
                     <p>
                         {t.docs_running_after_a}
                         <code>GET /cart</code>

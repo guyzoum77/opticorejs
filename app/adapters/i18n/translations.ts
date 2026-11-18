@@ -208,11 +208,11 @@ const en: Translations = {
         "controller and routes  pre-wired and ready to edit.",
     docs_running: "Running the app",
     docs_running_p:
-        "Boot the app from a single composition root. This is the only file in your codebase that knows about" +
-        " both your business logic and the framework that runs it.",
+        "A project created by the installer boots from src/bootstrap: a few small files that describe the server " +
+        "declaratively. They are the only place that knows both your features and the framework that runs them.",
     docs_running_after_a: "Hit ",
     docs_running_after_b:
-        " and you should see your greeting come back, courtesy of the auto-mounted Fastify adapter.",
+        " and the cart feature answers, served by the Express app the WebServer built.",
     docs_next: "Next steps",
     docs_next_p: "You've got a working OptiCore app. Here's where to go from here:",
     docs_next_1_a: "Read ",
@@ -421,14 +421,27 @@ const en: Translations = {
         "a flatter, MVC-like layout with no ports/adapters split  controllers talk to repositories directly. Faster to start with, harder to swap a data source later.",
     feat_ex_tree_custom:
         "the scaffolder is a starting point, not a requirement: nothing stops you from organizing a feature your own way, like this app/core/shared layout, once you understand the convention it defaults to.",
-    feat_ex_main_yaml:
-        "YamlParsing reads config/cors/corsOptions.yaml and friends; LocalLanguageLoader loads translation strings for the app's default locale before the server starts accepting requests.",
-    feat_ex_main_webserver:
-        "WebServer wraps the underlying Express app instance together with CORS options, the env path, the active locale, and the logger  a single object holds everything the server needs to boot.",
-    feat_ex_main_onstart:
-        "onStartServer() wires the aggregated feature routes, a factory that creates the database driver connection, and the DI providers together, then returns the underlying HTTP server instance.",
-    feat_ex_main_events:
-        "two lifecycle hooks: onListeningOnServerEvent logs once the port is bound, onRequestOnServerEvent logs (or instruments) every incoming request.",
+    feat_run_chain_p:
+        "The startup chain, file by file: the entry point loads the web app server, which hands one configuration object to bootstrapWebServer(). Everything else is a provider that this object references.",
+    feat_run_ex_entry:
+        "server.ts only loads the bootstrap file: npm scripts (tsx server.ts) and pm2 both start from it, without any build step.",
+    feat_run_ex_bootstrap:
+        "the whole startup in one call: the WebServer runs the configuration keys in a fixed order (guards, server, instrumentation, profiler, middlewares, then routers, database and dependencies once the port is bound) and wires graceful shutdown.",
+    feat_run_ex_options:
+        "the WebServer options: an Express app, the CORS policy read from the YAML file named by CORS_OPTIONS, the project translations loaded by LocalLanguageLoader, the logger built from the LOG_* variables and the hot reload settings.",
+    feat_run_ex_profiler:
+        "the database driver and the logger are decorated once for the web debug toolbar, which PROFILE_WEB_TOOL_BAR turns on; business code is never touched.",
+    feat_run_ex_routers:
+        "every feature router, registered in one place; create-feature-module adds new features to this list for you.",
+    feat_run_ex_deps:
+        "the singletons registered in the DI container (logger, server logger, your repositories...).",
+    feat_run_db_p:
+        "database.provider.ts is the only file that changes with the database you picked in the installer. The function receives the context (with the parsed environment) once the server listens:",
+    feat_run_cmd_p:
+        "Start the app with the npm scripts of the project. The port and host come from APP_HOST and APP_PORT in config/env/.env:",
+    feat_run_callout_b: "Hot reload vs pm2. ",
+    feat_run_callout:
+        "In development, HMR_ENABLED=true makes the web app restart itself on every saved file. In production, pm2 is the supervisor: ecosystem.config.js sets OPTICORE_HMR_CHILD=1 so the built-in hot reload supervisor never starts under pm2.",
     feat_ex_devtools_installer:
         "scaffolds a brand-new OpticoreJS project from a starter template  the very first command you'd run on an empty folder.",
     feat_ex_devtools_feature:
@@ -836,10 +849,10 @@ const fr: Translations = {
         "DTO, contrôleur et routes  déjà câblés et prêts à modifier.",
     docs_running: "Lancer l'application",
     docs_running_p:
-        "Démarrez l'app depuis une racine de composition unique. C'est le seul fichier de votre codebase qui connaît à la fois votre logique métier et le framework qui l'exécute.",
+        "Un projet créé par l'installeur démarre depuis src/bootstrap : quelques petits fichiers qui décrivent le serveur de façon déclarative. C'est le seul endroit qui connaît à la fois vos features et le framework qui les exécute.",
     docs_running_after_a: "Allez sur ",
     docs_running_after_b:
-        " et vous devriez voir votre salutation revenir, gracieusement servie par l'adapter Fastify auto-monté.",
+        " et la feature cart répond, servie par l'application Express construite par le WebServer.",
     docs_next: "Étapes suivantes",
     docs_next_p: "Vous avez une app OptiCore qui tourne. Voici où aller ensuite :",
     docs_next_1_a: "Lisez les ",
@@ -1048,14 +1061,27 @@ const fr: Translations = {
         "une disposition plus plate, façon MVC, sans séparation ports/adaptateurs  les contrôleurs parlent directement aux repositories. Plus rapide pour démarrer, plus difficile à faire évoluer plus tard si on change de source de données.",
     feat_ex_tree_custom:
         "le scaffolder est un point de départ, pas une obligation : rien n'empêche d'organiser une fonctionnalité à sa façon, comme cette disposition app/core/shared, une fois qu'on comprend la convention par défaut.",
-    feat_ex_main_yaml:
-        "YamlParsing lit config/cors/corsOptions.yaml et consorts ; LocalLanguageLoader charge les chaînes de traduction de la locale par défaut de l'app avant que le serveur n'accepte des requêtes.",
-    feat_ex_main_webserver:
-        "WebServer enveloppe l'instance Express sous-jacente avec les options CORS, le chemin d'env, la locale active et le logger  un seul objet regroupe tout ce dont le serveur a besoin pour démarrer.",
-    feat_ex_main_onstart:
-        "onStartServer() assemble les routes de fonctionnalités agrégées, une factory qui crée la connexion au driver de base de données, et les providers d'injection de dépendances, puis renvoie l'instance du serveur HTTP sous-jacent.",
-    feat_ex_main_events:
-        "deux hooks de cycle de vie : onListeningOnServerEvent journalise une fois le port lié, onRequestOnServerEvent journalise (ou instrumente) chaque requête entrante.",
+    feat_run_chain_p:
+        "La chaîne de démarrage, fichier par fichier : le point d'entrée charge le serveur de l'application web, qui passe un unique objet de configuration à bootstrapWebServer(). Tout le reste, ce sont des providers référencés par cet objet.",
+    feat_run_ex_entry:
+        "server.ts ne fait que charger le fichier de bootstrap : les scripts npm (tsx server.ts) et pm2 démarrent tous deux depuis lui, sans étape de build.",
+    feat_run_ex_bootstrap:
+        "tout le démarrage en un appel : le WebServer exécute les clés de configuration dans un ordre fixe (guards, server, instrumentation, profiler, middlewares, puis routers, database et dependencies une fois le port ouvert) et branche l'arrêt propre.",
+    feat_run_ex_options:
+        "les options du WebServer : une application Express, la politique CORS lue dans le fichier YAML désigné par CORS_OPTIONS, les traductions du projet chargées par LocalLanguageLoader, le logger construit à partir des variables LOG_* et les réglages du rechargement à chaud.",
+    feat_run_ex_profiler:
+        "le driver de base de données et le logger sont décorés une seule fois pour la barre de debug web, activée par PROFILE_WEB_TOOL_BAR ; le code métier n'est jamais touché.",
+    feat_run_ex_routers:
+        "tous les routeurs de features, enregistrés à un seul endroit ; create-feature-module ajoute lui-même les nouvelles features à cette liste.",
+    feat_run_ex_deps:
+        "les singletons enregistrés dans le conteneur d'injection (logger, logger serveur, vos repositories...).",
+    feat_run_db_p:
+        "database.provider.ts est le seul fichier qui change selon la base choisie dans l'installeur. La fonction reçoit le contexte (avec l'environnement chargé) une fois le serveur en écoute :",
+    feat_run_cmd_p:
+        "Lancez l'application avec les scripts npm du projet. Le port et l'hôte viennent de APP_HOST et APP_PORT dans config/env/.env :",
+    feat_run_callout_b: "Rechargement à chaud ou pm2. ",
+    feat_run_callout:
+        "En développement, HMR_ENABLED=true fait redémarrer l'application à chaque fichier sauvegardé. En production, c'est pm2 qui supervise : ecosystem.config.js définit OPTICORE_HMR_CHILD=1 pour que le superviseur de rechargement à chaud intégré ne démarre jamais sous pm2.",
     feat_ex_devtools_installer:
         "échafaude un tout nouveau projet OpticoreJS depuis un template de départ  la toute première commande à lancer sur un dossier vide.",
     feat_ex_devtools_feature:
