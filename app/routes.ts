@@ -8,4 +8,5 @@ export default [
     route("docs/helpers", "routes/docs.helpers.tsx"),
     route("docs/config", "routes/docs.config.tsx"),
     route("docs/components", "routes/docs.components.tsx"),
+    route("docs/modules/:slug", "routes/docs.module.tsx"),
 ] satisfies RouteConfig;

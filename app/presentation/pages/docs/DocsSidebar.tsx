@@ -1,6 +1,7 @@
 import { type MouseEvent } from "react";
 import { Link, useLocation } from "react-router";
 import { useLang } from "~/application/hooks/useLang";
+import { moduleGroups } from "./modules/modulePages";
 
 interface DocsSidebarProps {
     activeId: string;
@@ -11,6 +12,8 @@ interface SideItem {
     id: string;
     label: string;
     badge?: string;
+    /** When set, the item links to its own page instead of an anchor of the group page. */
+    path?: string;
 }
 
 interface SideGroup {
@@ -87,6 +90,13 @@ export function DocsSidebar({ activeId, onScrollTo }: DocsSidebarProps) {
                 { id: "exceptions", label: t.sb_exceptions },
             ],
         },
+        ...moduleGroups().map(
+            (g): SideGroup => ({
+                group: t[g.groupKey],
+                path: g.pages[0].path,
+                items: g.pages.map((p) => ({ id: p.slug, label: t[p.labelKey], path: p.path })),
+            })
+        ),
     ];
 
     const normPath = pathname.replace(/\/$/, "") || "/";
@@ -95,7 +105,9 @@ export function DocsSidebar({ activeId, onScrollTo }: DocsSidebarProps) {
         <aside className="docs-side">
             {SIDEBAR.map((group) => {
                 const groupPath = group.path.replace(/\/$/, "");
-                const isCurrent = normPath === groupPath;
+                const isCurrent =
+                    normPath === groupPath ||
+                    group.items.some((item) => item.path !== undefined && item.path === normPath);
 
                 return (
                     <div className="side-group" key={group.path}>
@@ -107,7 +119,19 @@ export function DocsSidebar({ activeId, onScrollTo }: DocsSidebarProps) {
                             {group.group}
                         </Link>
                         {group.items.map((item) =>
-                            isCurrent ? (
+                            item.path ? (
+                                <Link
+                                    key={item.id}
+                                    to={item.path}
+                                    viewTransition
+                                    className={
+                                        "side-link" + (normPath === item.path ? " active" : "")
+                                    }
+                                >
+                                    {item.label}
+                                    {item.badge && <span className="badge">{item.badge}</span>}
+                                </Link>
+                            ) : isCurrent ? (
                                 <a
                                     key={item.id}
                                     href={"#" + item.id}

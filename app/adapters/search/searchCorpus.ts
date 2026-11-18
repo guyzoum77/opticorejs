@@ -1,4 +1,5 @@
 import type { SearchResult } from "~/core/entities/SearchResult";
+import { MODULE_PAGES } from "~/presentation/pages/docs/modules/modulePages";
 
 export const SEARCH_CORPUS: SearchResult[] = [
     {
@@ -58,4 +59,18 @@ export const SEARCH_CORPUS: SearchResult[] = [
         crumb: "recipes › data",
         href: "/docs#postgres",
     },
+    ...MODULE_PAGES.flatMap((p): SearchResult[] => [
+        {
+            group: "Ecosystem",
+            title: p.content.en.title,
+            crumb: "docs › modules › " + p.slug,
+            href: p.path,
+        },
+        ...p.content.en.sections.map((s) => ({
+            group: "Ecosystem",
+            title: p.content.en.title + " — " + s.title,
+            crumb: "docs › modules › " + p.slug,
+            href: p.path + "#" + s.id,
+        })),
+    ]),
 ];
