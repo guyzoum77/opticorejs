@@ -5,10 +5,8 @@ const install = `npm install opticore-http-response opticore-catch-exception-err
 const envelopes = `import { ResponseHandler, HttpStatusCode } from "opticore-http-response";
 
 ResponseHandler.success({ id: 42 }, "User created", HttpStatusCode.CREATED, "v1");
-// { status: "success", message: "User created", statusCode: 201, data: { id: 42 }, apiVersion: "v1" }
 
-ResponseHandler.error("Email already used", HttpStatusCode.CONFLICT, { email: "taken" });
-// { status: "error", message: "Email already used", statusCode: 409, errors: { email: "taken" }, apiVersion: null }`;
+ResponseHandler.error("Email already used", HttpStatusCode.CONFLICT, { email: "taken" });`;
 
 const controller = `import { Request, Response } from "opticore-express";
 import { HttpStatusCode, ResponseHandler } from "opticore-http-response";
@@ -46,27 +44,23 @@ app.post("/users", (req: Request, res: Response) => {
     res.status(HttpStatusCode.CREATED).json(ResponseHandler.success({ id: 1 }, "User created", HttpStatusCode.CREATED));
 });
 
-// errorHandler takes ONE object: wrap it in a regular Express error middleware
 app.use((err: unknown, req: Request, res: Response, next: NextFunction) =>
     errorHandler({ err, req, res, next })
-);
-// → 422 { status: "error", message: "Validation failed", statusCode: 422, errors: { email: "required" }, apiVersion: null }`;
+);`;
 
 const domainCodes = `import { ResponseHandler, statusForErrorCode } from "opticore-http-response";
 
-// a domain error carrying a business code
 export class AuthError extends Error {
     constructor(public readonly code: string) {
         super(code);
     }
 }
 
-// in the controller
 try {
     await loginUseCase.execute(req.body);
 } catch (e) {
     if (e instanceof AuthError) {
-        const status = statusForErrorCode(e.code);   // "ACCOUNT_BANNED" → 403, unknown → 400
+        const status = statusForErrorCode(e.code);
         return res.status(status).json(ResponseHandler.error(e.message, status));
     }
     throw e;
@@ -74,12 +68,12 @@ try {
 
 const processEvents = `import { CEvent, ServerListenEventError } from "opticore-catch-exception-error";
 
-const events = new ServerListenEventError("en");   // "en" | "fr"
+const events = new ServerListenEventError("en");
 
-process.on(CEvent.uncaughtException, (e) => events.uncaughtException(e));      // logs, doesn't exit
+process.on(CEvent.uncaughtException, (e) => events.uncaughtException(e));
 process.on(CEvent.unhandledRejection, (r, p) => events.unhandledRejection(r, p));
 process.on(CEvent.warning, (w) => events.warning(w));
-process.on(CEvent.sigterm, (s) => events.sigtermSignalReceived(s));             // logs, then exit(0)`;
+process.on(CEvent.sigterm, (s) => events.sigtermSignalReceived(s));`;
 
 const expressHandler = `import EventEmitter from "node:events";
 import { express, type Request, type Response, type NextFunction } from "opticore-express";
@@ -90,8 +84,6 @@ const events = new ServerListenEventError("fr");
 const emitter = new EventEmitter();
 emitter.on("error", (err: Error) => events.listenerError(err));
 
-// ... routes ...
-
 app.use((err: Error, req: Request, res: Response, next: NextFunction) =>
     events.expressErrorHandlingMiddleware(emitter, err, req, res, next)
 );`;
@@ -99,10 +91,8 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) =>
 const stackTrace = `import { CErrorName, StackTraceError, SystemErrors } from "opticore-catch-exception-error";
 import { HttpStatusCode } from "opticore-http-response";
 
-// an operational error with its HTTP code
 throw new StackTraceError("Config missing", "ConfigError", HttpStatusCode.INTERNAL_SERVER_ERROR, true);
 
-// log a system error with a translated message
 server.on("error", (e: NodeJS.ErrnoException) => {
     if (e.code === CErrorName.eaddrinuse) new SystemErrors("fr").eAddrInUse(e);
 });`;

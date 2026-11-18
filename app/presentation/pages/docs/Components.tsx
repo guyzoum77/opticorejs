@@ -62,7 +62,6 @@ const exceptionsExample = `import process from "node:process";
 import { StackTraceError, ServerListenEventError, CEvent as event } from "opticore-catch-exception-error";
 import { HttpStatusCode } from "opticore-http-response";
 
-// 1. Typed, HTTP-aware errors thrown anywhere in your infrastructure layer
 throw new StackTraceError(
     "Could not connect to the database",
     "DatabaseConnectionError",
@@ -70,7 +69,6 @@ throw new StackTraceError(
     true
 );
 
-// 2. Process-wide safety net, wired once at boot
 const serverListenEvent = new ServerListenEventError("en");
 
 process.on(event.uncaughtException, (error) => serverListenEvent.uncaughtException(error));

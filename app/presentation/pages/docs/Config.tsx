@@ -56,7 +56,6 @@ translate({ key: "welcomeMessage", localeLanguage: "en", params: { name: "Guy" }
 const i18nLowLevelExample = `import { TranslationLoader } from "opticore-translator";
 import path from "path";
 
-// Every message.translation.<locale>.json file in the directory is merged in memory
 TranslationLoader.loadTranslations(path.join("src", "utils", "translations"));
 
 const message = TranslationLoader.t("mongoServerError", "en", { dbHost: "127.0.0.1" });`;

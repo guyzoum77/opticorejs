@@ -2,18 +2,17 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install --save-dev opticore-profiler`;
 
-const withWebapp = `// src/app.config.ts
-import { FileStorage } from "opticore-profiler";
+const withWebapp = `import { FileStorage } from "opticore-profiler";
 import { IWebServerConfig } from "opticore-webapp";
 
 export const appConfig: IWebServerConfig = {
-    server: () => ({ /* ... */ }),
+    server: () => ({  }),
     profiler: {
         enabled: process.env.NODE_ENV === "development",
         storage: new FileStorage(".opticore-profiler-cache"),
         allowedIps: ["127.0.0.1", "::1"],
     },
-    routers: [/* ... */],
+    routers: [],
 };`;
 
 const manual = `import { express } from "opticore-express";
@@ -29,7 +28,7 @@ import {
     registerProfilerViews,
 } from "opticore-profiler";
 
-instrumentMySQL(OptiCoreMySQLDriver);   // once, at startup
+instrumentMySQL(OptiCoreMySQLDriver);
 instrumentLogger(LoggerCore);
 
 const app = express();
@@ -44,9 +43,7 @@ for (const route of createProfilerRouter(profiler).routes as any[]) {
     route.path ? app.use(route.path, route.handler) : app.use(route.handler);
 }
 
-// ... your application routes
-
-app.use(profilerErrorHandler());   // before your own error handler`;
+app.use(profilerErrorHandler());`;
 
 const instrumentation = `import { Collection } from "mongodb";
 import { Pool } from "pg";
@@ -61,16 +58,15 @@ import {
     instrumentServerLogger,
 } from "opticore-profiler";
 
-instrumentMySQL(OptiCoreMySQLDriver);     // wraps makeQuery()
-instrumentPostgres(Pool);                 // "pg"-style query()
-instrumentMongoDB(Collection);            // Collection commands (optional { methods })
-instrumentLogger(LoggerCore);             // info, warn, error, debug, success
-instrumentServerLogger(OpticoreLogger);   // serverLog, opticoreLog, ...`;
+instrumentMySQL(OptiCoreMySQLDriver);
+instrumentPostgres(Pool);
+instrumentMongoDB(Collection);
+instrumentLogger(LoggerCore);
+instrumentServerLogger(OpticoreLogger);`;
 
 const customDriver = `import { instrumentDatabase } from "opticore-profiler";
 import { MyReportingClient } from "./reporting.client";
 
-// Any driver: tell the profiler which method runs the query and how to read it
 instrumentDatabase(MyReportingClient, {
     type: "clickhouse",
     method: "runQuery",
@@ -85,7 +81,6 @@ const profiler = opticoreProfiler({
     retentionMs: 60 * 60 * 1000,
 });
 
-// add your own panel data
 profiler.registry.register(
     (): DataCollector => ({
         getName: () => "feature-flags",
@@ -95,7 +90,6 @@ profiler.registry.register(
     })
 );
 
-// react to every stored profile (metrics, slow-request alerts...)
 profiler.events.on("profile", (p) => {
     if (p.duration > 500) console.warn("slow request", p.method, p.url, p.token);
 });`;
@@ -106,7 +100,7 @@ GET /_profiler/:token       → full profile of one request
 GET /_profiler/wdt/:token   → toolbar fragment (loaded in AJAX)
 GET /_profiler/latest       → most recent profile
 GET /_profiler/stream       → live stream (Server-Sent Events)
-GET /_profiler/assets/*     → toolbar assets`;
+GET /_profiler/assets`;
 
 export const profilerDoc: ModuleDocI18n = {
     en: {

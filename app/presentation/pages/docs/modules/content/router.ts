@@ -2,8 +2,7 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-router opticore-express`;
 
-const featureRouter = `// src/features/users/infrastructure/routes/users.router.handler.ts
-import {
+const featureRouter = `import {
     ICustomContext,
     IMultipleRouteDefinition,
     OpticoreRoutingFactory,
@@ -33,14 +32,12 @@ export const UsersHandlerRouter = (): IMultipleRouteDefinition =>
         ]
     );`;
 
-const featureRouterIndex = `// src/features/users/infrastructure/routes/users.router.ts
-import { TFeatureRoutes } from "opticore-router";
+const featureRouterIndex = `import { TFeatureRoutes } from "opticore-router";
 import { UsersHandlerRouter } from "./users.router.handler";
 
 export const UsersRouter: TFeatureRoutes = { routes: [UsersHandlerRouter()] };`;
 
-const registerRouter = `// src/app/router/register.router.ts
-import { OpticoreRegisterRouter } from "opticore-router";
+const registerRouter = `import { OpticoreRegisterRouter } from "opticore-router";
 import { UsersRouter } from "../../features/users/infrastructure/routes/users.router";
 import { OrdersRouter } from "../../features/orders/infrastructure/routes/orders.router";
 
@@ -53,13 +50,10 @@ export const registerRouter = () =>
 const returnValues = `import { ICustomContext, OpticoreRoutingFactory } from "opticore-router";
 
 OpticoreRoutingFactory.routes({ basePath: "/api/v1/ping" }, [
-    // a value → res.json(value) with HTTP 200
     { path: "/", method: "get", handler: () => ({ msg: "pong" }) },
 
-    // undefined → 204 No Content
     { path: "/", method: "delete", handler: async () => undefined },
 
-    // a thrown error → next(err) → the global error handler
     {
         path: "/boom",
         method: "get",
@@ -75,7 +69,6 @@ import { ICustomContext } from "opticore-router";
 export const createUser = async ({ req, res }: ICustomContext) => {
     const user = await createUserUseCase.execute(req.body);
 
-    // ResponseHandler only builds the JSON envelope: set the real HTTP status yourself
     res.status(HttpStatusCode.CREATED);
     return ResponseHandler.success(user, "User created", HttpStatusCode.CREATED);
 };`;
@@ -89,8 +82,6 @@ export const AdminRouter = () =>
             { path: "/stats", method: "get", handler: async () => await statsUseCase.execute() },
             { path: "/cache", method: "delete", handler: async () => await cache.clear() },
         ],
-        // Applied to every route of the group.
-        // false, an exception or a rejected promise → 401 "Authentication failed"
         async ({ req }: ICustomContext) =>
             req.headers.authorization === \`Bearer \${process.env.ADMIN_TOKEN}\`
     );`;
@@ -109,10 +100,10 @@ const ping = OpticoreRoutingFactory.route({
 const removeAd = OpticoreRoutingFactory.route({
     method: "delete",
     path: "/ads/:id",
-    handler: () => undefined,      // → 204
-    middleware: true,              // protect the route...
-    strategy: "jwt",               // ...with a registered Passport strategy (required!)
-    options: { session: false },   // passport.authenticate() options
+    handler: () => undefined,
+    middleware: true,
+    strategy: "jwt",
+    options: { session: false },
 });
 
 app.use(ping.path, ping.handler as express.Router);
@@ -122,9 +113,8 @@ const standalone = `import { OpticoreStandaloneRouterFactory } from "opticore-ro
 
 const factory = new OpticoreStandaloneRouterFactory();
 factory.storeRoute("get", "/health", () => ({ status: "ok" }));
-factory.storeRoute("get", "/metrics", () => metricsService.snapshot(), true);   // protected
+factory.storeRoute("get", "/metrics", () => metricsService.snapshot(), true);
 
-// { path: "/", handler: Router }
 export const HealthRouter = { routes: [factory.getRoute("jwt", { session: false })] };`;
 
 export const routerDoc: ModuleDocI18n = {

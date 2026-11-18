@@ -1,9 +1,7 @@
 import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
-const runCmd = `# standalone
-npx create-feature-module
+const runCmd = `npx create-feature-module
 
-# through the unified CLI
 opticore feature`;
 
 const scriptJson = `{
@@ -83,13 +81,11 @@ const treeLayered = `src/features/<featureName>/
     ├── <featureName>.router.handler.ts
     └── <featureName>.router.ts`;
 
-const generatedController = `// infrastructure/adapters/controllers/product.controller.ts (simplified)
-import { Request, Response } from "express";
+const generatedController = `import { Request, Response } from "express";
 import { ResponseHandler, HttpStatusCode } from "opticore-http-response";
 
 export class ProductController {
     static async findAll(req: Request, res: Response) {
-        // call your use case here
         return ResponseHandler.success([], "success", HttpStatusCode.OK);
     }
 
@@ -98,8 +94,7 @@ export class ProductController {
     }
 }`;
 
-const generatedHandler = `// infrastructure/routes/product.router.handler.ts (simplified)
-import { OpticoreRoutingFactory, ICustomContext } from "opticore-router";
+const generatedHandler = `import { OpticoreRoutingFactory, ICustomContext } from "opticore-router";
 import { ProductController } from "../adapters/controllers/product.controller";
 
 export const ProductHandlerRouter = () =>
@@ -108,14 +103,12 @@ export const ProductHandlerRouter = () =>
         { path: "/product", method: "post", handler: async ({ req, res }: ICustomContext) => ProductController.create(req, res) },
     ]);`;
 
-const generatedRouter = `// infrastructure/routes/product.router.ts
-import { TFeatureRoutes } from "opticore-router";
+const generatedRouter = `import { TFeatureRoutes } from "opticore-router";
 import { ProductHandlerRouter } from "./product.router.handler";
 
 export const ProductRouter: TFeatureRoutes = { routes: [ProductHandlerRouter()] };`;
 
-const registerRouter = `// src/app/router/register.router.ts (updated automatically)
-import { OpticoreRegisterRouter } from "opticore-router";
+const registerRouter = `import { OpticoreRegisterRouter } from "opticore-router";
 import { UserRouter } from "../../features/user/infrastructure/routes/user.router";
 import { ProductRouter } from "../../features/product/infrastructure/routes/product.router";
 
@@ -126,7 +119,7 @@ const embedCli = `import { Command } from "commander";
 import { registerFeatureCommand } from "opticore-feature-component/cli";
 
 const program = new Command("my-cli");
-registerFeatureCommand(program);   // adds the "feature" command
+registerFeatureCommand(program);
 program.parse(process.argv);`;
 
 export const featureModuleDoc: ModuleDocI18n = {

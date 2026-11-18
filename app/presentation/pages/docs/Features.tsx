@@ -222,21 +222,14 @@ const bootTree = `<project>/
     │       └── dependencies.provider.ts
     └── features/`;
 
-const serverTs = `// server.ts — the entry point run by npm scripts and pm2
-require("./src/bootstrap/server/webApp.server");`;
+const serverTs = `require("./src/bootstrap/server/webApp.server");`;
 
-const webAppServerTs = `// src/bootstrap/server/webApp.server.ts
-import { bootstrapWebServer } from "opticore-webapp";
+const webAppServerTs = `import { bootstrapWebServer } from "opticore-webapp";
 import { appConfig } from "../config/app.config";
 
-/**
- * Starts the web server from its startup configuration: the routes, the database,
- * the profiler, the server's events — in the order the WebServer sets.
- */
 bootstrapWebServer(appConfig);`;
 
-const appConfigTs = `// src/bootstrap/config/app.config.ts
-import { envPath, IWebServerConfig } from "opticore-webapp";
+const appConfigTs = `import { envPath, IWebServerConfig } from "opticore-webapp";
 import { getEnvironmentValue, IEnvVariables } from "opticore-env-access";
 import { LoggerCore } from "opticore-logger";
 import { OptiCoreMySQLDriver } from "opticore-mysqldb";
@@ -248,27 +241,19 @@ import { connectMySQL } from "../providers/database.provider";
 
 const environment: IEnvVariables = getEnvironmentValue(envPath);
 
-/**
- * Only \`server\` and \`routers\` are required. Add the other keys when the project needs them:
- * guards, bodyParsers, preMiddlewares, postMiddlewares, eventSubscribers, startupTasks,
- * scheduledJobs, intervals, workers, serverAttachments, serverEvents, shutdown.
- */
 export const appConfig: IWebServerConfig = {
     server: webServerOptions,
-    // the DB driver and the logger decorated once for the profiler; business code is never touched
     instrumentation: [
         (): void => { instrumentMySQL(OptiCoreMySQLDriver); },
         (): void => { instrumentLogger(LoggerCore); },
     ],
-    // web debug toolbar, gated by PROFILE_WEB_TOOL_BAR in config/env/.env
     profiler: { enabled: environment.profileWebToolbar, storage: new FileStorage(environment.profileCachePath) },
     routers: registerRouter(),
     database: connectMySQL,
     dependencies: dependenciesProvider,
 };`;
 
-const webServerOptionsTs = `// src/bootstrap/providers/webServerOptions.provider.ts
-import { LocalLanguageLoader, loggerConfig, YamlParsing } from "opticore-webapp-core";
+const webServerOptionsTs = `import { LocalLanguageLoader, loggerConfig, YamlParsing } from "opticore-webapp-core";
 import { express } from "opticore-express";
 import { envPath, TWebServerOptions } from "opticore-webapp";
 import { getEnvironmentValue, IEnvVariables } from "opticore-env-access";
@@ -281,11 +266,11 @@ export const webServerOptions = (): TWebServerOptions => {
 
     return {
         app: express(),
-        corsOriginOptions: yamlParsing.readFile(environment.corsOptions),   // CORS_OPTIONS
+        corsOriginOptions: yamlParsing.readFile(environment.corsOptions),
         environmentPath: envPath,
         localLanguage: environment.defaultLocal,
         loggerConfig: new LoggerCore(loggerConfig(envPath) as ILoggerConfig),
-        hotReload: {                                                     // HMR_ENABLED=true turns it on
+        hotReload: {
             rootDir: environment.rootDir,
             watchExtensions: environment.watchExtensions,
             ignore: environment.ignore,
@@ -294,8 +279,7 @@ export const webServerOptions = (): TWebServerOptions => {
     };
 };`;
 
-const dependenciesTs = `// src/helpers/providers/dependencies.provider.ts
-import { TDependency } from "opticore-dependency-inject";
+const dependenciesTs = `import { TDependency } from "opticore-dependency-inject";
 import { LoggerCore } from "opticore-logger";
 import { OpticoreLogger } from "opticore-server-logger";
 
@@ -304,33 +288,24 @@ export const dependenciesProvider: TDependency[] = [
     { key: "OpticoreLogger", factory: (): OpticoreLogger => new OpticoreLogger(), scope: "singleton" },
 ];`;
 
-const registerRouterTs = `// src/app/router/register.router.ts
-import { OpticoreRegisterRouter, TFeatureRoutes } from "opticore-router";
+const registerRouterTs = `import { OpticoreRegisterRouter, TFeatureRoutes } from "opticore-router";
 import { CartRouter } from "../../features/cart/infrastructure/routes/cart.router";
 
 export const registerRouter = (extraRoutes: TFeatureRoutes[] = []): TFeatureRoutes[] =>
     new OpticoreRegisterRouter().registered([
         ...extraRoutes,
         CartRouter,
-        // add new features here (create-feature-module does it for you)
     ]);`;
 
-const databaseMySQL = `// src/bootstrap/providers/database.provider.ts
-import { IWebServerContext } from "opticore-webapp";
+const databaseMySQL = `import { IWebServerContext } from "opticore-webapp";
 import { OptiCoreMySQLDriver } from "opticore-mysqldb";
 
-/**
- * Built once the server listens. It connects on the first query: its connection check
- * (connect()) ends the process when the database cannot be reached, so it is not run at startup.
- */
 export const connectMySQL = ({ environment }: IWebServerContext): OptiCoreMySQLDriver =>
     new OptiCoreMySQLDriver(environment, environment.defaultLocal);`;
 
-const databasePostgres = `// src/bootstrap/providers/database.provider.ts
-import { IWebServerContext } from "opticore-webapp";
+const databasePostgres = `import { IWebServerContext } from "opticore-webapp";
 import { PostgresCore } from "opticore-postgres";
 
-/** Opened and checked (select 1) once the server listens; a failure is logged, the server keeps running. */
 export const connectPostgres = ({ environment }: IWebServerContext): PostgresCore => {
     const postgres: PostgresCore = new PostgresCore(
         environment.dataBaseUser,
@@ -344,11 +319,9 @@ export const connectPostgres = ({ environment }: IWebServerContext): PostgresCor
     return postgres;
 };`;
 
-const databaseMongo = `// src/bootstrap/providers/database.provider.ts
-import { IWebServerContext } from "opticore-webapp";
+const databaseMongo = `import { IWebServerContext } from "opticore-webapp";
 import { MongoClientOptions, MongoCore } from "opticore-mongodb";
 
-/** Checked once the server listens; a failure is logged, the server keeps running. */
 export const connectMongo = ({ environment }: IWebServerContext): MongoCore => {
     const mongo: MongoCore = new MongoCore(
         environment.dataBaseUser,
@@ -364,22 +337,16 @@ export const connectMongo = ({ environment }: IWebServerContext): MongoCore => {
     return mongo;
 };`;
 
-const runCommands = `# development: tsx runs server.ts directly, hot reload on (HMR_ENABLED=true)
-npm run start:dev
+const runCommands = `npm run start:dev
 
-# production with pm2 (cluster mode, see ecosystem.config.js)
 npm run deploy:prod
 
-# the OptiCore CLI of the project (feature, validator, orm-orchestrator...)
 npm run opticore -- --list`;
 
-const devtoolsCli = `# Scaffold a brand-new OpticoreJS project from a starter template
-npx opticore-installer
+const devtoolsCli = `npx opticore-installer
 
-# Generate a feature module inside an existing project
 npx create-feature-module
 
-# Run & monitor long-lived processes with a live dashboard (http://localhost:3000)
 npx app-manager`;
 
 const hotReloadExample = `import { createServer } from "http";
@@ -390,7 +357,7 @@ const server = createServer(app);
 const hotReload = new HotReloadWatcher({
     rootDir: process.cwd(),
     watchExtensions: [".ts", ".json", ".env"],
-    hotReloadExtensions: [".json", ".env"], // reloaded in-process, no restart
+    hotReloadExtensions: [".json", ".env"],
     debounceMs: 300,
 });
 
@@ -411,8 +378,8 @@ import { envPath } from "opticore-webapp";
 
 const env: IEnvVariables = getEnvironmentValue(envPath);
 
-console.log(env.appPort);       // typed: string
-console.log(env.defaultLocal);  // typed: string`;
+console.log(env.appPort);
+console.log(env.defaultLocal);`;
 
 const validationExample = `import { Validator, ValidationResultInterface } from "opticore-validator";
 import { ResponseHandler, HttpStatusCode } from "opticore-http-response";

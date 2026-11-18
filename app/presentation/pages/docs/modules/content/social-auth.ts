@@ -2,8 +2,7 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-social-auth-provider`;
 
-const envFile = `# config/env/.env  (read by YOUR code, the package reads no variable itself)
-GOOGLE_CLIENT_ID=...
+const envFile = `GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
 FACEBOOK_CLIENT_ID=...
 FACEBOOK_CLIENT_SECRET=...
@@ -12,8 +11,7 @@ TWITTER_CLIENT_SECRET=...
 OAUTH_STATE_SECRET=change-me-with-at-least-32-random-bytes
 JWT_SECRET=change-me-with-at-least-32-random-bytes`;
 
-const routerSetup = `// src/features/auth/infrastructure/routes/oauth.router.ts
-import { OauthRouter, JtiStoreService } from "opticore-social-auth-provider";
+const routerSetup = `import { OauthRouter, JtiStoreService } from "opticore-social-auth-provider";
 import { userRepository } from "../adapters/repositories/user.repository";
 import { identityRepository } from "../adapters/repositories/identity.repository";
 
@@ -35,15 +33,15 @@ export const { router: oauthRouter } = OauthRouter({
             redirectUri: "https://api.example.com/api/v1/auth/twitter/register/callback",
         },
     },
-    security: { stateSecret: process.env.OAUTH_STATE_SECRET! }, // >= 32 bytes, state valid 300 s
+    security: { stateSecret: process.env.OAUTH_STATE_SECRET! },
     session: {
-        jwtSecret: process.env.JWT_SECRET!,   // HS256 by default
+        jwtSecret: process.env.JWT_SECRET!,
         issuer: "https://api.example.com",
         audience: "web",
         accessTokenTtl: "15m",
         refreshTokenTtl: "30d",
-        jtiStore: new JtiStoreService(),      // enables revocation & refresh rotation
-        cookieOptions: { sameSite: "lax" },   // secure: true by default
+        jtiStore: new JtiStoreService(),
+        cookieOptions: { sameSite: "lax" },
     },
     repository: { userRepository, identityRepository },
     redirects: {
@@ -54,16 +52,11 @@ export const { router: oauthRouter } = OauthRouter({
     onError: (err, ctx) => console.error(\`[oauth:\${ctx.step}]\`, ctx.provider, err.message),
 });`;
 
-const mount = `// app.config.ts
-import { oauthRouter } from "./features/auth/infrastructure/routes/oauth.router";
+const mount = `import { oauthRouter } from "./features/auth/infrastructure/routes/oauth.router";
 
 export const appConfig: IWebServerConfig = {
-    // ...
     preMiddlewares: [{ handler: oauthRouter }],
-};
-
-// Frontend
-// <a href="https://api.example.com/api/v1/auth/google/register">Continue with Google</a>`;
+};`;
 
 const flow = `Browser                    API (OauthRouter)                     Provider
    │ GET /auth/google/register  │                                      │
@@ -80,8 +73,7 @@ const flow = `Browser                    API (OauthRouter)                     P
    │                            │ register or link account             │
    │◀── 302 successUrl ─────────│ cookies access_token + refresh_token │`;
 
-const repositories = `// src/features/auth/infrastructure/adapters/repositories/user.repository.ts
-import { UserEntity, type UserRepository, type IdentityRepository } from "opticore-social-auth-provider";
+const repositories = `import { UserEntity, type UserRepository, type IdentityRepository } from "opticore-social-auth-provider";
 import { db } from "../../../../../core/database";
 
 export const userRepository: UserRepository = {
@@ -94,7 +86,7 @@ export const userRepository: UserRepository = {
         return row && new UserEntity(row.id, row.name, row.email, row.avatarUrl, row.emailVerified);
     },
     async create(input) {
-        const row = await db.users.insert(input); // { name, email, avatarUrl, emailVerified }
+        const row = await db.users.insert(input);
         return new UserEntity(row.id, row.name, row.email, row.avatarUrl, row.emailVerified);
     },
 };
@@ -117,18 +109,15 @@ export const sessions = new SessionTokenService({
     audience: "web",
 });
 
-// After an email / password sign-up, issue the SAME kind of session as social login
-const tokens = sessions.issue(newUser.id);   // { accessToken, refreshToken }
-sessions.setCookies(res, tokens);            // HttpOnly cookies access_token / refresh_token
+const tokens = sessions.issue(newUser.id);
+sessions.setCookies(res, tokens);
 
-// Later
 const { sub } = await sessions.verifyAccessToken(accessToken);
 const rotated = await sessions.refresh(refreshToken);
-await sessions.revoke(refreshToken);         // requires a jtiStore
+await sessions.revoke(refreshToken);
 sessions.clearCookies(res);`;
 
-const middleware = `// src/features/auth/infrastructure/guards/session.guard.ts
-import type { NextFunction, Request, Response } from "opticore-express";
+const middleware = `import type { NextFunction, Request, Response } from "opticore-express";
 import { sessions } from "../services/sessions";
 
 export async function authenticate(req: Request, res: Response, next: NextFunction) {
@@ -146,14 +135,12 @@ export async function authenticate(req: Request, res: Response, next: NextFuncti
 const rs256 = `import fs from "node:fs";
 import { SessionTokenService } from "opticore-social-auth-provider";
 
-// Auth service: signs with the private key
 const issuer = new SessionTokenService({
     privateKey: fs.readFileSync("src/core/keys/private.pem", "utf8"),
     publicKey: fs.readFileSync("src/core/keys/public.pem", "utf8"),
     algorithm: "RS256",
 });
 
-// Any other microservice: only verifies, only needs the public key
 const verifier = new SessionTokenService({
     publicKey: fs.readFileSync("src/core/keys/public.pem", "utf8"),
     algorithm: "RS256",
@@ -162,7 +149,6 @@ const verifier = new SessionTokenService({
 const sharedStore = `import type { IJtiStore, INonceStore } from "opticore-social-auth-provider";
 import { redis } from "./redis";
 
-// Shared stores so every instance of a cluster sees the same revocations and nonces
 export const jtiStore: IJtiStore = {
     async isRevoked(jti) {
         return (await redis.exists(\`jti:\${jti}\`)) === 1;
@@ -170,10 +156,7 @@ export const jtiStore: IJtiStore = {
     async revoke(jti, expiresAtMs) {
         await redis.set(\`jti:\${jti}\`, "1", "PXAT", expiresAtMs);
     },
-};
-
-// session: { ..., jtiStore }
-// security: { stateSecret, nonceStore: myRedisNonceStore }`;
+};`;
 
 export const socialAuthDoc: ModuleDocI18n = {
     en: {

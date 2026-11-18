@@ -2,15 +2,14 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-cache
 
-# only if you use clientType: "axios"
 npm install axios`;
 
 const httpClient = `import { HttpCacheFactory, type IHttpCacheService } from "opticore-cache";
 
 const github: IHttpCacheService = HttpCacheFactory.create("github", {
-    clientType: "fetch",        // "fetch" | "axios" | "node-http" | "curl"
-    storageType: "memory",      // "memory" | "disk" | "hybrid"
-    defaultTTL: 60_000,         // ms
+    clientType: "fetch",
+    storageType: "memory",
+    defaultTTL: 60_000,
     maxSize: 500,
     clientOptions: { timeout: 5_000, headers: { Accept: "application/json" } },
 });
@@ -21,26 +20,22 @@ const repos = await github.getWithCache<any[]>(
     { timeToLive: 30_000, bypassCache: false }
 );
 
-console.log(repos._metadata);   // where the data came from: cache or API`;
+console.log(repos._metadata);`;
 
-const httpInvalidate = `// POST responses are only cached if you ask for it
-const quote = await shipping.postWithCache("https://api.carrier.com/quotes", { weight: 2 }, {}, true, {
+const httpInvalidate = `const quote = await shipping.postWithCache("https://api.carrier.com/quotes", { weight: 2 }, {}, true, {
     timeToLive: 10_000,
 });
 
-// invalidate one URL or a wildcard pattern — returns the number of removed entries
 await github.invalidateCache("*octocat*");
 await github.clearHttpCache();
 
-console.log(await github.getStats());
-// { totalRequests, cacheHits, cacheMisses, cacheSize, hitRate, cachedUrls, timestamp, enabled }`;
+console.log(await github.getStats());`;
 
-const middlewareEnv = `# .env  (project root — read with dotenv when opticore-cache is imported)
-CACHE_ENABLED=true
-CACHE_STORAGE_TYPE=memory          # memory | disk | hybrid (default: hybrid)
-CACHE_DEFAULT_TTL=300000           # ms
+const middlewareEnv = `CACHE_ENABLED=true
+CACHE_STORAGE_TYPE=memory
+CACHE_DEFAULT_TTL=300000
 CACHE_MAX_SIZE=1000
-CACHE_STRATEGY=lru                 # lru | fifo | lfu
+CACHE_STRATEGY=lru
 CACHE_NAMESPACE=shop-api
 CACHE_SKIP_ROUTES=/api/auth/*,/health,POST:/api/cart
 CACHE_SKIP_WILDCARDS=true
@@ -55,11 +50,9 @@ import { SCacheMiddleware } from "opticore-cache";
 const app = express();
 const isAdmin = (req: express.Request) => req.headers["x-admin"] === process.env.ADMIN_KEY;
 
-// GET /api/cache/stats and DELETE /api/cache/clear?pattern=...
 app.use(SCacheMiddleware.createStatsMiddleware({ authorize: isAdmin }));
 app.use(SCacheMiddleware.createClearMiddleware({ authorize: isAdmin }));
 
-// cache the JSON responses of every GET under /api/products
 app.use("/api/products", SCacheMiddleware.cacheMiddleware());`;
 
 const middlewareCustom = `import { CacheFactoryRepository, CacheMiddleware } from "opticore-cache";
@@ -90,7 +83,6 @@ const cache = SCacheMiddleware.cacheService({
 
 export class UserService {
     async findById(id: string) {
-        // returns the cached value, or calls the fetcher and stores the result for 2 minutes
         return cache.getOrSet(\`user:\${id}\`, () => userRepository.findById(id), 120_000);
     }
 
@@ -101,8 +93,7 @@ export class UserService {
     }
 }
 
-console.log(cache.getStatistics());
-// { hits, misses, writes, size, maxSize, hitRate, usagePercentage }`;
+console.log(cache.getStatistics());`;
 
 const fullDoc = {
     install,

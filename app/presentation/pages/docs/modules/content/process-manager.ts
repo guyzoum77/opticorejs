@@ -2,16 +2,14 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-process-manager`;
 
-const cli = `npx app-manager
-# Dashboard access token: 3f9c...e21a
-# Dashboard listening on http://127.0.0.1:3000`;
+const cli = `npx app-manager`;
 
 const programmatic = `import { AppManager, DashboardServer, ResourceMonitor } from "opticore-process-manager";
 
 const manager = new AppManager();
 const monitor = new ResourceMonitor(manager);
 const dashboard = new DashboardServer(manager, monitor, 3000, {
-    scriptRoot: process.cwd(),   // scripts must live inside this folder
+    scriptRoot: process.cwd(),
     maxInstances: 4,
 });
 
@@ -21,7 +19,6 @@ manager.on("app:started", (app) => console.log("started", app.name));
 monitor.startMonitoring(5000);
 dashboard.start(() => console.log("token:", dashboard.getToken()));
 
-// two instances: api-0 and api-1
 await manager.startApp("api", "./dist/server.js", {
     instances: 2,
     env: { NODE_ENV: "production" },
@@ -34,31 +31,27 @@ process.on("SIGTERM", async () => {
 });`;
 
 const lifecycle = `await manager.restartApp("api");
-await manager.stopApp("api");                 // resolves true when stopped
+await manager.stopApp("api");
 
-manager.hasApp("api");                        // boolean
-manager.getAllApps();                         // every managed application
-manager.getLogs("api", 50);                   // last 50 log lines (stdout → INFO, stderr → ERROR)
-manager.getStats();                           // global stats
+manager.hasApp("api");
+manager.getAllApps();
+manager.getLogs("api", 50);
+manager.getStats();
 
-monitor.getMetricsHistory("api", 30);         // CPU / memory points (60 kept at most)
-monitor.getSystemInfo();                      // host information`;
+monitor.getMetricsHistory("api", 30);
+monitor.getSystemInfo();`;
 
 const rest = `TOKEN=3f9c...e21a
 
-# list the applications
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:3000/api/apps
 
-# start a new application (2 instances)
 curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \\
      -d '{"name":"worker","script":"dist/worker.js","instances":2}' \\
      http://127.0.0.1:3000/api/apps
 
-# lifecycle
 curl -X POST -H "Authorization: Bearer $TOKEN" http://127.0.0.1:3000/api/apps/worker/restart
 curl -X POST -H "Authorization: Bearer $TOKEN" http://127.0.0.1:3000/api/apps/worker/stop
 
-# logs, metrics and host information
 curl -H "x-opticore-token: $TOKEN" "http://127.0.0.1:3000/api/apps/worker/logs?lines=100"
 curl -H "x-opticore-token: $TOKEN" "http://127.0.0.1:3000/api/apps/worker/metrics?points=30"
 curl -H "x-opticore-token: $TOKEN" http://127.0.0.1:3000/api/system`;

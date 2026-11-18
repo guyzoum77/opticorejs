@@ -2,7 +2,6 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const createProject = `npx --package=opticore-installer opticore-new my-api
 
-# or install the installer globally
 npm install -g opticore-installer
 opticore-new my-api`;
 
@@ -59,16 +58,14 @@ const skeleton = `my-api/
     ├── integration/
     └── e2e/`;
 
-const generatedEnv = `# config/env/.env (written by the installer)
-DATA_BASE_NAME=my_api
+const generatedEnv = `DATA_BASE_NAME=my_api
 DATA_BASE_USER=root
 DATA_BASE_PASSWORD=********
 DATA_BASE_HOST=localhost
 DATA_BASE_PORT=3306
-ARGUMENTS_DATABASE_CONNECTION=connection_limit=5&socket_timeout=3   # MySQL only
+ARGUMENTS_DATABASE_CONNECTION=connection_limit=5&socket_timeout=3
 DATABASE_URL=mysql://root:********@localhost:3306/my_api
 
-# define them yourself
 APP_HOST=localhost
 APP_PORT=5506`;
 

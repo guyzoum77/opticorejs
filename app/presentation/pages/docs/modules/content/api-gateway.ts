@@ -2,8 +2,7 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-api-gateway`;
 
-const standalone = `// gateway.ts
-import { APIGateway, AuthMiddleware, LoggingMiddleware, RateLimitMiddleware } from "opticore-api-gateway";
+const standalone = `import { APIGateway, AuthMiddleware, LoggingMiddleware, RateLimitMiddleware } from "opticore-api-gateway";
 
 const apiKeys = (process.env.GATEWAY_API_KEYS ?? "")
     .split(",")
@@ -13,10 +12,10 @@ const apiKeys = (process.env.GATEWAY_API_KEYS ?? "")
 const gateway = new APIGateway({
     port: 3000,
     loadBalancer: "least-connections",
-    maxBodySize: 1024 * 1024, // 1 MiB → 413 above
+    maxBodySize: 1024 * 1024,
     services: [
         { name: "product-service", url: "http://product-1:4002", timeout: 5000 },
-        { name: "product-service", url: "http://product-2:4002", timeout: 5000 }, // same name = 2nd instance
+        { name: "product-service", url: "http://product-2:4002", timeout: 5000 },
         { name: "user-service", url: "http://user:4001" },
     ],
     globalMiddlewares: [new LoggingMiddleware(), new RateLimitMiddleware(100, 60_000)],
@@ -25,7 +24,7 @@ const gateway = new APIGateway({
             path: "/api/products",
             method: "get",
             serviceName: "product-service",
-            target: ["http://product-1:4002", "http://product-2:4002"], // balanced over both "product-service" instances
+            target: ["http://product-1:4002", "http://product-2:4002"],
         },
         {
             path: "/api/users",
@@ -44,33 +43,33 @@ const configRef = `interface IGatewayConfig {
     port: number;
     services: IServiceConfig[];
     routes: IRouteConfig[];
-    globalMiddlewares?: any[];   // (req, res, next) functions or BaseMiddleware instances
-    loadBalancer?: "round-robin" | "weighted" | "random" | "least-connections"; // default "round-robin"
-    enableLogging?: boolean;     // logs the duration of every proxied call
-    enableMetrics?: boolean;     // per-service counters, read with gateway.getMetrics()
-    maxBodySize?: number;        // standalone mode only, default 1 MiB
+    globalMiddlewares?: any[];
+    loadBalancer?: "round-robin" | "weighted" | "random" | "least-connections";
+    enableLogging?: boolean;
+    enableMetrics?: boolean;
+    maxBodySize?: number;
 }
 
 interface IServiceConfig {
-    name: string;                // instances sharing a name are load-balanced
+    name: string;
     url: string;
-    healthCheck?: string;        // e.g. "/health", polled with GET (same origin only)
-    healthCheckInterval?: number;// ms between two checks, default 30000
-    healthCheckTimeout?: number; // default: the interval, at most 5000
-    weight?: number;             // used by the "weighted" strategy
-    timeout?: number;            // forwarding timeout (ms), unless the route sets one
-    retries?: number;            // unless the route sets its own
+    healthCheck?: string;
+    healthCheckInterval?: number;
+    healthCheckTimeout?: number;
+    weight?: number;
+    timeout?: number;
+    retries?: number;
     circuitBreaker?: { failureThreshold: number; resetTimeout: number; halfOpenMaxAttempts: number };
 }
 
 interface IRouteConfig {
-    path: string;                // matched by segments
+    path: string;
     method: "get" | "post" | "put" | "delete" | "patch" | "options" | "head";
     target: string | string[];
-    serviceName?: string;        // always set it
+    serviceName?: string;
     middlewares?: any[];
-    timeout?: number;            // wins over the service's timeout
-    retries?: number;            // extra attempts on another instance (max 10)
+    timeout?: number;
+    retries?: number;
     circuitBreaker?: { failureThreshold: number; resetTimeout: number; halfOpenMaxAttempts: number };
 }`;
 
@@ -82,13 +81,12 @@ const createOrderSchema: ValidationSchema = {
     quantity: [{ rule: "required" }, { rule: "int", args: [{ min: 1, max: 100 }] }],
 };
 
-// route definition
 {
     path: "/api/orders",
     method: "post",
     serviceName: "order-service",
     target: "http://orders:4003",
-    middlewares: [new ValidationMiddleware(createOrderSchema, "body")], // 400 { message, errors }
+    middlewares: [new ValidationMiddleware(createOrderSchema, "body")],
 }`;
 
 const custom = `import { BaseMiddleware, type TMiddlewareFunction } from "opticore-api-gateway";
@@ -100,12 +98,9 @@ export class RequestIdMiddleware extends BaseMiddleware {
             next();
         };
     }
-}
+}`;
 
-// globalMiddlewares: [new RequestIdMiddleware()]`;
-
-const routesByService = `// src/bootstrap/gateway/routes/user.routes.ts
-import type { IServiceRoutes } from "opticore-api-gateway";
+const routesByService = `import type { IServiceRoutes } from "opticore-api-gateway";
 
 export const userRoutes: IServiceRoutes = {
     "user-service": [
@@ -114,22 +109,18 @@ export const userRoutes: IServiceRoutes = {
     ],
 };`;
 
-const webappMount = `// src/bootstrap/apiGateway.ts
-import { APIGateway, flattenServiceRoutes } from "opticore-api-gateway";
+const webappMount = `import { APIGateway, flattenServiceRoutes } from "opticore-api-gateway";
 import { userRoutes } from "./gateway/routes/user.routes";
 import { productRoutes } from "./gateway/routes/product.routes";
 
 export const gateway = new APIGateway({
-    port: 4200, // informative when mounted in the web app
+    port: 4200,
     services: [
         { name: "user-service", url: "http://localhost:4201" },
         { name: "product-service", url: "http://localhost:4202" },
     ],
     routes: flattenServiceRoutes(userRoutes, productRoutes),
-});
-
-// app.config.ts — the gateway routes replace your feature routers
-// routers: gateway.getOpticoreRoutes(),`;
+});`;
 
 const postinstall = `src/bootstrap/
 ├── apiGateway.ts              # APIGateway instance, reads GATEWAY_API_KEYS
@@ -144,11 +135,9 @@ const client = new HttpClient();
 const { status, headers, body } = await client.request("https://inventory.internal/api/stock/42", {
     method: "GET",
     headers: { accept: "application/json" },
-    timeout: 5000,            // default 10 s
-    maxResponseSize: 1 << 20, // default 50 MiB
-});
-// Only http: / https:, redirects (3xx) are not followed.
-// Shortcuts: client.get / post / put / patch / delete`;
+    timeout: 5000,
+    maxResponseSize: 1 << 20,
+});`;
 
 const loadBalancer = `import { LoadBalancer, ServiceRegistry } from "opticore-api-gateway";
 

@@ -1,7 +1,6 @@
 import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
-const install = `# pick the driver of your database
-npm install opticore-postgres
+const install = `npm install opticore-postgres
 npm install opticore-mysqldb opticore-env-access
 npm install opticore-mongodb mongodb`;
 
@@ -14,13 +13,13 @@ export const pg = new PostgresCore(
     process.env.DATA_BASE_PASSWORD!,
     process.env.DATA_BASE_HOST!,
     Number(process.env.DATA_BASE_PORT),
-    "en",                                  // language of the logs
+    "en",
     process.env.DATA_BASE_NAME!,
-    { max: 10, ssl: "require" }            // any postgres.js option
+    { max: 10, ssl: "require" }
 );
 
-pg.connection();                           // runs "select 1" and logs success or the error
-export const sql = pg.getConnection();     // shared pool, created once
+pg.connection();
+export const sql = pg.getConnection();
 
 const users = await sql\`select * from users where id = \${1}\`;`;
 
@@ -29,7 +28,6 @@ import { sql } from "./database";
 
 type User = { id: number; email: string; status: string; age: number; createdAt: Date };
 
-// Paginated list, with a whitelist of filterable columns
 const page = await new QueryBuilder<User>("users", { validateFields: ["status", "age", "createdAt"] })
     .where("status", "active")
     .where("age", ">=", 18)
@@ -42,7 +40,6 @@ const total = await new QueryBuilder<User>("users").where("status", "active").co
 const exists = await new QueryBuilder<User>("users").where("email", "a@b.c").exists(sql);
 const first = await new QueryBuilder<User>("users").like("email", "%@acme.com", true).first(sql);
 
-// Writes return the affected rows (RETURNING *)
 const created = await new QueryBuilder<User>("users").insert(sql, { email: "a@b.c", status: "active" });
 await new QueryBuilder<User>("users").insertMany(sql, [{ email: "x@y.z" }, { email: "y@y.z" }]);
 await new QueryBuilder<User>("users").where("id", created!.id).update(sql, { status: "banned" });
@@ -51,14 +48,12 @@ await new QueryBuilder<User>("users").whereIn("id", [3, 4]).delete(sql);`;
 const pgTransaction = `import { QueryBuilder } from "opticore-postgres";
 import { pg } from "./database";
 
-// Commit when the callback resolves, rollback when it throws
 const transfer = await pg.transaction(async (tx) => {
     await new QueryBuilder("accounts").where("id", fromId).update(tx, { balance: fromBalance - amount });
     await new QueryBuilder("accounts").where("id", toId).update(tx, { balance: toBalance + amount });
     return new QueryBuilder("transfers").insert(tx, { fromId, toId, amount });
 });
 
-// on shutdown
 pg.closeConnection();`;
 
 /* ----------------------------------- MySQL ---------------------------------- */
@@ -67,12 +62,11 @@ const mysqlDriver = `import path from "node:path";
 import { getEnvironmentValue } from "opticore-env-access";
 import { OptiCoreMySQLDriver } from "opticore-mysqldb";
 
-// DATA_BASE_* and ARGUMENTS_DATABASE_CONNECTION are read from the .env file
 const env = getEnvironmentValue(path.join(process.cwd(), "config", "env", ".env"));
 
 const db = new OptiCoreMySQLDriver(env, "en");
 db.connect((err) => {
-    if (err) process.exit(1);              // test connection, then released
+    if (err) process.exit(1);
 });
 
 const { results } = await db.makeQuery<any[]>("SELECT * FROM users WHERE id = ?", [1]);
@@ -81,7 +75,7 @@ const { results: orders } = await db.query<any[]>({
     values: [1, "paid"],
 });
 
-await db.close();                          // releases the pool`;
+await db.close();`;
 
 const mysqlRepository = `import { OpticoreMySQLRepository, type RowDataPacket } from "opticore-mysqldb";
 
@@ -103,25 +97,21 @@ const admins = await repo.findAll<User>("users", {
 const one = await repo.findUnique<User>("users", { email: "a@b.c" });
 const created = await repo.create<User>("users", { email: "a@b.c", role: "user" });
 await repo.update<User>("users", { id: created!.id }, { role: "admin" });
-const deleted = await repo.delete("users", { id: { in: [3, 4] } });   // affectedRows`;
+const deleted = await repo.delete("users", { id: { in: [3, 4] } });`;
 
 /* ---------------------------------- MongoDB --------------------------------- */
 
 const mongoHealth = `import { MongoCore } from "opticore-mongodb";
 
-// Connects, pings DATA_BASE_NAME, logs the result, then closes the client
 new MongoCore(
     process.env.DATA_BASE_USER!,
     process.env.DATA_BASE_PASSWORD!,
     "localhost",
     27017,
     "en",
-    "admin",                       // authentication database
-    { authSource: "admin" }        // query parameters
-).connection();
-
-// Atlas: MONGO_SERVER=true + DATA_BASE_SERVER_URI=mongodb+srv://... in the environment
-// → that URI is used as is.`;
+    "admin",
+    { authSource: "admin" }
+).connection();`;
 
 const mongoQuery = `import { MongoClient } from "mongodb";
 import { QueryBuilder } from "opticore-mongodb";
@@ -132,7 +122,7 @@ const db = client.db("shop");
 const users = await new QueryBuilder("users")
     .where("status", "active")
     .where("age", "gte", 18)
-    .regex("email", QueryBuilder.escapeRegex(searchInput))   // user input → escaped
+    .regex("email", QueryBuilder.escapeRegex(searchInput))
     .sort({ createdAt: -1 })
     .select({ password: 0 })
     .limit(20)
@@ -143,7 +133,6 @@ const one = await new QueryBuilder("users").where("email", "a@b.c").findOne(db);
 
 const mongoAggregate = `import { QueryBuilder } from "opticore-mongodb";
 
-// The pipeline is wrapped with $match (filters) ... $sort, $skip, $limit, $project
 const totals = await new QueryBuilder("orders")
     .where("status", "paid")
     .aggregate([{ $group: { _id: "$customerId", total: { $sum: "$amount" } } }])
@@ -153,8 +142,7 @@ const totals = await new QueryBuilder("orders")
 
 /* ------------------------------ Clean architecture --------------------------- */
 
-const repoPort = `// src/features/order/application/ports/repositories/order.repository.interface.ts
-import { OrderEntity } from "../../../domain/entities/order.entity";
+const repoPort = `import { OrderEntity } from "../../../domain/entities/order.entity";
 
 export interface IOrderRepository {
     findById(id: number): Promise<OrderEntity | null>;
@@ -162,8 +150,7 @@ export interface IOrderRepository {
     save(order: OrderEntity): Promise<OrderEntity>;
 }`;
 
-const repoAdapter = `// src/features/order/infrastructure/adapters/repositories/order.repository.ts
-import { QueryBuilder } from "opticore-postgres";
+const repoAdapter = `import { QueryBuilder } from "opticore-postgres";
 import { sql } from "../../../../../core/database";
 import { IOrderRepository } from "../../../application/ports/repositories/order.repository.interface";
 import { OrderEntity } from "../../../domain/entities/order.entity";
@@ -194,14 +181,12 @@ export class OrderRepository implements IOrderRepository {
     }
 }`;
 
-const repoDi = `// src/helpers/providers/dependencies.provider.ts
-import { TDependency } from "opticore-dependency-inject";
+const repoDi = `import { TDependency } from "opticore-dependency-inject";
 import { OrderRepository } from "../../features/order/infrastructure/adapters/repositories/order.repository";
 
 export const dependenciesProvider: TDependency[] = [
     { key: "OrderRepository", factory: () => new OrderRepository() },
-];
-// The use case only knows IOrderRepository: swap Postgres for MySQL by changing this line.`;
+];`;
 
 export const databasesDoc: ModuleDocI18n = {
     en: {

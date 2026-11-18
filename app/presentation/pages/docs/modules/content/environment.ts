@@ -2,8 +2,7 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-env-access opticore-translator`;
 
-const envFile = `# config/env/.env
-NODE_ENV=development
+const envFile = `NODE_ENV=development
 APP_HOST=localhost
 APP_PORT=5506
 API_VERSION=v1
@@ -27,22 +26,20 @@ HMR_DEBOUNCE_MS=500`;
 const basicUsage = `import path from "node:path";
 import { getEnvironmentValue, type IEnvVariables } from "opticore-env-access";
 
-// Always pass an ABSOLUTE path to the .env FILE (not its folder)
 const envFile = path.resolve(process.cwd(), "config/env/.env");
 
 const env: IEnvVariables = getEnvironmentValue(envFile, "en");
 
-console.log(\`\${env.appHost}:\${env.appPort}\`);   // "localhost:5506"
-console.log(env.dataBaseName);                    // "shop"
-console.log(env.defaultLocal);                    // "en"`;
+console.log(\`\${env.appHost}:\${env.appPort}\`);
+console.log(env.dataBaseName);
+console.log(env.defaultLocal);`;
 
 const typedEnv = `import { Env, getEnvironmentValue, type IEnvVariables } from "opticore-env-access";
 
 const env = new Env<IEnvVariables>(getEnvironmentValue(envFile, "en"));
 
-const port: string = env.get("appPort");     // keys are checked by the compiler
-const dbName = env.get("dataBaseName");
-// env.get("appPrt");                         // ✗ compile error`;
+const port: string = env.get("appPort");
+const dbName = env.get("dataBaseName");`;
 
 const customEnv = `import { Env } from "opticore-env-access";
 
@@ -58,50 +55,43 @@ const payment = new Env<PaymentConfig>({
     currency: "EUR",
 });
 
-const currency = payment.get("currency");   // typed as "EUR" | "XOF" | "USD"`;
+const currency = payment.get("currency");`;
 
-const authEnvFile = `# Required
-AUTH_JWT_ISSUER=https://api.example.com
+const authEnvFile = `AUTH_JWT_ISSUER=https://api.example.com
 AUTH_JWT_AUDIENCE=web
 AUTH_REFRESH_TOKEN_PEPPER=change-me-with-at-least-32-random-bytes
 
-# Optional (defaults shown)
-JWT_ACCESS_EXPIRES_IN=15m          # max 1h
+JWT_ACCESS_EXPIRES_IN=15m
 AUTH_REFRESH_TTL_SESSION=1d
-AUTH_REFRESH_TTL_REMEMBER=30d      # must be >= session TTL
-AUTH_COOKIE_SECURE=true            # forced to true in production
-AUTH_TRUST_PROXY_HOPS=0            # 0..10
+AUTH_REFRESH_TTL_REMEMBER=30d
+AUTH_COOKIE_SECURE=true
+AUTH_TRUST_PROXY_HOPS=0
 AUTH_ARGON2_TIME_COST=2
 AUTH_ARGON2_MEMORY_KIB=19456
 AUTH_CLEANUP_RETENTION_DAYS=7
 
-# Social login
 GOOGLE_CLIENT_IDS=web-client-id,android-client-id
 FACEBOOK_CLIENT_ID=
 FACEBOOK_CLIENT_SECRET=`;
 
 const authParse = `import { parseAuthEnvironment, parseDurationSeconds, MAX_ACCESS_TTL_SECONDS } from "opticore-env-access";
 
-// Throws "Invalid authentication environment — ..." listing EVERY invalid variable,
-// without ever printing their values. The returned object is frozen.
 const auth = parseAuthEnvironment(process.env);
 
-auth.jwt.accessTtlSeconds;          // 900
-auth.rateLimit.ip.max;              // per-IP limit
-auth.social.google?.clientIds;      // ["web-client-id", "android-client-id"]
+auth.jwt.accessTtlSeconds;
+auth.rateLimit.ip.max;
+auth.social.google?.clientIds;
 
-parseDurationSeconds("15m");        // 900
-parseDurationSeconds("2h");         // 7200
-parseDurationSeconds("soon");       // null
-MAX_ACCESS_TTL_SECONDS;             // 3600`;
+parseDurationSeconds("15m");
+parseDurationSeconds("2h");
+parseDurationSeconds("soon");
+MAX_ACCESS_TTL_SECONDS;`;
 
-const translationFiles = `// src/i18n/message.translation.en.json
-{
+const translationFiles = `{
     "welcome": "Hello {name}, you have {count} messages",
     "order.notFound": "Order {id} was not found"
 }
 
-// src/i18n/message.translation.fr.json
 {
     "welcome": "Bonjour {name}, vous avez {count} messages",
     "order.notFound": "La commande {id} est introuvable"
@@ -110,17 +100,13 @@ const translationFiles = `// src/i18n/message.translation.en.json
 const translatorUsage = `import path from "node:path";
 import { TranslationLoader } from "opticore-translator";
 
-// Load every *.json file of the folder once, at startup
 TranslationLoader.loadTranslations(path.join(process.cwd(), "src", "i18n"));
 
 TranslationLoader.t("welcome", "fr", { name: "Awa", count: 3 });
-// "Bonjour Awa, vous avez 3 messages"
 
 TranslationLoader.t("order.notFound", "en", { id: 42 });
-// "Order 42 was not found"
 
-TranslationLoader.t("missingKey", "en");
-// "missingKey"  (the key itself is returned)`;
+TranslationLoader.t("missingKey", "en");`;
 
 const translatorController = `import { Request, Response } from "express";
 import { TranslationLoader } from "opticore-translator";
@@ -143,7 +129,6 @@ export class OrderController {
 
 const packageAuthors = `import { translationLoaderConfig, translate } from "opticore-loader-translation";
 
-// Loads <dirname(main of the package)>/utils/translations/*.json
 translationLoaderConfig({
     packageName: "opticore-env-access",
     locationTranslationFile: ["utils", "translations"],

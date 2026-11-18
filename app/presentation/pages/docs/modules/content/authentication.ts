@@ -2,17 +2,9 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-jwt opticore-hashing-password opticore-asymmetric-cryption`;
 
-const genKeys = `npx opticore-gen-keys
-# ? Generation method   › Node crypto / OpenSSL
-# ? Key size            › 2048 / 4096
-# ? Output directory    › src/core/keys
-#
-# src/core/keys/private.pem   (pkcs8, mode 0600)
-# src/core/keys/public.pem    (spki,  mode 0644)
-# .gitignore is updated so the private key is never committed`;
+const genKeys = `npx opticore-gen-keys`;
 
-const checkKeys = `// src/bootstrap/keys.ts
-import fs from "node:fs";
+const checkKeys = `import fs from "node:fs";
 import {
     loaderTranslationFile,
     SAsymmetricCryptionDataWithPrivateRSAKey,
@@ -23,16 +15,14 @@ loaderTranslationFile("en");
 export const privateKey = fs.readFileSync("src/core/keys/private.pem", "utf8");
 export const publicKey = fs.readFileSync("src/core/keys/public.pem", "utf8");
 
-// Round trip: sign + verify + encrypt + decrypt "ping" with the pair.
 const check = new SAsymmetricCryptionDataWithPrivateRSAKey("en", ".env").verifyRSAKey(
     privateKey,
     publicKey,
     "ping"
 );
-if (check instanceof Error) throw check; // invalid pair: stop the startup`;
+if (check instanceof Error) throw check;`;
 
-const guardIntoConfig = `// app.config.ts
-import "./bootstrap/keys"; // throws before anything starts if the RSA pair is invalid
+const guardIntoConfig = `import "./bootstrap/keys";
 import { IWebServerConfig } from "opticore-webapp";
 
 export const appConfig: IWebServerConfig = {
@@ -41,18 +31,17 @@ export const appConfig: IWebServerConfig = {
             if ((process.env.JWT_SECRET ?? "").length < 32) throw new Error("JWT_SECRET too short");
         },
     ],
-    // ...
 };`;
 
 const hs256 = `import { JWToken } from "opticore-jwt";
 
-const SECRET = process.env.JWT_SECRET!; // at least 32 bytes
+const SECRET = process.env.JWT_SECRET!;
 
 const token = JWToken.sign(
     { sub: user.id, role: user.role },
     SECRET,
-    "HS256",   // header algorithm
-    "sha256",  // HMAC digest actually used — pass the same one to verify()
+    "HS256",
+    "sha256",
     { expiresIn: "15m", issuer: "my-api", audience: "web" }
 );
 
@@ -67,7 +56,7 @@ switch (result.status) {
     case "VALID":
         console.log(result.payload);
         break;
-    case "EXPIRED":   // payload is still attached
+    case "EXPIRED":
     case "INVALID":
         console.log(result.message);
 }`;
@@ -75,14 +64,11 @@ switch (result.status) {
 const rs256 = `import { JWToken } from "opticore-jwt";
 import { privateKey, publicKey } from "./bootstrap/keys";
 
-// Only the auth service holds the private key...
 const token = JWToken.sign({ sub: "42" }, privateKey, "RS256", "sha256", { expiresIn: "1h" });
 
-// ...every other service verifies with the public key.
 const result = JWToken.verify(token, publicKey, "sha256", { algorithm: "RS256" });`;
 
-const guard = `// src/features/auth/infrastructure/guards/jwt.guard.ts
-import type { NextFunction, Request, Response } from "opticore-express";
+const guard = `import type { NextFunction, Request, Response } from "opticore-express";
 import { HttpStatusCode, ResponseHandler } from "opticore-http-response";
 import { JWToken } from "opticore-jwt";
 
@@ -104,8 +90,7 @@ export function requireJwt(req: Request, res: Response, next: NextFunction) {
     next();
 }`;
 
-const guardRouter = `// orders.router.handler.ts — the same check as a group authenticator
-import { ICustomContext, OpticoreRoutingFactory } from "opticore-router";
+const guardRouter = `import { ICustomContext, OpticoreRoutingFactory } from "opticore-router";
 import { JWToken } from "opticore-jwt";
 
 export const OrdersHandlerRouter = () =>
@@ -118,38 +103,34 @@ export const OrdersHandlerRouter = () =>
                 process.env.JWT_SECRET!,
                 "sha256",
                 { algorithm: "HS256" }
-            ).status === "VALID" // false → 401 "Authentication failed"
+            ).status === "VALID"
     );`;
 
 const refresh = `import { JWToken } from "opticore-jwt";
 
-// Re-issues a token ONLY if it is EXPIRED and otherwise valid (signature, claims).
 const renewed = JWToken.refreshToken(
     expiredToken,
     privateKey,
     publicKey,
     "RS256",
     "sha256",
-    { expiresIn: "1h" },        // sign options
-    { algorithm: "RS256" },     // verify options
-    Math.floor(Date.now() / 1000) + 3600 // optional new exp, default now + 1h
+    { expiresIn: "1h" },
+    { algorithm: "RS256" },
+    Math.floor(Date.now() / 1000) + 3600
 );
 if (!renewed) {
-    // still valid, invalid, or tampered → ask the user to log in again
 }
 
-// Opaque refresh token to persist server-side (156 random chars, expires in 1h)
-const stored = JWToken.generateStoredRefreshToken(user.id);
-// { userId, hashedToken, expiresToken, createdAt } — hash hashedToken yourself before storing it`;
+const stored = JWToken.generateStoredRefreshToken(user.id);`;
 
 const pbkdf2 = `import { randomBytes } from "node:crypto";
 import { HashPasswordService } from "opticore-hashing-password";
 
 const hasher = new HashPasswordService();
-const ITERATIONS = 210_000; // sha512 minimum (600 000 for sha256 / sha3-256)
-const KEY_LENGTH = 64;      // >= 16 bytes
+const ITERATIONS = 210_000;
+const KEY_LENGTH = 64;
 
-const salt = randomBytes(16).toString("hex"); // >= 16 bytes, no "$"
+const salt = randomBytes(16).toString("hex");
 const result = await hasher.hashPassword(
     "correct horse battery staple",
     salt,
@@ -157,43 +138,36 @@ const result = await hasher.hashPassword(
     ITERATIONS,
     KEY_LENGTH,
     "hex",
-    "" // no RSA key needed for PBKDF2
+    ""
 );
 
-if (!result) throw new Error("Password refused"); // never throws: undefined on refusal
-// result.signedHash === "salt$hash"  → store this single value
+if (!result) throw new Error("Password refused");
 
 const ok = await hasher.verifyHashPassword(
-    "",                 // ignored for PBKDF2
-    result.signedHash,  // "salt$hash" — the only value read
-    null,               // ignored for PBKDF2
+    "",
+    result.signedHash,
+    null,
     "correct horse battery staple",
     "sha512",
     ITERATIONS,
     KEY_LENGTH,
     "hex",
     ""
-); // true | false (false on any error), constant-time comparison`;
+);`;
 
 const argon2 = `import { HashPasswordService } from "opticore-hashing-password";
 import { privateKey, publicKey } from "./bootstrap/keys";
 
 const hasher = new HashPasswordService();
 
-// argon2id: salt is ignored, iterations = timeCost (>= 2), keyLength = memoryCost in KiB (>= 19 456)
 const r = await hasher.hashPassword(plain, "", "argon2", 2, 19_456, "hex", privateKey);
 if (!r) throw new Error("Password refused");
-// store BOTH r.hashedPassword and r.signedHash (RSA sha3-512 signature of the hash)
 
 const ok = await hasher.verifyHashPassword(
     r.hashedPassword, r.signedHash, null, plain, "argon2", 0, 0, "hex", publicKey
-); // the signature is checked first: a tampered hash in the database is rejected
+);`;
 
-// bcrypt works the same way but returns { signedHash, hashPassword } (note the key name)
-// and refuses passwords longer than 72 bytes.`;
-
-const recipe = `// src/features/auth/infrastructure/routes/auth.router.ts
-import { randomBytes } from "node:crypto";
+const recipe = `import { randomBytes } from "node:crypto";
 import { express } from "opticore-express";
 import { HttpStatusCode, ResponseHandler } from "opticore-http-response";
 import { HashPasswordService } from "opticore-hashing-password";

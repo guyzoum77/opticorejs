@@ -18,9 +18,7 @@ class UserService {
 }
 
 const dependencies: TDependency[] = [
-    // singleton by default
     { key: "UserRepository", factory: () => new UserRepository() },
-    // the factory receives the container
     {
         key: "UserService",
         factory: (c: SContainer) => new UserService(c.resolve<UserRepository>("UserRepository")),
@@ -28,7 +26,6 @@ const dependencies: TDependency[] = [
     },
 ];
 
-// ⚠ the language comes first, then the dependencies
 const container = new SContainer("en", dependencies);
 
 container.getService<UserService>("UserService").get(1);`;
@@ -36,55 +33,47 @@ container.getService<UserService>("UserService").get(1);`;
 const scopes = `import { SContainer } from "opticore-dependency-inject";
 
 const container = new SContainer("en", [
-    { key: "Config", factory: () => loadConfig() },                                   // singleton
-    { key: "RequestId", factory: () => crypto.randomUUID(), scope: "transient" },     // new value each time
+    { key: "Config", factory: () => loadConfig() },
+    { key: "RequestId", factory: () => crypto.randomUUID(), scope: "transient" },
 ]);
 
-container.resolve("Config") === container.resolve("Config");          // true  (same instance)
-container.resolve("RequestId") !== container.resolve("RequestId");    // true  (new instance)`;
+container.resolve("Config") === container.resolve("Config");
+container.resolve("RequestId") !== container.resolve("RequestId");`;
 
 const api = `container.register("Clock", () => new Date(), "transient");
 
-container.isRegistered("Clock");          // true
-container.resolve<Date>("Clock");         // a new Date
-container.getService<Date>("Clock");      // same as resolve()
-container.listDependencies();             // registered keys
-container.getServices();                  // { key: instance } — resolves everything`;
+container.isRegistered("Clock");
+container.resolve<Date>("Clock");
+container.getService<Date>("Clock");
+container.listDependencies();
+container.getServices();`;
 
-const featureRepo = `// src/features/invoice/application/ports/repositories/invoice.repository.interface.ts
-export interface IInvoiceRepository {
+const featureRepo = `export interface IInvoiceRepository {
     findById(id: string): Promise<InvoiceEntity | null>;
     save(invoice: InvoiceEntity): Promise<void>;
 }`;
 
-const featureProvider = `// src/helpers/providers/dependencies.provider.ts
-import type { TDependency } from "opticore-dependency-inject";
+const featureProvider = `import type { TDependency } from "opticore-dependency-inject";
 import { PostgresInvoiceRepository } from "../../features/invoice/infrastructure/adapters/repositories/invoice.repository";
 import { InvoiceUseCase } from "../../features/invoice/application/use-cases/invoice.usecase";
 import { InvoiceController } from "../../features/invoice/infrastructure/adapters/controllers/invoice.controller";
 
 export const dependenciesProvider: TDependency[] = [
-    // infrastructure → behind the port
     { key: "InvoiceRepository", factory: () => new PostgresInvoiceRepository(db) },
 
-    // application → depends on the port only
     { key: "InvoiceUseCase", factory: (c) => new InvoiceUseCase(c.resolve("InvoiceRepository")) },
 
-    // presentation → depends on the use case
     { key: "InvoiceController", factory: (c) => new InvoiceController(c.resolve("InvoiceUseCase")) },
 ];`;
 
-const bootstrap = `// src/app.config.ts
-import { IWebServerConfig } from "opticore-webapp";
+const bootstrap = `import { IWebServerConfig } from "opticore-webapp";
 import { dependenciesProvider } from "./helpers/providers/dependencies.provider";
 
 export const appConfig: IWebServerConfig = {
-    // ...server, routers
-    dependencies: dependenciesProvider,   // registered once the server is listening
+    dependencies: dependenciesProvider,
 };`;
 
-const testing = `// invoice.usecase.spec.ts
-import { test } from "node:test";
+const testing = `import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SContainer } from "opticore-dependency-inject";
 import { InvoiceUseCase } from "./invoice.usecase";
@@ -97,7 +86,6 @@ class InMemoryInvoiceRepository {
 
 test("returns null for an unknown invoice", async () => {
     const container = new SContainer("en", [
-        // same key as in production, different implementation
         { key: "InvoiceRepository", factory: () => new InMemoryInvoiceRepository() },
         { key: "InvoiceUseCase", factory: (c) => new InvoiceUseCase(c.resolve("InvoiceRepository")) },
     ]);
@@ -107,21 +95,17 @@ test("returns null for an unknown invoice", async () => {
 });`;
 
 const errors = `container.resolve("Unknown");
-// logs a translated error, then throws:
-// Error: Dependency with key 'Unknown' not found
 
 new SContainer("en", [
     { key: "A", factory: (c) => c.resolve("B") },
     { key: "B", factory: (c) => c.resolve("A") },
-]);
-// Error: Circular dependency detected: A -> B -> A`;
+]);`;
 
-const reflect = `// tsconfig.json → "experimentalDecorators": true, "emitDecoratorMetadata": true
-import "reflect-metadata";
+const reflect = `import "reflect-metadata";
 import { SContainer } from "opticore-dependency-inject";
 
 function Injectable(): ClassDecorator {
-    return () => {};   // any decorator makes TypeScript emit "design:paramtypes"
+    return () => {};
 }
 
 @Injectable()

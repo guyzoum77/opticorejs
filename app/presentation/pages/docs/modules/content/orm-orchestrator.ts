@@ -2,15 +2,13 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install --save-dev opticore-orm-orchestrator
 
-# or use it through the unified CLI
 npm install -g opticore-cli`;
 
-const commands = `npx orm-orchestrator init          # choose the ORM, the provider, the URL and the target folder
-npx orm-orchestrator make:model    # alias: generate, g
-npx orm-orchestrator make:enum     # alias: enum
-npx orm-orchestrator list          # alias: ls
+const commands = `npx orm-orchestrator init
+npx orm-orchestrator make:model
+npx orm-orchestrator make:enum
+npx orm-orchestrator list
 
-# same commands through the unified CLI
 opticore orm-orchestrator init
 opticore orm-orchestrator make:model`;
 
@@ -24,13 +22,11 @@ const initSession = `$ npx orm-orchestrator init
 │  postgresql://app:secret@localhost:5432/shop
 └  ormOrchestrator.json written, DATABASE_URL saved in config/env/.env`;
 
-const envAfterInit = `# config/env/.env  (DATA_BASE_* are used to pre-fill the URL)
-DATA_BASE_USER=app
+const envAfterInit = `DATA_BASE_USER=app
 DATA_BASE_PASSWORD=secret
 DATA_BASE_PORT=5432
 DATA_BASE_NAME=shop
 
-# added or updated by "init"
 DATABASE_URL="postgresql://app:secret@localhost:5432/shop"`;
 
 const makeModelSession = `$ npx orm-orchestrator make:model
@@ -130,9 +126,9 @@ const model: ModelDefinition = {
     relations: [{ type: "ManyToOne", target: "User", field: "user", nullable: true, inverseField: "posts" }],
 };
 
-console.log(adapter.preview(model));          // print the generated code
-const files = await adapter.writeModel(model); // returns the written file paths
-console.log(await adapter.listModels());      // [{ name, file }]`;
+console.log(adapter.preview(model));
+const files = await adapter.writeModel(model);
+console.log(await adapter.listModels());`;
 
 const embedCli = `import { Command } from "commander";
 import { forceOpticoreColors, registerOrmCommand } from "opticore-orm-orchestrator/cli";
@@ -140,14 +136,12 @@ import { forceOpticoreColors, registerOrmCommand } from "opticore-orm-orchestrat
 forceOpticoreColors();
 
 const program = new Command("my-cli");
-registerOrmCommand(program);   // adds "my-cli orm-orchestrator <command>"
+registerOrmCommand(program);
 program.parse(process.argv);`;
 
-const nextSteps = `# Prisma
-npx prisma migrate dev --name add-post
+const nextSteps = `npx prisma migrate dev --name add-post
 npx prisma generate
 
-# Drizzle
 npx drizzle-kit generate
 npx drizzle-kit migrate`;
 

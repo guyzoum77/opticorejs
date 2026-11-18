@@ -84,14 +84,14 @@ npx orm-orchestrator list         # list every model defined for the active ORM`
 const cacheExample = `import { HttpCacheFactory, IHttpCacheService } from "opticore-cache";
 
 const httpCache: IHttpCacheService = HttpCacheFactory.create("external-api", {
-    storageType: "disk",   // "memory" | "disk" | "hybrid"
+    storageType: "disk",
     diskDir: "src/core/cache",
     defaultTTL: 60000,
     maxSize: 500,
 });
 
 const post = await httpCache.getWithCache(\`https://api.example.com/posts/\${id}\`);
-console.log(post._metadata.source); // "cache" | "api"
+console.log(post._metadata.source);
 
 await httpCache.invalidateCache("/posts/*");`;
 

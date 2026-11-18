@@ -2,8 +2,7 @@ import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-validator`;
 
-const schema = `// src/features/users/application/validators/register.validator.ts
-import type { ValidationSchema } from "opticore-validator";
+const schema = `import type { ValidationSchema } from "opticore-validator";
 
 export const registerSchema: ValidationSchema = {
     email: [
@@ -16,7 +15,6 @@ export const registerSchema: ValidationSchema = {
         { rule: "containsUppercase", message: "One uppercase letter at least" },
         { rule: "containsDigit" },
     ],
-    // optional: ignored by validate() when the field is absent
     age: [{ rule: "int", args: [{ min: 18, max: 120 }] }],
 };`;
 
@@ -30,7 +28,7 @@ OpticoreRoutingFactory.routes({ basePath: "/api/v1/users" }, [
         middlewares: [
             validate(
                 registerSchema,
-                { role: ["user", "admin"] },                  // enum whitelist
+                { role: ["user", "admin"] },
                 {
                     apiVersion: "v1",
                     onValidationFailed: ({ method, url, errors }) =>
@@ -42,9 +40,7 @@ OpticoreRoutingFactory.routes({ basePath: "/api/v1/users" }, [
     },
 ]);`;
 
-const errorResponse = `// POST /api/v1/users  { "email": "nope", "role": "root" }
-// HTTP 400
-{
+const errorResponse = `{
     "status": "error",
     "message": "Validation failed",
     "statusCode": 400,
@@ -66,17 +62,14 @@ export class PublishArticleUseCase {
             coverUrl: [{ rule: "url" }],
         }).validate(input, { skipAbsentOptional: true });
 
-        // {} when the data is valid
         if (Object.keys(errors).length > 0) {
             throw new HttpExceptionService("Invalid article", HttpStatusCode.UNPROCESSABLE_ENTITY, errors);
         }
-        // ...
     }
 }`;
 
 const cli = `opticore validator make:validator
-# or, standalone:
-npx opticore-validator make:validator    # aliases: generate, mv`;
+npx opticore-validator make:validator`;
 
 const cliTree = `src/features/
 └── users/
@@ -96,7 +89,6 @@ const gateway = new APIGateway({
             method: "post",
             serviceName: "user-service",
             target: "http://localhost:4201",
-            // rejected with 400 before reaching the service
             middlewares: [new ValidationMiddleware(registerSchema, "body")],
         },
     ],

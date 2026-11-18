@@ -4,18 +4,17 @@ const install = `npm install opticore-logger opticore-server-logger`;
 
 const basic = `import { LoggerCore } from "opticore-logger";
 
-const logger = new LoggerCore();   // all levels, console + logs/app.log
+const logger = new LoggerCore();
 
 logger.success({ title: "Database", message: "connected" });
 logger.info({ title: "Server", message: "listening on 5506" });
 logger.warn({ title: "Cache", message: "disk folder missing, using memory" });
 logger.deprecation({ title: "GET /v1/users", message: "use /v2/users" });
-logger.debug("payload received");   // ignored when environment === "production"`;
+logger.debug("payload received");`;
 
 const productionConfig = `import { LoggerCore, logLevelsConstant } from "opticore-logger";
 
 export const logger = new LoggerCore({
-    // Only these levels are emitted
     logLevels: [logLevelsConstant.error, logLevelsConstant.warn, logLevelsConstant.info],
     transports: {
         file: { enabled: true, path: "./var/log/api.log", maxSizeMB: 10, rotate: true },
@@ -54,7 +53,6 @@ export const appConfig: IWebServerConfig = {
         app: express(),
         environmentPath: envPath,
         localLanguage: "en",
-        // the web server, the request logs and the error handler use this logger
         loggerConfig: new LoggerCore({
             transports: { file: { enabled: true, path: "logs/app.log", maxSizeMB: 20, rotate: true } },
         }),
@@ -65,12 +63,10 @@ export const appConfig: IWebServerConfig = {
 const sanitize = `import { sanitizeLogValue, redactSecrets, toLogString } from "opticore-logger";
 
 redactSecrets("GET https://admin:pa55@db.local?token=abc Authorization: Bearer eyJhbGciOi...");
-// URL credentials, the token and the bearer value are replaced by ***
 
 sanitizeLogValue(untrustedInput, { keepNewlines: false, redactSecrets: true });
-// newlines and control characters escaped, secrets masked
 
-toLogString({ userId: 42, roles: ["admin"] });   // safe string for a log line`;
+toLogString({ userId: 42, roles: ["admin"] });`;
 
 const serverLogger = `import { OpticoreLogger } from "opticore-server-logger";
 
@@ -90,7 +86,6 @@ serverLogger.serverLog({
     typeName: "listen",
     message: "Server running on port 5506",
 });
-// [SERVER] 2026-11-18 10:42:01 | HTTP | listen - Server running on port 5506
 
 serverLogger.opticoreLog({ timestamp: "", level: "OPTICORE", title: "Kernel", typeName: "boot", message: "Modules loaded" });`;
 
