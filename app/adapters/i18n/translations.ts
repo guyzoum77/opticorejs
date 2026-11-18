@@ -312,6 +312,14 @@ const en: Translations = {
     tuto_title: "Tutorial",
     tuto_step: "Step",
     tuto_of: "of",
+    rec_title: "Recipes",
+    rec_lede: "Short, self-contained answers to concrete needs, each one combining OptiCoreJS packages with complete code.",
+    rec_index_p_a: "Every recipe starts from a project created by the installer. New to OptiCoreJS? Follow the ",
+    rec_index_p_b: " first: it builds the Bookshelf API some recipes extend.",
+    rec_group_data: "Data",
+    rec_group_security: "Security",
+    rec_group_runtime: "Runtime & architecture",
+    rec_group_tooling: "Tooling",
 
     cc_title: "Core Concepts",
     cc_lede:
@@ -971,6 +979,14 @@ const fr: Translations = {
     tuto_title: "Tutoriel",
     tuto_step: "Étape",
     tuto_of: "sur",
+    rec_title: "Recettes",
+    rec_lede: "Des réponses courtes et autonomes à des besoins concrets, chacune combinant des packages OptiCoreJS avec un code complet.",
+    rec_index_p_a: "Chaque recette part d'un projet créé par l'installeur. Vous découvrez OptiCoreJS ? Suivez d'abord le ",
+    rec_index_p_b: " : il construit l'API Bookshelf que certaines recettes prolongent.",
+    rec_group_data: "Données",
+    rec_group_security: "Sécurité",
+    rec_group_runtime: "Exécution & architecture",
+    rec_group_tooling: "Outillage",
 
     cc_title: "Concepts fondamentaux",
     cc_lede:

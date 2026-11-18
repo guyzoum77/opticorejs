@@ -50,12 +50,20 @@ type Pages = {
       "slug"?: string;
     };
   };
+  "/recipes": {
+    params: {};
+  };
+  "/recipes/:slug": {
+    params: {
+      "slug": string;
+    };
+  };
 };
 
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/docs" | "/docs/core-concepts" | "/docs/features" | "/docs/helpers" | "/docs/config" | "/docs/components" | "/docs/modules/:slug" | "/api" | "/api/:slug" | "/tutorial/:slug?";
+    page: "/" | "/docs" | "/docs/core-concepts" | "/docs/features" | "/docs/helpers" | "/docs/config" | "/docs/components" | "/docs/modules/:slug" | "/api" | "/api/:slug" | "/tutorial/:slug?" | "/recipes" | "/recipes/:slug";
   };
   "routes/home.tsx": {
     id: "routes/home";
@@ -101,6 +109,14 @@ type RouteFiles = {
     id: "routes/tutorial";
     page: "/tutorial/:slug?";
   };
+  "routes/recipes.tsx": {
+    id: "routes/recipes";
+    page: "/recipes";
+  };
+  "routes/recipes.recipe.tsx": {
+    id: "routes/recipes.recipe";
+    page: "/recipes/:slug";
+  };
 };
 
 type RouteModules = {
@@ -116,4 +132,6 @@ type RouteModules = {
   "routes/api": typeof import("./app/routes/api.tsx");
   "routes/api.package": typeof import("./app/routes/api.package.tsx");
   "routes/tutorial": typeof import("./app/routes/tutorial.tsx");
+  "routes/recipes": typeof import("./app/routes/recipes.tsx");
+  "routes/recipes.recipe": typeof import("./app/routes/recipes.recipe.tsx");
 };

@@ -2,6 +2,7 @@ import type { SearchResult } from "~/core/entities/SearchResult";
 import { MODULE_PAGES } from "~/presentation/pages/docs/modules/modulePages";
 import { API_PACKAGES, apiEntryId } from "~/presentation/pages/docs/api/apiPackages";
 import { TUTORIAL_STEPS } from "~/presentation/pages/docs/tutorial/tutorialSteps";
+import { RECIPES } from "~/presentation/pages/docs/recipes/recipes";
 
 export const SEARCH_CORPUS: SearchResult[] = [
     {
@@ -81,6 +82,14 @@ export const SEARCH_CORPUS: SearchResult[] = [
             title: `${step.number}. ${step.content.en.title}`,
             crumb: "tutorial › " + step.slug,
             href: step.path,
+        })
+    ),
+    ...RECIPES.map(
+        (r): SearchResult => ({
+            group: "Recipes",
+            title: r.content.en.title,
+            crumb: "recipes › " + r.slug,
+            href: r.path,
         })
     ),
     { group: "API", title: "API reference", crumb: "api", href: "/api" },

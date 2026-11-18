@@ -12,4 +12,6 @@ export default [
     route("api", "routes/api.tsx"),
     route("api/:slug", "routes/api.package.tsx"),
     route("tutorial/:slug?", "routes/tutorial.tsx"),
+    route("recipes", "routes/recipes.tsx"),
+    route("recipes/:slug", "routes/recipes.recipe.tsx"),
 ] satisfies RouteConfig;
