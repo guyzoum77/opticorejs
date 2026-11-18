@@ -11,4 +11,5 @@ export default [
     route("docs/modules/:slug", "routes/docs.module.tsx"),
     route("api", "routes/api.tsx"),
     route("api/:slug", "routes/api.package.tsx"),
+    route("tutorial/:slug?", "routes/tutorial.tsx"),
 ] satisfies RouteConfig;

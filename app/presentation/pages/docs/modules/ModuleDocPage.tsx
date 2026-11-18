@@ -37,7 +37,7 @@ export function RichText({ text }: { text: string }) {
     );
 }
 
-function renderBlock(block: DocBlock, key: number): ReactNode {
+export function renderBlock(block: DocBlock, key: number): ReactNode {
     switch (block.kind) {
         case "p":
             return (

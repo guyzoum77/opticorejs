@@ -309,6 +309,9 @@ const en: Translations = {
     api_kind_const: "Constants",
     api_kind_enum: "Enums",
     api_kind_cli: "CLI commands",
+    tuto_title: "Tutorial",
+    tuto_step: "Step",
+    tuto_of: "of",
 
     cc_title: "Core Concepts",
     cc_lede:
@@ -965,6 +968,9 @@ const fr: Translations = {
     api_kind_const: "Constantes",
     api_kind_enum: "Énumérations",
     api_kind_cli: "Commandes CLI",
+    tuto_title: "Tutoriel",
+    tuto_step: "Étape",
+    tuto_of: "sur",
 
     cc_title: "Concepts fondamentaux",
     cc_lede:

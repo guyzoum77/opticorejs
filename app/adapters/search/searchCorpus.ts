@@ -1,6 +1,7 @@
 import type { SearchResult } from "~/core/entities/SearchResult";
 import { MODULE_PAGES } from "~/presentation/pages/docs/modules/modulePages";
 import { API_PACKAGES, apiEntryId } from "~/presentation/pages/docs/api/apiPackages";
+import { TUTORIAL_STEPS } from "~/presentation/pages/docs/tutorial/tutorialSteps";
 
 export const SEARCH_CORPUS: SearchResult[] = [
     {
@@ -74,6 +75,14 @@ export const SEARCH_CORPUS: SearchResult[] = [
             href: p.path + "#" + s.id,
         })),
     ]),
+    ...TUTORIAL_STEPS.map(
+        (step): SearchResult => ({
+            group: "Tutorial",
+            title: `${step.number}. ${step.content.en.title}`,
+            crumb: "tutorial › " + step.slug,
+            href: step.path,
+        })
+    ),
     { group: "API", title: "API reference", crumb: "api", href: "/api" },
     ...API_PACKAGES.flatMap((p): SearchResult[] => [
         { group: "API", title: p.name, crumb: "api › " + p.slug, href: "/api/" + p.slug },
