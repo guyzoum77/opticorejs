@@ -20,7 +20,7 @@ import { findModulePage, MODULE_PAGES } from "./modulePages";
 const TWEAK_DEFAULTS = { accent: "#0B5DF4", theme: "dark", density: "comfortable" };
 
 /** Renders `code` and **bold** markers inside a plain string. */
-function RichText({ text }: { text: string }) {
+export function RichText({ text }: { text: string }) {
     const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
     return (
         <>

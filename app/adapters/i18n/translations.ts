@@ -293,6 +293,22 @@ const en: Translations = {
     sb_mod_feature: "Feature module",
     sb_mod_profiler: "Profiler toolbar",
     sb_mod_pm: "Process manager",
+    api_title: "API reference",
+    api_lede:
+        "Every public class, function, type, constant and command of the OptiCoreJS packages, with its exact signature.",
+    api_index_p:
+        "Each package page lists what the package exports, grouped by kind, and links to the guide that explains how to use it. New to OptiCoreJS? Start a project first:",
+    api_install: "Installation",
+    api_guide_a: "explained in the ",
+    api_guide_b: "guide",
+    api_guide_c: ".",
+    api_kind_class: "Classes",
+    api_kind_function: "Functions",
+    api_kind_interface: "Interfaces",
+    api_kind_type: "Types",
+    api_kind_const: "Constants",
+    api_kind_enum: "Enums",
+    api_kind_cli: "CLI commands",
 
     cc_title: "Core Concepts",
     cc_lede:
@@ -933,6 +949,22 @@ const fr: Translations = {
     sb_mod_feature: "Feature module",
     sb_mod_profiler: "Profiler toolbar",
     sb_mod_pm: "Gestionnaire de processus",
+    api_title: "Référence de l'API",
+    api_lede:
+        "Toutes les classes, fonctions, types, constantes et commandes publiques des packages OptiCoreJS, avec leur signature exacte.",
+    api_index_p:
+        "Chaque page de package liste ce que le package exporte, regroupé par nature, avec un lien vers le guide qui explique comment l'utiliser. Vous découvrez OptiCoreJS ? Commencez par créer un projet :",
+    api_install: "Installation",
+    api_guide_a: "expliqué dans le ",
+    api_guide_b: "guide",
+    api_guide_c: ".",
+    api_kind_class: "Classes",
+    api_kind_function: "Fonctions",
+    api_kind_interface: "Interfaces",
+    api_kind_type: "Types",
+    api_kind_const: "Constantes",
+    api_kind_enum: "Énumérations",
+    api_kind_cli: "Commandes CLI",
 
     cc_title: "Concepts fondamentaux",
     cc_lede:

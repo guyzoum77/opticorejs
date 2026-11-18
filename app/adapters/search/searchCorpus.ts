@@ -1,5 +1,6 @@
 import type { SearchResult } from "~/core/entities/SearchResult";
 import { MODULE_PAGES } from "~/presentation/pages/docs/modules/modulePages";
+import { API_PACKAGES, apiEntryId } from "~/presentation/pages/docs/api/apiPackages";
 
 export const SEARCH_CORPUS: SearchResult[] = [
     {
@@ -71,6 +72,16 @@ export const SEARCH_CORPUS: SearchResult[] = [
             title: p.content.en.title + " — " + s.title,
             crumb: "docs › modules › " + p.slug,
             href: p.path + "#" + s.id,
+        })),
+    ]),
+    { group: "API", title: "API reference", crumb: "api", href: "/api" },
+    ...API_PACKAGES.flatMap((p): SearchResult[] => [
+        { group: "API", title: p.name, crumb: "api › " + p.slug, href: "/api/" + p.slug },
+        ...p.entries.map((e) => ({
+            group: "API",
+            title: e.name + " — " + p.name,
+            crumb: "api › " + p.slug,
+            href: "/api/" + p.slug + "#" + apiEntryId(e.kind, e.name),
         })),
     ]),
 ];

@@ -6,7 +6,7 @@ import { LangSwitch } from "./LangSwitch";
 import { VersionSwitch } from "./VersionSwitch";
 
 interface TopNavProps {
-    active: "home" | "docs";
+    active: "home" | "docs" | "api";
     onSearch: () => void;
 }
 
@@ -42,9 +42,13 @@ export function TopNav({ active, onSearch }: TopNavProps) {
                     >
                         {t.nav_docs}
                     </Link>
-                    <a href="/docs#api" className="nav-link">
+                    <Link
+                        to="/api"
+                        viewTransition
+                        className={"nav-link" + (active === "api" ? " active" : "")}
+                    >
                         {t.nav_api}
-                    </a>
+                    </Link>
                     <a href="#" className="nav-link">
                         {t.nav_recipes}
                     </a>

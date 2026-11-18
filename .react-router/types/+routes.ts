@@ -37,12 +37,20 @@ type Pages = {
       "slug": string;
     };
   };
+  "/api": {
+    params: {};
+  };
+  "/api/:slug": {
+    params: {
+      "slug": string;
+    };
+  };
 };
 
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/docs" | "/docs/core-concepts" | "/docs/features" | "/docs/helpers" | "/docs/config" | "/docs/components" | "/docs/modules/:slug";
+    page: "/" | "/docs" | "/docs/core-concepts" | "/docs/features" | "/docs/helpers" | "/docs/config" | "/docs/components" | "/docs/modules/:slug" | "/api" | "/api/:slug";
   };
   "routes/home.tsx": {
     id: "routes/home";
@@ -76,6 +84,14 @@ type RouteFiles = {
     id: "routes/docs.module";
     page: "/docs/modules/:slug";
   };
+  "routes/api.tsx": {
+    id: "routes/api";
+    page: "/api";
+  };
+  "routes/api.package.tsx": {
+    id: "routes/api.package";
+    page: "/api/:slug";
+  };
 };
 
 type RouteModules = {
@@ -88,4 +104,6 @@ type RouteModules = {
   "routes/docs.config": typeof import("./app/routes/docs.config.tsx");
   "routes/docs.components": typeof import("./app/routes/docs.components.tsx");
   "routes/docs.module": typeof import("./app/routes/docs.module.tsx");
+  "routes/api": typeof import("./app/routes/api.tsx");
+  "routes/api.package": typeof import("./app/routes/api.package.tsx");
 };
