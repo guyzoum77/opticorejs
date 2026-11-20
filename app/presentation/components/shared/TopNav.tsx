@@ -64,7 +64,7 @@ export function TopNav({ active, onSearch }: TopNavProps) {
                         {t.nav_tutorial}
                     </Link>
                     <a href="#" className="nav-link">
-                        {t.nav_blog}
+                        {t.nav_master_course}
                     </a>
                 </nav>
 

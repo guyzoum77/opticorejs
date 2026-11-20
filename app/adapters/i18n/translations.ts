@@ -6,7 +6,7 @@ const en: Translations = {
     nav_api: "API",
     nav_tutorial: "Tutorial",
     nav_recipes: "Recipes",
-    nav_blog: "Blog",
+    nav_master_course: "Master Course",
     nav_search: "Search the docs…",
     app_version: "1.0",
     hero_eyebrow: "v1.0 · Node.js ≥ 26 · TypeScript · Express 5",
@@ -667,7 +667,7 @@ const fr: Translations = {
     nav_api: "API",
     nav_tutorial: "Tutoriel",
     nav_recipes: "Recettes",
-    nav_blog: "Blog",
+    nav_master_course: "Master Cours",
     nav_search: "Rechercher dans la doc…",
 
     hero_eyebrow: "v1.0 · Node.js ≥ 26 · TypeScript · Express 5",
