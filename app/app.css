@@ -274,6 +274,7 @@ button {
 }
 .nav-link.active {
     color: var(--fg);
+    background: var(--bg-elev);
 }
 .nav-spacer {
     flex: 1;
