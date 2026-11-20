@@ -9,42 +9,35 @@ const en: Translations = {
     nav_blog: "Blog",
     nav_search: "Search the docs…",
     app_version: "1.0",
-    hero_eyebrow: "v1.0 · LTS released April 2026",
+    hero_eyebrow: "v1.0 · Node.js ≥ 26 · TypeScript · Express 5",
     hero_title_a: "The framework that takes ",
     hero_title_em: "Clean Architecture",
     hero_title_b: " seriously.",
-    hero_lede: "OptiCoreJS is a TypeScript framework for building backends where the business logic outlives the database, " +
-        "the HTTP layer, and the framework itself. Robust by structure  not by convention.",
+    hero_lede: "OptiCoreJS is a TypeScript framework on Express 5 for building backends where the business logic outlives the database and the HTTP layer. Features are generated in Clean Architecture, the server starts from one declarative configuration, and focused packages cover validation, data, security and tooling.",
     hero_cta_docs: "Read the docs",
     hero_cta_github: "Star on GitHub",
 
-    trust_label: "Trusted in production by teams at",
+    trust_label: "One ecosystem of focused packages",
 
     pillars_eyebrow: "Why OptiCore",
     pillars_title_a: "A framework that ",
     pillars_title_em: "respects",
     pillars_title_b: " your domain.",
-    pillars_intro:
-        "Most frameworks invite the database and the HTTP layer right into your business logic. OptiCore draws lines you can lean on  and gives you the tools to keep them clean for years.",
+    pillars_intro: "Most frameworks invite the database and the HTTP layer right into your business logic. OptiCore generates features with clear boundaries and gives you the packages to keep them clean.",
     pillar_1_title: "Layered by design",
-    pillar_1_body:
-        "Entities, use cases, adapters, frameworks  kept honest by the compiler. Cross-layer leaks fail at build time.",
+    pillar_1_body: "The feature generator lays out entities, use cases, ports and adapters in their own folders, with dependencies pointing inward.",
     pillar_2_title: "Pluggable adapters",
-    pillar_2_body:
-        "Swap Postgres for Mongo, REST for gRPC, in-memory for production  without touching a single use case.",
+    pillar_2_body: "A use case only knows its repository port: swap the in-memory repository for PostgreSQL, MySQL, MongoDB or Prisma without touching it.",
     pillar_3_title: "Testable by default",
-    pillar_3_body:
-        "Pure use cases. Pure entities. No global state. Run 10,000 tests in two seconds with zero mocking ceremony.",
+    pillar_3_body: "Use cases receive their dependencies through the constructor: test them with node:test and an in-memory repository, no database needed.",
     pillar_4_title: "Production grade",
-    pillar_4_body:
-        "Tracing, metrics, structured logs, graceful shutdown and 12-factor config wired in. Boring in the best way.",
+    pillar_4_body: "Security headers, request logs with secret masking, graceful shutdown, hot reload, a web debug toolbar and pm2 deployment, wired in.",
 
     arch_eyebrow: "Architecture",
     arch_title_a: "Four layers. ",
     arch_title_em: "One direction.",
     arch_title_b: "",
-    arch_intro:
-        "Dependencies always point inward. Entities know nothing about use cases. Use cases know nothing about adapters. Adapters know nothing about the framework. The compiler enforces it.",
+    arch_intro: "Dependencies always point inward. Entities know nothing about use cases, use cases only talk to ports, adapters implement them. The generator creates every feature with this layout.",
     arch_layer_1: "Entities",
     arch_layer_1_desc:
         "The deepest core  pure business rules and invariants. No I/O, no framework, no surprises.",
@@ -55,49 +48,45 @@ const en: Translations = {
     arch_layer_3_desc:
         "Translators for the outside world. HTTP, queues, databases  all behind tidy ports.",
     arch_layer_4: "Frameworks & drivers",
-    arch_layer_4_desc:
-        "Express, Fastify, Prisma, Redis  replaceable scaffolding around a stable core.",
+    arch_layer_4_desc: "Express 5, PostgreSQL, MySQL, MongoDB, your ORM: replaceable scaffolding around a stable core.",
     arch_ring_4: "Frameworks",
     arch_ring_3: "Adapters",
     arch_ring_2: "Use cases",
     arch_ring_1: "Entities",
 
     dx_eyebrow: "Developer experience",
-    dx_title: "Decorators that mean what they say.",
-    dx_intro_post:
-        ". Three decorators, predictable wiring, zero magic. Read the source and the static analyzer will tell you whether your dependencies are pointing the right way.",
-    dx_feat_1: "Compile-time architecture validation",
-    dx_feat_2: "Hot reload that respects boundaries",
-    dx_feat_3: "Generated OpenAPI from your ports",
-    dx_feat_4: "First-class fixtures and contract tests",
+    dx_title: "A server described, not wired.",
+    dx_intro_post: ". One configuration object starts the server, the generator writes your features, the CLI creates validators and ORM models. Plain TypeScript, no decorators.",
+    dx_feat_1: "Features generated in Clean Architecture",
+    dx_feat_2: "Hot reload without nodemon",
+    dx_feat_3: "Validation middleware and typed environment",
+    dx_feat_4: "Web debug toolbar for requests, SQL and logs",
 
-    stat_1: "cold boot, average app",
-    stat_2: "core runtime, gzipped",
-    stat_3: "type coverage, monorepo",
-    stat_4: "stars on GitHub",
+    stat_1: "packages in the ecosystem",
+    stat_2: "ORMs handled by ORM Orchestrator",
+    stat_3: "database drivers: PostgreSQL, MySQL, MongoDB",
+    stat_4: "messages, logs and documentation",
 
     cta_title_a: "Ship a backend you can ",
     cta_title_em: "still understand",
     cta_title_b: " in 2030.",
-    cta_lede:
-        "Open the docs, scaffold a project, and write your first use case in under five minutes.",
+    cta_lede: "Create a project with the installer, generate your first feature and follow the ten-step tutorial.",
     cta_get_started: "Get started",
-    cta_concepts: "Read the concepts",
+    cta_concepts: "Follow the tutorial",
 
-    foot_brand_desc:
-        "A robust TypeScript framework for backends built around Clean Architecture. MIT licensed, open source forever.",
+    foot_brand_desc: "A TypeScript framework on Express for backends built around Clean Architecture. MIT licensed, open source.",
     foot_docs: "Docs",
     foot_intro: "Introduction",
     foot_install: "Installation",
     foot_first_module: "First module",
     foot_concepts: "Concepts",
     foot_api: "API",
-    foot_community: "Community",
+    foot_community: "Learn",
     foot_about: "About",
-    foot_roadmap: "Roadmap",
-    foot_changelog: "Changelog",
-    foot_sponsors: "Sponsors",
-    foot_brand: "Brand",
+    foot_roadmap: "Source code",
+    foot_changelog: "Issues",
+    foot_sponsors: "npm packages",
+    foot_brand: "MIT license",
     foot_copy: "MIT © 2026 OptiCore Contributors",
     foot_build: "v1.0 · built on a Tuesday",
 
@@ -152,9 +141,9 @@ const en: Translations = {
     docs_prereq: "Prerequisites",
     docs_prereq_intro: "Before you begin, make sure you have:",
     docs_prereq_1_a: "Node.js",
-    docs_prereq_1_b: " ≥ 20.10  required for native ESM and decorators support.",
-    docs_prereq_2_a: "A package manager: ",
-    docs_prereq_2_b: ", ",
+    docs_prereq_1_b: " ≥ 26.12.1, the version every OptiCore package requires.",
+    docs_prereq_2_a: ", installed with Node.js: the installer uses it to install the project dependencies, and ",
+    docs_prereq_2_b: " to clone the project template.",
     docs_prereq_2_c: ", ",
     docs_prereq_2_d: " or ",
     docs_prereq_2_e: ".",
@@ -166,12 +155,9 @@ const en: Translations = {
         " If you already think in modules, services, and controllers, the conceptual jump is small. " +
         "The big shift: business logic lives in pure use cases, not services bound to HTTP.",
     docs_install: "Installation",
-    docs_install_p:
-        "Scaffold a new project with the official starter. The CLI sets up TypeScript, the runtime, " +
-        "sample adapters and a passing test suite out of the box.",
-    docs_install_after_a: "The starter ships with a sample ",
-    docs_install_after_b:
-        " demonstrating the four layers  feel free to delete it once you're comfortable.",
+    docs_install_p: "Create a project with the installer: it asks for the starter, the database (MySQL, MongoDB or PostgreSQL) and its credentials, clones the template, writes config/env/.env, creates the database and installs the opticore CLI.",
+    docs_install_after_a: "The project ships with a sample ",
+    docs_install_after_b: " feature to delete once you are comfortable. Start the development server with npm run start:dev; APP_HOST and APP_PORT are read from config/env/.env.",
     docs_first_module: "Your first module",
     docs_first_module_p:
         "An OptiCore module bundles entities, use cases, ports and adapter bindings around one bounded context." +
@@ -684,45 +670,36 @@ const fr: Translations = {
     nav_blog: "Blog",
     nav_search: "Rechercher dans la doc…",
 
-    hero_eyebrow: "v1.0· LTS publiée en avril 2026",
+    hero_eyebrow: "v1.0 · Node.js ≥ 26 · TypeScript · Express 5",
     hero_title_a: "Le framework qui prend la ",
     hero_title_em: "Clean Architecture",
     hero_title_b: " au sérieux.",
-    hero_lede:
-        "OptiCoreJS est un framework TypeScript pour bâtir des backends où la logique métier survit à la base de " +
-        "données, à la couche HTTP et au framework lui-même. Robuste par construction  pas par convention.",
+    hero_lede: "OptiCoreJS est un framework TypeScript sur Express 5 pour construire des backends dont la logique métier survit à la base de données et à la couche HTTP. Les features sont générées en Clean Architecture, le serveur démarre depuis une configuration déclarative, et des packages ciblés couvrent la validation, les données, la sécurité et l'outillage.",
     hero_cta_docs: "Lire la documentation",
     hero_cta_github: "Star sur GitHub",
 
-    trust_label: "Utilisé en production par les équipes de",
+    trust_label: "Un écosystème de packages ciblés",
 
     pillars_eyebrow: "Pourquoi OptiCore",
     pillars_title_a: "Un framework qui ",
     pillars_title_em: "respecte",
     pillars_title_b: " votre domaine.",
-    pillars_intro:
-        "La plupart des frameworks invitent la base de données et la couche HTTP au cœur de votre logique métier. OptiCore trace des lignes sur lesquelles vous pouvez compter  et vous donne les outils pour les garder propres des années durant.",
+    pillars_intro: "La plupart des frameworks laissent la base de données et la couche HTTP envahir votre logique métier. OptiCore génère des features aux frontières claires et vous donne les packages pour les garder propres.",
     pillar_1_title: "Architecture en couches",
-    pillar_1_body:
-        "Entités, cas d'usage, adapters, frameworks  tenus en respect par le compilateur. Toute fuite entre couches échoue au build.",
+    pillar_1_body: "Le générateur de features range entités, cas d'usage, ports et adapters dans leurs propres dossiers, avec des dépendances orientées vers le cœur.",
     pillar_2_title: "Adapters interchangeables",
-    pillar_2_body:
-        "Remplacez Postgres par Mongo, REST par gRPC, in-memory en production  sans toucher à un seul cas d'usage.",
+    pillar_2_body: "Un cas d'usage ne connaît que son port de repository : remplacez le repository en mémoire par PostgreSQL, MySQL, MongoDB ou Prisma sans le toucher.",
     pillar_3_title: "Testable par défaut",
-    pillar_3_body:
-        "Cas d'usage purs. Entités pures. Aucun état global. Lancez 10 000 tests en deux secondes, sans cérémonie de mocking.",
+    pillar_3_body: "Les cas d'usage reçoivent leurs dépendances par le constructeur : testez-les avec node:test et un repository en mémoire, sans base de données.",
     pillar_4_title: "Niveau production",
-    pillar_4_body:
-        "Tracing, métriques, logs structurés, arrêt gracieux et configuration 12-factor déjà câblés. " +
-        "Ennuyeux dans le bon sens.",
+    pillar_4_body: "En-têtes de sécurité, logs de requêtes avec masquage des secrets, arrêt propre, rechargement à chaud, barre de debug web et déploiement pm2, déjà branchés.",
 
     app_version: "1.0",
     arch_eyebrow: "Architecture",
     arch_title_a: "Quatre couches. ",
     arch_title_em: "Un seul sens.",
     arch_title_b: "",
-    arch_intro:
-        "Les dépendances pointent toujours vers l'intérieur. Les entités ne savent rien des cas d'usage. Les cas d'usage ne savent rien des adapters. Les adapters ne savent rien du framework. Le compilateur l'impose.",
+    arch_intro: "Les dépendances pointent toujours vers l'intérieur. Les entités ignorent les cas d'usage, les cas d'usage ne parlent qu'aux ports, les adapters les implémentent. Le générateur crée chaque feature avec cette organisation.",
     arch_layer_1: "Entités",
     arch_layer_1_desc:
         "Le cœur le plus profond  règles métier et invariants purs. Pas d'I/O, pas de framework, pas de surprise.",
@@ -733,49 +710,45 @@ const fr: Translations = {
     arch_layer_3_desc:
         "Traducteurs vers le monde extérieur. HTTP, queues, bases  tous derrière des ports propres.",
     arch_layer_4: "Frameworks & drivers",
-    arch_layer_4_desc:
-        "Express, Fastify, Prisma, Redis  un échafaudage remplaçable autour d'un noyau stable.",
+    arch_layer_4_desc: "Express 5, PostgreSQL, MySQL, MongoDB, votre ORM : un échafaudage remplaçable autour d'un cœur stable.",
     arch_ring_4: "Frameworks",
     arch_ring_3: "Adapters",
     arch_ring_2: "Cas d'usage",
     arch_ring_1: "Entités",
 
     dx_eyebrow: "Expérience développeur",
-    dx_title: "Des décorateurs qui disent ce qu'ils font.",
-    dx_intro_post:
-        ". Trois décorateurs, un câblage prévisible, zéro magie. Lisez le code, et l'analyseur statique vous dira si vos dépendances pointent dans le bon sens.",
-    dx_feat_1: "Validation de l'architecture à la compilation",
-    dx_feat_2: "Hot reload qui respecte les frontières",
-    dx_feat_3: "OpenAPI généré depuis vos ports",
-    dx_feat_4: "Fixtures et contract tests de première classe",
+    dx_title: "Un serveur décrit, pas câblé.",
+    dx_intro_post: ". Un seul objet de configuration démarre le serveur, le générateur écrit vos features, la CLI crée les validateurs et les modèles d'ORM. Du TypeScript simple, sans décorateurs.",
+    dx_feat_1: "Features générées en Clean Architecture",
+    dx_feat_2: "Rechargement à chaud sans nodemon",
+    dx_feat_3: "Middleware de validation et environnement typé",
+    dx_feat_4: "Barre de debug web pour les requêtes, le SQL et les logs",
 
-    stat_1: "boot à froid, app moyenne",
-    stat_2: "runtime, gzippé",
-    stat_3: "couverture de types, monorepo",
-    stat_4: "stars sur GitHub",
+    stat_1: "packages dans l'écosystème",
+    stat_2: "ORM pris en charge par ORM Orchestrator",
+    stat_3: "drivers de base : PostgreSQL, MySQL, MongoDB",
+    stat_4: "messages, logs et documentation",
 
     cta_title_a: "Livrez un backend que vous ",
     cta_title_em: "comprendrez encore",
     cta_title_b: " en 2030.",
-    cta_lede:
-        "Ouvrez la doc, échafaudez un projet, et écrivez votre premier cas d'usage en moins de cinq minutes.",
+    cta_lede: "Créez un projet avec l'installeur, générez votre première feature et suivez le tutoriel en dix étapes.",
     cta_get_started: "Commencer",
-    cta_concepts: "Lire les concepts",
+    cta_concepts: "Suivre le tutoriel",
 
-    foot_brand_desc:
-        "Un framework TypeScript robuste pour des backends construits autour de la Clean Architecture. Sous licence MIT, open source pour toujours.",
+    foot_brand_desc: "Un framework TypeScript sur Express pour des backends construits autour de la Clean Architecture. Licence MIT, open source.",
     foot_docs: "Documentation",
     foot_intro: "Introduction",
     foot_install: "Installation",
     foot_first_module: "Premier module",
     foot_concepts: "Concepts",
     foot_api: "API",
-    foot_community: "Communauté",
+    foot_community: "Apprendre",
     foot_about: "À propos",
-    foot_roadmap: "Roadmap",
-    foot_changelog: "Changelog",
-    foot_sponsors: "Sponsors",
-    foot_brand: "Marque",
+    foot_roadmap: "Code source",
+    foot_changelog: "Issues",
+    foot_sponsors: "Packages npm",
+    foot_brand: "Licence MIT",
     foot_copy: "MIT © 2026 Contributeurs OptiCore",
     foot_build: "v1.0 · publié mardi",
 
@@ -826,9 +799,9 @@ const fr: Translations = {
     docs_prereq: "Prérequis",
     docs_prereq_intro: "Avant de commencer, assurez-vous d'avoir :",
     docs_prereq_1_a: "Node.js",
-    docs_prereq_1_b: " ≥ 20.10  requis pour le support natif d'ESM et des décorateurs.",
-    docs_prereq_2_a: "Un gestionnaire de paquets : ",
-    docs_prereq_2_b: ", ",
+    docs_prereq_1_b: " ≥ 26.12.1, la version exigée par tous les packages OptiCore.",
+    docs_prereq_2_a: ", installé avec Node.js : l'installeur s'en sert pour installer les dépendances du projet, et ",
+    docs_prereq_2_b: " pour cloner le modèle de projet.",
     docs_prereq_2_c: ", ",
     docs_prereq_2_d: " ou ",
     docs_prereq_2_e: ".",
@@ -839,11 +812,9 @@ const fr: Translations = {
     docs_callout_1:
         " Si vous pensez déjà en modules, services et contrôleurs, le saut conceptuel est minime. Le grand changement : la logique métier vit dans des cas d'usage purs, pas dans des services liés à HTTP.",
     docs_install: "Installation",
-    docs_install_p:
-        "Échafaudez un nouveau projet avec le starter officiel. La CLI met en place TypeScript, le runtime, des adapters d'exemple et une suite de tests qui passe  clé en main.",
-    docs_install_after_a: "Le starter livre un module ",
-    docs_install_after_b:
-        " d'exemple qui démontre les quatre couches  supprimez-le quand vous serez à l'aise.",
+    docs_install_p: "Créez un projet avec l'installeur : il demande le starter, la base de données (MySQL, MongoDB ou PostgreSQL) et ses identifiants, clone le modèle, écrit config/env/.env, crée la base et installe la CLI opticore.",
+    docs_install_after_a: "Le projet livre une feature d'exemple ",
+    docs_install_after_b: " à supprimer quand vous serez à l'aise. Lancez le serveur de développement avec npm run start:dev ; APP_HOST et APP_PORT sont lus dans config/env/.env.",
     docs_first_module: "Votre premier module",
     docs_first_module_p:
         "Un module OptiCore regroupe entités, cas d'usage, ports et bindings d'adapters autour d'un seul contexte borné. Créez un nouveau fichier :",

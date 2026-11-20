@@ -15,36 +15,12 @@ import {
 import { CodeLines } from "./CodeLines";
 
 const HERO_CODE_LINES = [
-    ["com", "// app/use-cases/create-order.use-case.ts"],
-    [
-        "mix",
-        [
-            ["key", "import"],
-            ["t", " { "],
-            ["cls", "UseCase"],
-            ["t", ", "],
-            ["cls", "Inject"],
-            ["t", " } "],
-            ["key", "from"],
-            ["t", " "],
-            ["str", '"@opticore/core"'],
-            ["t", ";"],
-        ],
-    ],
-    ["t", " "],
-    [
-        "mix",
-        [
-            ["dec", "@UseCase"],
-            ["t", "()"],
-        ],
-    ],
     [
         "mix",
         [
             ["key", "export class"],
             ["t", " "],
-            ["cls", "CreateOrder"],
+            ["cls", "BooksUseCase"],
             ["t", " {"],
         ],
     ],
@@ -54,48 +30,27 @@ const HERO_CODE_LINES = [
             ["t", "  "],
             ["key", "constructor"],
             ["t", "("],
+            ["key", "private readonly"],
+            ["t", " repository: "],
+            ["cls", "IBooksRepository"],
+            ["t", ") {}"],
         ],
     ],
-    [
-        "mix",
-        [
-            ["t", "    "],
-            ["dec", "@Inject"],
-            ["t", "("],
-            ["str", '"OrderRepo"'],
-            ["t", ") "],
-            ["key", "private"],
-            ["t", " repo: "],
-            ["cls", "OrderPort"],
-            ["t", ","],
-        ],
-    ],
-    [
-        "mix",
-        [
-            ["t", "    "],
-            ["dec", "@Inject"],
-            ["t", "("],
-            ["str", '"Payment"'],
-            ["t", ") "],
-            ["key", "private"],
-            ["t", " pay: "],
-            ["cls", "PaymentPort"],
-            ["t", ","],
-        ],
-    ],
-    ["t", "  ) {}"],
-    ["t", " "],
+    ["t", " "],
     [
         "mix",
         [
             ["t", "  "],
             ["key", "async"],
             ["t", " "],
-            ["fn", "execute"],
-            ["t", "(input: "],
-            ["cls", "CreateOrderDTO"],
-            ["t", ") {"],
+            ["fn", "create"],
+            ["t", "(dto: "],
+            ["cls", "CreateBooksDto"],
+            ["t", "): "],
+            ["cls", "Promise"],
+            ["t", "<"],
+            ["cls", "BooksResponseDto"],
+            ["t", "> {"],
         ],
     ],
     [
@@ -103,23 +58,27 @@ const HERO_CODE_LINES = [
         [
             ["t", "    "],
             ["key", "const"],
-            ["t", " order = "],
-            ["cls", "Order"],
-            ["t", "."],
-            ["fn", "draft"],
-            ["t", "(input);"],
+            ["t", " entity = "],
+            ["key", "new"],
+            ["t", " "],
+            ["cls", "BooksEntity"],
+            ["t", "({ id: crypto."],
+            ["fn", "randomUUID"],
+            ["t", "(), ...dto });"],
         ],
     ],
     [
         "mix",
         [
             ["t", "    "],
+            ["key", "const"],
+            ["t", " saved = "],
             ["key", "await"],
             ["t", " "],
             ["key", "this"],
-            ["t", ".pay."],
-            ["fn", "capture"],
-            ["t", "(order.total);"],
+            ["t", ".repository."],
+            ["fn", "create"],
+            ["t", "(entity);"],
         ],
     ],
     [
@@ -128,12 +87,66 @@ const HERO_CODE_LINES = [
             ["t", "    "],
             ["key", "return"],
             ["t", " "],
+            ["cls", "BooksDtoMapper"],
+            ["t", "."],
+            ["fn", "toResponse"],
+            ["t", "(saved);"],
+        ],
+    ],
+    ["t", "  }"],
+    ["t", " "],
+    [
+        "mix",
+        [
+            ["t", "  "],
+            ["key", "async"],
+            ["t", " "],
+            ["fn", "findById"],
+            ["t", "(id: "],
+            ["cls", "string"],
+            ["t", "): "],
+            ["cls", "Promise"],
+            ["t", "<"],
+            ["cls", "BooksResponseDto"],
+            ["t", "> {"],
+        ],
+    ],
+    [
+        "mix",
+        [
+            ["t", "    "],
+            ["key", "const"],
+            ["t", " entity = "],
+            ["key", "await"],
+            ["t", " "],
             ["key", "this"],
-            ["t", ".repo."],
-            ["fn", "save"],
-            ["t", "(order."],
-            ["fn", "confirm"],
-            ["t", "());"],
+            ["t", ".repository."],
+            ["fn", "findById"],
+            ["t", "(id);"],
+        ],
+    ],
+    [
+        "mix",
+        [
+            ["t", "    "],
+            ["key", "if"],
+            ["t", " (!entity) "],
+            ["key", "throw new"],
+            ["t", " "],
+            ["cls", "BooksNotFoundException"],
+            ["t", "(id);"],
+        ],
+    ],
+    [
+        "mix",
+        [
+            ["t", "    "],
+            ["key", "return"],
+            ["t", " "],
+            ["cls", "BooksDtoMapper"],
+            ["t", "."],
+            ["fn", "toResponse"],
+            ["t", "(entity);"],
         ],
     ],
     ["t", "  }"],
@@ -145,12 +158,12 @@ const MAIN_CODE_LINES = [
         "mix",
         [
             ["key", "import"],
-            ["t", " { "],
-            ["fn", "createApp"],
+            ["t", " { envPath, "],
+            ["cls", "IWebServerConfig"],
             ["t", " } "],
             ["key", "from"],
             ["t", " "],
-            ["str", '"@opticore/core"'],
+            ["str", '"opticore-webapp"'],
             ["t", ";"],
         ],
     ],
@@ -159,11 +172,11 @@ const MAIN_CODE_LINES = [
         [
             ["key", "import"],
             ["t", " { "],
-            ["cls", "PostgresAdapter"],
+            ["fn", "getEnvironmentValue"],
             ["t", " } "],
             ["key", "from"],
             ["t", " "],
-            ["str", '"@opticore/postgres"'],
+            ["str", '"opticore-env-access"'],
             ["t", ";"],
         ],
     ],
@@ -172,11 +185,11 @@ const MAIN_CODE_LINES = [
         [
             ["key", "import"],
             ["t", " { "],
-            ["cls", "FastifyAdapter"],
+            ["cls", "FileStorage"],
             ["t", " } "],
             ["key", "from"],
             ["t", " "],
-            ["str", '"@opticore/fastify"'],
+            ["str", '"opticore-profiler"'],
             ["t", ";"],
         ],
     ],
@@ -185,85 +198,113 @@ const MAIN_CODE_LINES = [
         [
             ["key", "import"],
             ["t", " { "],
-            ["cls", "OrderModule"],
+            ["fn", "registerRouter"],
             ["t", " } "],
             ["key", "from"],
             ["t", " "],
-            ["str", '"./modules/order"'],
+            ["str", '"../../app/router/register.router"'],
             ["t", ";"],
         ],
     ],
-    ["t", " "],
+    [
+        "mix",
+        [
+            ["key", "import"],
+            ["t", " { "],
+            ["fn", "webServerOptions"],
+            ["t", " } "],
+            ["key", "from"],
+            ["t", " "],
+            ["str", '"../providers/webServerOptions.provider"'],
+            ["t", ";"],
+        ],
+    ],
+    [
+        "mix",
+        [
+            ["key", "import"],
+            ["t", " { "],
+            ["fn", "connectPostgres"],
+            ["t", " } "],
+            ["key", "from"],
+            ["t", " "],
+            ["str", '"../providers/database.provider"'],
+            ["t", ";"],
+        ],
+    ],
+    ["t", " "],
     [
         "mix",
         [
             ["key", "const"],
-            ["t", " app = "],
-            ["key", "await"],
+            ["t", " environment = "],
+            ["fn", "getEnvironmentValue"],
+            ["t", "(envPath);"],
+        ],
+    ],
+    ["t", " "],
+    [
+        "mix",
+        [
+            ["key", "export const"],
+            ["t", " appConfig: "],
+            ["cls", "IWebServerConfig"],
+            ["t", " = {"],
+        ],
+    ],
+    [
+        "mix",
+        [
+            ["t", "  server: "],
+            ["fn", "webServerOptions"],
+            ["t", ","],
+        ],
+    ],
+    ["t", "  profiler: {"],
+    ["t", "    enabled: environment.profileWebToolbar,"],
+    [
+        "mix",
+        [
+            ["t", "    storage: "],
+            ["key", "new"],
             ["t", " "],
-            ["fn", "createApp"],
-            ["t", "({"],
+            ["cls", "FileStorage"],
+            ["t", "(environment.profileCachePath),"],
+        ],
+    ],
+    ["t", "  },"],
+    [
+        "mix",
+        [
+            ["t", "  routers: "],
+            ["fn", "registerRouter"],
+            ["t", "(),"],
         ],
     ],
     [
         "mix",
         [
-            ["t", "  modules: ["],
-            ["cls", "OrderModule"],
-            ["t", "],"],
+            ["t", "  database: "],
+            ["fn", "connectPostgres"],
+            ["t", ","],
         ],
     ],
-    ["t", "  adapters: ["],
-    [
-        "mix",
-        [
-            ["t", "    "],
-            ["cls", "PostgresAdapter"],
-            ["t", "(process.env."],
-            ["cls", "DATABASE_URL"],
-            ["t", "),"],
-        ],
-    ],
-    [
-        "mix",
-        [
-            ["t", "    "],
-            ["cls", "FastifyAdapter"],
-            ["t", "({ port: "],
-            ["num", "3000"],
-            ["t", " }),"],
-        ],
-    ],
-    ["t", "  ],"],
-    ["t", "});"],
-    ["t", " "],
-    [
-        "mix",
-        [
-            ["key", "await"],
-            ["t", " app."],
-            ["fn", "listen"],
-            ["t", "();"],
-        ],
-    ],
-    ["com", "// → ✓ 12 use cases · 4 adapters · ready in 184ms"],
+    ["t", "};"],
 ] as const;
 
 const TWEAK_DEFAULTS = { accent: "#0B5DF4", theme: "dark", density: "comfortable" };
-type PkgManager = "npm" | "pnpm" | "yarn" | "bun";
+type PkgManager = "npx" | "npm -g";
 
 export function Landing() {
     const [searchOpen, setSearchOpen] = useState(false);
-    const [pkg, setPkg] = useState<PkgManager>("npm");
+    const [pkg, setPkg] = useState<PkgManager>("npx");
     const [installCopied, setInstallCopied] = useState(false);
     const [, , t] = useLang();
     useCmdK(() => setSearchOpen(true));
 
     const installCmd: Record<PkgManager, string> = {
-        npm: "npm create opticore@latest my-app",
-        pnpm: "pnpm create opticore my-app",
-        yarn: "yarn create opticore my-app",
-        bun: "bun create opticore my-app",
+        npx: "npx --package=opticore-installer opticore-new my-api",
+        "npm -g": "npm install -g opticore-installer && opticore-new my-api",
     };
 
     const copyInstall = () => {
@@ -307,7 +348,7 @@ export function Landing() {
                         </div>
 
                         <div className="code-tabs" style={{ marginTop: 32 }}>
-                            {(["npm", "pnpm", "yarn", "bun"] as PkgManager[]).map((p) => (
+                            {(["npx", "npm -g"] as PkgManager[]).map((p) => (
                                 <button
                                     key={p}
                                     className={pkg === p ? "active" : ""}
@@ -317,9 +358,11 @@ export function Landing() {
                                 </button>
                             ))}
                         </div>
-                        <div className="install-line">
+                        <div className="install-line" style={{ maxWidth: "100%" }}>
                             <span className="prompt">$</span>
-                            <span style={{ color: "var(--fg)" }}>{installCmd[pkg]}</span>
+                            <span style={{ color: "var(--fg)", minWidth: 0, overflowWrap: "anywhere" }}>
+                                {installCmd[pkg]}
+                            </span>
                             <button onClick={copyInstall} title="Copy">
                                 <Icon name={installCopied ? "check" : "copy"} size={14} />
                             </button>
@@ -333,7 +376,7 @@ export function Landing() {
                                 <span className="dot" />
                                 <span className="dot" />
                             </div>
-                            <span className="filename">create-order.use-case.ts</span>
+                            <span className="filename">books.usecase.ts</span>
                             <div style={{ width: 36 }} />
                         </div>
                         <CodeLines lines={HERO_CODE_LINES as unknown as Parameters<typeof CodeLines>[0]["lines"]}/>
@@ -346,12 +389,13 @@ export function Landing() {
                 <div className="trust-inner">
                     <span className="label">{t.trust_label}</span>
                     <div className="marks">
-                        {/*<span>SUNU DigiTech</span>*/}
-                        {/*<span>Northwind</span>*/}
-                        {/*<span>Voltcore</span>*/}
-                        {/*<span>Helios Labs</span>*/}
-                        {/*<span>Atlas Bank</span>*/}
-                        {/*<span>Forge &amp; Co.</span>*/}
+                        <span>webapp</span>
+                        <span>router</span>
+                        <span>validator</span>
+                        <span>orm-orchestrator</span>
+                        <span>jwt</span>
+                        <span>api-gateway</span>
+                        <span>profiler</span>
                     </div>
                 </div>
             </div>
@@ -489,7 +533,7 @@ export function Landing() {
                                         color: "var(--accent)",
                                     }}
                                 >
-                                    @UseCase()
+                                    bootstrapWebServer()
                                 </code>
                                 ,&nbsp;
                                 <code
@@ -498,7 +542,7 @@ export function Landing() {
                                         color: "var(--accent)",
                                     }}
                                 >
-                                    @Adapter()
+                                    create-feature-module
                                 </code>
                                 ,&nbsp;
                                 <code
@@ -507,7 +551,7 @@ export function Landing() {
                                         color: "var(--accent)",
                                     }}
                                 >
-                                    @Entity()
+                                    opticore
                                 </code>
                                 {t.dx_intro_post}
                             </p>
@@ -533,7 +577,7 @@ export function Landing() {
                                     <span className="dot" />
                                     <span className="dot" />
                                 </div>
-                                <span className="filename">app/main.ts</span>
+                                <span className="filename">src/bootstrap/config/app.config.ts</span>
                                 <div style={{ width: 36 }} />
                             </div>
                             <CodeLines
@@ -552,26 +596,20 @@ export function Landing() {
             <div className="stats">
                 <div className="stats-inner">
                     <div className="stat">
-                        <div className="num">
-                            74<em>ms</em>
-                        </div>
+                        <div className="num">29</div>
                         <div className="lbl">{t.stat_1}</div>
                     </div>
                     <div className="stat">
-                        <div className="num">
-                            ~28<em>kb</em>
-                        </div>
+                        <div className="num">5</div>
                         <div className="lbl">{t.stat_2}</div>
                     </div>
                     <div className="stat">
-                        <div className="num">
-                            99.4<em>%</em>
-                        </div>
+                        <div className="num">3</div>
                         <div className="lbl">{t.stat_3}</div>
                     </div>
                     <div className="stat">
                         <div className="num">
-                            12<em>k</em>
+                            en<em>/fr</em>
                         </div>
                         <div className="lbl">{t.stat_4}</div>
                     </div>
@@ -591,9 +629,9 @@ export function Landing() {
                         <Link to="/docs" className="btn btn-primary">
                             {t.cta_get_started} <Icon name="arrow" size={14} className="arrow" />
                         </Link>
-                        <a href="/docs#concepts" className="btn btn-ghost">
+                        <Link to="/tutorial" className="btn btn-ghost">
                             {t.cta_concepts}
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -620,10 +658,10 @@ export function Landing() {
                                 <a href="/docs#installation">{t.foot_install}</a>
                             </li>
                             <li>
-                                <a href="/docs#first-module">{t.foot_first_module}</a>
+                                <a href="/docs/features#first-module">{t.foot_first_module}</a>
                             </li>
                             <li>
-                                <a href="/docs#concepts">{t.foot_concepts}</a>
+                                <a href="/docs/core-concepts">{t.foot_concepts}</a>
                             </li>
                         </ul>
                     </div>
@@ -631,16 +669,16 @@ export function Landing() {
                         <h4>{t.foot_api}</h4>
                         <ul>
                             <li>
-                                <a href="#">@UseCase</a>
+                                <a href="/api/opticore-webapp">bootstrapWebServer</a>
                             </li>
                             <li>
-                                <a href="#">@Adapter</a>
+                                <a href="/api/opticore-router">OpticoreRoutingFactory</a>
                             </li>
                             <li>
-                                <a href="#">@Entity</a>
+                                <a href="/api/opticore-validator">validate</a>
                             </li>
                             <li>
-                                <a href="#">createApp</a>
+                                <a href="/api/opticore-dependency-inject">SContainer</a>
                             </li>
                         </ul>
                     </div>
@@ -648,16 +686,16 @@ export function Landing() {
                         <h4>{t.foot_community}</h4>
                         <ul>
                             <li>
-                                <a href="#">GitHub</a>
+                                <a href="/tutorial">{t.tuto_title}</a>
                             </li>
                             <li>
-                                <a href="#">Discord</a>
+                                <a href="/recipes">{t.rec_title}</a>
                             </li>
                             <li>
-                                <a href="#">Stack Overflow</a>
+                                <a href="/api">{t.api_title}</a>
                             </li>
                             <li>
-                                <a href="#">RFCs</a>
+                                <a href="https://github.com/guyzoum77/opticorejs">GitHub</a>
                             </li>
                         </ul>
                     </div>
@@ -665,16 +703,16 @@ export function Landing() {
                         <h4>{t.foot_about}</h4>
                         <ul>
                             <li>
-                                <a href="#">{t.foot_roadmap}</a>
+                                <a href="https://github.com/guyzoum77/opticorejs">{t.foot_roadmap}</a>
                             </li>
                             <li>
-                                <a href="#">{t.foot_changelog}</a>
+                                <a href="https://github.com/guyzoum77/opticorejs/issues">{t.foot_changelog}</a>
                             </li>
                             <li>
-                                <a href="#">{t.foot_sponsors}</a>
+                                <a href="https://www.npmjs.com/search?q=opticore">{t.foot_sponsors}</a>
                             </li>
                             <li>
-                                <a href="#">{t.foot_brand}</a>
+                                <a href="https://opensource.org/license/mit">{t.foot_brand}</a>
                             </li>
                         </ul>
                     </div>

@@ -14,9 +14,8 @@ import {
 import { DocsSidebar } from "./DocsSidebar";
 import { SyntaxCodeBlock } from "./SyntaxCodeBlock";
 
-const installNpm = `npm create opticore@latest my-app\ncd my-app\nnpm run dev`;
-const installPnpm = `pnpm create opticore my-app\ncd my-app\npnpm dev`;
-const installYarn = `yarn create opticore my-app\ncd my-app\nyarn dev`;
+const installNpx = `npx --package=opticore-installer opticore-new my-api\ncd my-api\nnpm run start:dev`;
+const installGlobal = `npm install -g opticore-installer\nopticore-new my-api\ncd my-api\nnpm run start:dev`;
 
 const TWEAK_DEFAULTS = { accent: "#0B5DF4", theme: "dark", density: "comfortable" };
 
@@ -144,15 +143,10 @@ export function Docs() {
                             {t.docs_prereq_1_b}
                         </li>
                         <li>
-                            {t.docs_prereq_2_a}
                             <code>npm</code>
+                            {t.docs_prereq_2_a}
+                            <code>git</code>
                             {t.docs_prereq_2_b}
-                            <code>pnpm</code>
-                            {t.docs_prereq_2_c}
-                            <code>yarn</code>
-                            {t.docs_prereq_2_d}
-                            <code>bun</code>
-                            {t.docs_prereq_2_e}
                         </li>
                         <li>
                             {t.docs_prereq_3_a}
@@ -175,14 +169,14 @@ export function Docs() {
                     <p>{t.docs_install_p}</p>
 
                     <SyntaxCodeBlock
-                        tabs={["npm", "pnpm", "yarn"]}
-                        codes={[installNpm, installPnpm, installYarn]}
+                        tabs={["npx", "npm -g"]}
+                        codes={[installNpx, installGlobal]}
                         lang="sh"
                     />
 
                     <p>
                         {t.docs_install_after_a}
-                        <code>OrderModule</code>
+                        <code>users-test</code>
                         {t.docs_install_after_b}
                     </p>
 

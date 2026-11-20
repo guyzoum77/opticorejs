@@ -5,63 +5,21 @@ import { TUTORIAL_STEPS } from "~/presentation/pages/docs/tutorial/tutorialSteps
 import { RECIPES } from "~/presentation/pages/docs/recipes/recipes";
 
 export const SEARCH_CORPUS: SearchResult[] = [
-    {
-        group: "Getting Started",
-        title: "Introduction",
-        crumb: "docs › intro",
-        href: "/docs#introduction",
-    },
-    {
-        group: "Getting Started",
-        title: "Installation",
-        crumb: "docs › install",
-        href: "/docs#installation",
-    },
-    {
-        group: "Getting Started",
-        title: "Your first module",
-        crumb: "docs › first-module",
-        href: "/docs#first-module",
-    },
-    {
-        group: "Getting Started",
-        title: "Project structure",
-        crumb: "docs › structure",
-        href: "/docs#structure",
-    },
-    {
-        group: "Concepts",
-        title: "Entities & Use Cases",
-        crumb: "docs › concepts",
-        href: "/docs#entities",
-    },
-    {
-        group: "Concepts",
-        title: "Adapters & Ports",
-        crumb: "docs › concepts",
-        href: "/docs#adapters",
-    },
-    {
-        group: "Concepts",
-        title: "Dependency injection",
-        crumb: "docs › concepts",
-        href: "/docs#di",
-    },
-    { group: "API", title: "@UseCase()", crumb: "api › decorators", href: "/docs#decorators" },
-    { group: "API", title: "@Adapter()", crumb: "api › decorators", href: "/docs#decorators" },
-    { group: "API", title: "createApp()", crumb: "api › runtime", href: "/docs#runtime" },
-    {
-        group: "Recipes",
-        title: "Testing use cases",
-        crumb: "recipes › testing",
-        href: "/docs#testing",
-    },
-    {
-        group: "Recipes",
-        title: "PostgreSQL adapter",
-        crumb: "recipes › data",
-        href: "/docs#postgres",
-    },
+    { group: "Getting Started", title: "Introduction", crumb: "docs › intro", href: "/docs#introduction" },
+    { group: "Getting Started", title: "Installation", crumb: "docs › install", href: "/docs#installation" },
+    { group: "Getting Started", title: "Your first module", crumb: "docs › features", href: "/docs/features#first-module" },
+    { group: "Getting Started", title: "Project structure", crumb: "docs › features", href: "/docs/features#structure" },
+    { group: "Getting Started", title: "Running the app", crumb: "docs › features", href: "/docs/features#running" },
+    { group: "Concepts", title: "Entities", crumb: "docs › core-concepts", href: "/docs/core-concepts#entities" },
+    { group: "Concepts", title: "Use cases", crumb: "docs › core-concepts", href: "/docs/core-concepts#use-cases" },
+    { group: "Concepts", title: "Ports & adapters", crumb: "docs › core-concepts", href: "/docs/core-concepts#ports" },
+    { group: "Concepts", title: "Routing & controllers", crumb: "docs › core-concepts", href: "/docs/core-concepts#routing" },
+    { group: "Concepts", title: "Dependency injection", crumb: "docs › core-concepts", href: "/docs/core-concepts#di" },
+    { group: "Helpers", title: "HTTP responses", crumb: "docs › helpers", href: "/docs/helpers#http" },
+    { group: "Helpers", title: "Databases", crumb: "docs › helpers", href: "/docs/helpers#databases" },
+    { group: "Configuration", title: "Environment variables", crumb: "docs › config", href: "/docs/config#env-vars" },
+    { group: "Components", title: "Middlewares", crumb: "docs › components", href: "/docs/components#middlewares" },
+    { group: "Components", title: "Exception handling", crumb: "docs › components", href: "/docs/components#exceptions" },
     ...MODULE_PAGES.flatMap((p): SearchResult[] => [
         {
             group: "Ecosystem",
