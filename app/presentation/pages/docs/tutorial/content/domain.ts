@@ -228,10 +228,10 @@ export const domainStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Which feature is this validator for?** — `books`.",
-                            "**Validator name** — `books`: the file is `src/features/books/application/validators/books.validator.ts`.",
-                            "**Add an enum whitelist?** — no.",
-                            "**Schema name** — `createBooks`, then `updateBooks`: they become `createBooksSchema` and `updateBooksSchema`.",
+                            "**Which feature is this validator for?**  `books`.",
+                            "**Validator name**  `books`: the file is `src/features/books/application/validators/books.validator.ts`.",
+                            "**Add an enum whitelist?**  no.",
+                            "**Schema name**  `createBooks`, then `updateBooks`: they become `createBooksSchema` and `updateBooksSchema`.",
                             "For each field, enter its rules one by one (`?` lists every available rule), their arguments and an optional message.",
                         ],
                     },
@@ -342,10 +342,10 @@ export const domainStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Which feature is this validator for?** — `books`.",
-                            "**Validator name** — `books` : le fichier est `src/features/books/application/validators/books.validator.ts`.",
-                            "**Add an enum whitelist?** — non.",
-                            "**Schema name** — `createBooks`, puis `updateBooks` : ils deviennent `createBooksSchema` et `updateBooksSchema`.",
+                            "**Which feature is this validator for?**  `books`.",
+                            "**Validator name**  `books` : le fichier est `src/features/books/application/validators/books.validator.ts`.",
+                            "**Add an enum whitelist?**  non.",
+                            "**Schema name**  `createBooks`, puis `updateBooks` : ils deviennent `createBooksSchema` et `updateBooksSchema`.",
                             "Pour chaque champ, saisissez ses règles une à une (`?` liste toutes les règles disponibles), leurs arguments et un message optionnel.",
                         ],
                     },

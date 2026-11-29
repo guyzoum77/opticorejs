@@ -82,16 +82,16 @@ export const processManagerDoc: ModuleDocI18n = {
                         title: "Experimental.",
                         text:
                             "This package is young. The dashboard page served on `GET /` is not shipped yet (it is empty): use the REST API and the Socket.IO events. " +
-                            "The `autoRestart` and `maxMemory` options are accepted but **not applied yet** — crashed processes are not restarted automatically. Do not use it as a production supervisor for now.",
+                            "The `autoRestart` and `maxMemory` options are accepted but **not applied yet** crashed processes are not restarted automatically. Do not use it as a production supervisor for now.",
                     },
                     { kind: "code", tabs: ["shell"], codes: [install], lang: "sh" },
                     {
                         kind: "list",
                         items: [
-                            "`AppManager` — starts scripts with `fork()`, one or several instances, and emits lifecycle events.",
-                            "`ResourceMonitor` — samples CPU / memory of every process and keeps a short history.",
-                            "`DashboardServer` — REST API + Socket.IO, protected by a token, listening on `127.0.0.1` by default.",
-                            "`app-manager` — a CLI that wires the three together.",
+                            "`AppManager` starts scripts with `fork()`, one or several instances, and emits lifecycle events.",
+                            "`ResourceMonitor` samples CPU / memory of every process and keeps a short history.",
+                            "`DashboardServer` REST API + Socket.IO, protected by a token, listening on `127.0.0.1` by default.",
+                            "`app-manager` a CLI that wires the three together.",
                         ],
                     },
                 ],
@@ -123,7 +123,7 @@ export const processManagerDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`startApp(name, script, options?)` — options: `instances`, `env`, `watch` (restarts when the script file changes), `autoRestart`, `maxMemory`. With several instances, processes are named `name-0`, `name-1`...",
+                            "`startApp(name, script, options?)` options: `instances`, `env`, `watch` (restarts when the script file changes), `autoRestart`, `maxMemory`. With several instances, processes are named `name-0`, `name-1`...",
                             "Events: `app:started`, `app:stopped`, `app:restarted`, `process:started`, `process:stopped`, `log`, `metrics:update`, `system:metrics`.",
                             "`ResourceMonitor.startMonitoring(interval = 5000)` / `stopMonitoring()`.",
                             "`DEFAULT_CONFIG` exposes the defaults: port 3000, metrics every 5000 ms, 1000 log lines, 60 metric points, 1 instance.",
@@ -146,7 +146,7 @@ export const processManagerDoc: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`GET /api/apps`, `GET /api/apps/:name/logs?lines=`, `GET /api/apps/:name/metrics?points=`, `GET /api/system`.",
-                            "`POST /api/apps` with `{ name, script, instances?, maxMemory?, autoRestart?, watch?, env? }` — returns 409 if the name is taken.",
+                            "`POST /api/apps` with `{ name, script, instances?, maxMemory?, autoRestart?, watch?, env? }` returns 409 if the name is taken.",
                             "`POST /api/apps/:name/start`, `/stop`, `/restart`.",
                         ],
                     },
@@ -173,7 +173,7 @@ export const processManagerDoc: ModuleDocI18n = {
                             "Listens on `127.0.0.1` by default (`host` option); `allowedHosts` lists the extra Host / Origin values accepted (protection against DNS rebinding).",
                             "`POST /api/apps` only accepts a script file located inside `scriptRoot`, an application name matching `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`, a body under 16 KB and at most `maxInstances` (16) instances.",
                             "Dangerous environment variables such as `NODE_OPTIONS` or `LD_PRELOAD` are rejected.",
-                            "`token: false` disables authentication — only do this on an isolated machine.",
+                            "`token: false` disables authentication only do this on an isolated machine.",
                         ],
                     },
                 ],
@@ -196,16 +196,16 @@ export const processManagerDoc: ModuleDocI18n = {
                         title: "Expérimental.",
                         text:
                             "Ce package est jeune. La page de tableau de bord servie sur `GET /` n'est pas encore livrée (elle est vide) : utilisez l'API REST et les événements Socket.IO. " +
-                            "Les options `autoRestart` et `maxMemory` sont acceptées mais **pas encore appliquées** — un processus qui plante n'est pas relancé automatiquement. Ne l'utilisez pas encore comme superviseur de production.",
+                            "Les options `autoRestart` et `maxMemory` sont acceptées mais **pas encore appliquées** un processus qui plante n'est pas relancé automatiquement. Ne l'utilisez pas encore comme superviseur de production.",
                     },
                     { kind: "code", tabs: ["shell"], codes: [install], lang: "sh" },
                     {
                         kind: "list",
                         items: [
-                            "`AppManager` — lance des scripts avec `fork()`, en une ou plusieurs instances, et émet des événements de cycle de vie.",
-                            "`ResourceMonitor` — mesure le CPU / la mémoire de chaque processus et garde un court historique.",
-                            "`DashboardServer` — API REST + Socket.IO, protégée par un token, en écoute sur `127.0.0.1` par défaut.",
-                            "`app-manager` — une CLI qui assemble les trois.",
+                            "`AppManager` lance des scripts avec `fork()`, en une ou plusieurs instances, et émet des événements de cycle de vie.",
+                            "`ResourceMonitor` mesure le CPU / la mémoire de chaque processus et garde un court historique.",
+                            "`DashboardServer` API REST + Socket.IO, protégée par un token, en écoute sur `127.0.0.1` par défaut.",
+                            "`app-manager` une CLI qui assemble les trois.",
                         ],
                     },
                 ],
@@ -237,7 +237,7 @@ export const processManagerDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`startApp(name, script, options?)` — options : `instances`, `env`, `watch` (relance quand le fichier du script change), `autoRestart`, `maxMemory`. Avec plusieurs instances, les processus s'appellent `name-0`, `name-1`...",
+                            "`startApp(name, script, options?)` options : `instances`, `env`, `watch` (relance quand le fichier du script change), `autoRestart`, `maxMemory`. Avec plusieurs instances, les processus s'appellent `name-0`, `name-1`...",
                             "Événements : `app:started`, `app:stopped`, `app:restarted`, `process:started`, `process:stopped`, `log`, `metrics:update`, `system:metrics`.",
                             "`ResourceMonitor.startMonitoring(interval = 5000)` / `stopMonitoring()`.",
                             "`DEFAULT_CONFIG` expose les valeurs par défaut : port 3000, métriques toutes les 5000 ms, 1000 lignes de logs, 60 points de métriques, 1 instance.",
@@ -260,7 +260,7 @@ export const processManagerDoc: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`GET /api/apps`, `GET /api/apps/:name/logs?lines=`, `GET /api/apps/:name/metrics?points=`, `GET /api/system`.",
-                            "`POST /api/apps` avec `{ name, script, instances?, maxMemory?, autoRestart?, watch?, env? }` — renvoie 409 si le nom est déjà pris.",
+                            "`POST /api/apps` avec `{ name, script, instances?, maxMemory?, autoRestart?, watch?, env? }` renvoie 409 si le nom est déjà pris.",
                             "`POST /api/apps/:name/start`, `/stop`, `/restart`.",
                         ],
                     },
@@ -287,7 +287,7 @@ export const processManagerDoc: ModuleDocI18n = {
                             "Écoute sur `127.0.0.1` par défaut (option `host`) ; `allowedHosts` liste les valeurs Host / Origin supplémentaires acceptées (protection contre le DNS rebinding).",
                             "`POST /api/apps` n'accepte qu'un fichier de script situé dans `scriptRoot`, un nom d'application conforme à `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`, un corps de moins de 16 Ko et au plus `maxInstances` (16) instances.",
                             "Les variables d'environnement dangereuses comme `NODE_OPTIONS` ou `LD_PRELOAD` sont refusées.",
-                            "`token: false` désactive l'authentification — à réserver à une machine isolée.",
+                            "`token: false` désactive l'authentification à réserver à une machine isolée.",
                         ],
                     },
                 ],

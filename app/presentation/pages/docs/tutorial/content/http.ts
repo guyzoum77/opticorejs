@@ -300,11 +300,11 @@ export const httpStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`POST /books` — **201** with the created book, **400** if the body is invalid.",
-                            "`GET /books` — **200** with `{ success, count, data }` (at most 100 books, newest first).",
-                            "`GET /books/:id` — **200** with the book, **404** if it does not exist.",
-                            "`PUT /books/:id` — **200** with the updated book, **400** if the body is invalid, **404** if it does not exist.",
-                            "`DELETE /books/:id` — **204** without body, **404** if it does not exist.",
+                            "`POST /books`  **201** with the created book, **400** if the body is invalid.",
+                            "`GET /books`  **200** with `{ success, count, data }` (at most 100 books, newest first).",
+                            "`GET /books/:id`  **200** with the book, **404** if it does not exist.",
+                            "`PUT /books/:id`  **200** with the updated book, **400** if the body is invalid, **404** if it does not exist.",
+                            "`DELETE /books/:id`  **204** without body, **404** if it does not exist.",
                         ],
                     },
                 ],
@@ -418,11 +418,11 @@ export const httpStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`POST /books` — **201** avec le livre créé, **400** si le corps est invalide.",
-                            "`GET /books` — **200** avec `{ success, count, data }` (100 livres au plus, les plus récents d'abord).",
-                            "`GET /books/:id` — **200** avec le livre, **404** s'il n'existe pas.",
-                            "`PUT /books/:id` — **200** avec le livre modifié, **400** si le corps est invalide, **404** s'il n'existe pas.",
-                            "`DELETE /books/:id` — **204** sans corps, **404** s'il n'existe pas.",
+                            "`POST /books`  **201** avec le livre créé, **400** si le corps est invalide.",
+                            "`GET /books`  **200** avec `{ success, count, data }` (100 livres au plus, les plus récents d'abord).",
+                            "`GET /books/:id`  **200** avec le livre, **404** s'il n'existe pas.",
+                            "`PUT /books/:id`  **200** avec le livre modifié, **400** si le corps est invalide, **404** s'il n'existe pas.",
+                            "`DELETE /books/:id`  **204** sans corps, **404** s'il n'existe pas.",
                         ],
                     },
                 ],

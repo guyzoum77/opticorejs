@@ -261,7 +261,7 @@ export const errorsStep: ModuleDocI18n = {
         title: "Handle errors",
         lede:
             "Right now a missing book is a `null`, a duplicate ISBN is a raw PostgreSQL error and anything unexpected becomes a 500 that leaks its message. " +
-            "In this step the domain says what went wrong with its own exceptions, the infrastructure translates database errors into them, and the controller maps each one to an HTTP status — without ever exposing internal details.",
+            "In this step the domain says what went wrong with its own exceptions, the infrastructure translates database errors into them, and the controller maps each one to an HTTP status  without ever exposing internal details.",
         packages: ["opticore-http-response", "opticore-logger", "opticore-postgres"],
         sections: [
             {
@@ -277,10 +277,10 @@ export const errorsStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`BooksNotFoundException` — `BOOKS_NOT_FOUND`, the book does not exist.",
-                            "`BooksAlreadyExistsException` — `BOOKS_ALREADY_EXISTS`, a uniqueness rule is broken (the ISBN here).",
-                            "`BooksInvalidDataException` — `BOOKS_INVALID_DATA`, an invariant of the entity is broken.",
-                            "`isBooksDomainException()` — a type guard the controller uses to tell domain errors from bugs.",
+                            "`BooksNotFoundException`  `BOOKS_NOT_FOUND`, the book does not exist.",
+                            "`BooksAlreadyExistsException`  `BOOKS_ALREADY_EXISTS`, a uniqueness rule is broken (the ISBN here).",
+                            "`BooksInvalidDataException`  `BOOKS_INVALID_DATA`, an invariant of the entity is broken.",
+                            "`isBooksDomainException()`  a type guard the controller uses to tell domain errors from bugs.",
                         ],
                     },
                 ],
@@ -374,7 +374,7 @@ export const errorsStep: ModuleDocI18n = {
         title: "Gérer les erreurs",
         lede:
             "Pour l'instant, un livre introuvable est un `null`, un ISBN en double est une erreur PostgreSQL brute et tout imprévu devient un 500 qui laisse fuiter son message. " +
-            "Dans cette étape, le domaine dit ce qui ne va pas avec ses propres exceptions, l'infrastructure y traduit les erreurs de la base, et le contrôleur fait correspondre chacune à un code HTTP — sans jamais exposer de détail interne.",
+            "Dans cette étape, le domaine dit ce qui ne va pas avec ses propres exceptions, l'infrastructure y traduit les erreurs de la base, et le contrôleur fait correspondre chacune à un code HTTP  sans jamais exposer de détail interne.",
         packages: ["opticore-http-response", "opticore-logger", "opticore-postgres"],
         sections: [
             {
@@ -390,10 +390,10 @@ export const errorsStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`BooksNotFoundException` — `BOOKS_NOT_FOUND`, le livre n'existe pas.",
-                            "`BooksAlreadyExistsException` — `BOOKS_ALREADY_EXISTS`, une règle d'unicité est violée (ici l'ISBN).",
-                            "`BooksInvalidDataException` — `BOOKS_INVALID_DATA`, un invariant de l'entité est violé.",
-                            "`isBooksDomainException()` — un garde de type qui permet au contrôleur de distinguer les erreurs du domaine des bugs.",
+                            "`BooksNotFoundException`  `BOOKS_NOT_FOUND`, le livre n'existe pas.",
+                            "`BooksAlreadyExistsException`  `BOOKS_ALREADY_EXISTS`, une règle d'unicité est violée (ici l'ISBN).",
+                            "`BooksInvalidDataException`  `BOOKS_INVALID_DATA`, un invariant de l'entité est violé.",
+                            "`isBooksDomainException()`  un garde de type qui permet au contrôleur de distinguer les erreurs du domaine des bugs.",
                         ],
                     },
                 ],

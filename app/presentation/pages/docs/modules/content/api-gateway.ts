@@ -183,10 +183,10 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`addRoute(cfg)`, `registerService(svc)`, `addMiddleware(fn)` — modify the gateway at runtime.",
-                            "`stop()` — stops the health checks and closes the server (call it on shutdown in web-app mode too).",
-                            "`getMetrics()` — requests, errors, retries and average duration per service, when `enableMetrics` is set.",
-                            "`getExpressMiddleware()` — the same proxy as an Express middleware.",
+                            "`addRoute(cfg)`, `registerService(svc)`, `addMiddleware(fn)` modify the gateway at runtime.",
+                            "`stop()` stops the health checks and closes the server (call it on shutdown in web-app mode too).",
+                            "`getMetrics()` requests, errors, retries and average duration per service, when `enableMetrics` is set.",
+                            "`getExpressMiddleware()` the same proxy as an Express middleware.",
                         ],
                     },
                 ],
@@ -226,10 +226,10 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`new AuthMiddleware(apiKeys)` — reads the `x-api-key` header or `?apiKey=`. Missing → 401, unknown → 403. SHA-256 constant-time comparison; an empty list refuses everything.",
-                            "`new RateLimitMiddleware(requestsPerWindow = 100, windowMs = 60000, { trustProxy })` — fixed window per IP, `X-RateLimit-Limit / Remaining / Reset` headers, 429 `{ error, retryAfter }` when exceeded. With `trustProxy`, the last `X-Forwarded-For` address is used.",
-                            "`new LoggingMiddleware(level)` — logs method, path (without query string), status and duration: `\"info\"` (default) every request, `\"debug\"` also a line on arrival, `\"error\"` only the 5xx answers.",
-                            "`new ValidationMiddleware(schema, \"body\" | \"query\" | \"params\" | \"all\")` — validates with an `opticore-validator` schema and answers 400 `{ message: \"Validation failed\", errors }`, mounted in a web app as well as with `start()`.",
+                            "`new AuthMiddleware(apiKeys)` reads the `x-api-key` header or `?apiKey=`. Missing → 401, unknown → 403. SHA-256 constant-time comparison; an empty list refuses everything.",
+                            "`new RateLimitMiddleware(requestsPerWindow = 100, windowMs = 60000, { trustProxy })` fixed window per IP, `X-RateLimit-Limit / Remaining / Reset` headers, 429 `{ error, retryAfter }` when exceeded. With `trustProxy`, the last `X-Forwarded-For` address is used.",
+                            "`new LoggingMiddleware(level)` logs method, path (without query string), status and duration: `\"info\"` (default) every request, `\"debug\"` also a line on arrival, `\"error\"` only the 5xx answers.",
+                            "`new ValidationMiddleware(schema, \"body\" | \"query\" | \"params\" | \"all\")` validates with an `opticore-validator` schema and answers 400 `{ message: \"Validation failed\", errors }`, mounted in a web app as well as with `start()`.",
                         ],
                     },
                     { kind: "code", tabs: ["validation.ts", "request-id.middleware.ts"], codes: [validation, custom] },
@@ -258,8 +258,8 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Path matching by segments** — `/api/users` serves `/api/users/42` but not `/api/users-admin`. Only the configured method is forwarded (HEAD is served by a GET route).",
-                            "**Headers** — hop-by-hop headers and client `X-Forwarded-*` are removed; the gateway adds `x-forwarded-for`, `x-forwarded-proto` and `x-gateway-service`.",
+                            "**Path matching by segments** `/api/users` serves `/api/users/42` but not `/api/users-admin`. Only the configured method is forwarded (HEAD is served by a GET route).",
+                            "**Headers** hop-by-hop headers and client `X-Forwarded-*` are removed; the gateway adds `x-forwarded-for`, `x-forwarded-proto` and `x-gateway-service`.",
                             "**502** `{ error: \"Bad Gateway\" }` when the upstream fails (the message is added when `NODE_ENV=development`).",
                             "**503** `{ error: \"Service unavailable\" }` when no healthy instance is left.",
                             "**404** `{ error: \"Route not found\" }` in standalone mode; **413** / **400** on an oversized or malformed body.",
@@ -290,7 +290,7 @@ export const apiGatewayDoc: ModuleDocI18n = {
                         kind: "p",
                         text:
                             "With `healthCheck: \"/health\"`, each instance is polled with GET right away, then every `healthCheckInterval` ms (30 s by default). A 2xx / 3xx answer marks it healthy; anything else, an error or a timeout takes it out of the load balancer until a later check succeeds. " +
-                            "The URL must stay on the instance's origin, and the timers never keep the process alive — `stop()` clears them.",
+                            "The URL must stay on the instance's origin, and the timers never keep the process alive `stop()` clears them.",
                     },
                     { kind: "h3", id: "http-client", text: "HttpClient" },
                     {
@@ -349,10 +349,10 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`addRoute(cfg)`, `registerService(svc)`, `addMiddleware(fn)` — modifient la gateway à chaud.",
-                            "`stop()` — arrête les health checks et ferme le serveur (à appeler aussi à l'arrêt quand la gateway est montée dans une application web).",
-                            "`getMetrics()` — requêtes, erreurs, retries et durée moyenne par service, quand `enableMetrics` est activé.",
-                            "`getExpressMiddleware()` — le même proxy sous forme de middleware Express.",
+                            "`addRoute(cfg)`, `registerService(svc)`, `addMiddleware(fn)` modifient la gateway à chaud.",
+                            "`stop()` arrête les health checks et ferme le serveur (à appeler aussi à l'arrêt quand la gateway est montée dans une application web).",
+                            "`getMetrics()` requêtes, erreurs, retries et durée moyenne par service, quand `enableMetrics` est activé.",
+                            "`getExpressMiddleware()` le même proxy sous forme de middleware Express.",
                         ],
                     },
                 ],
@@ -392,10 +392,10 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`new AuthMiddleware(apiKeys)` — lit l'en-tête `x-api-key` ou `?apiKey=`. Absente → 401, inconnue → 403. Comparaison SHA-256 en temps constant ; une liste vide refuse tout.",
-                            "`new RateLimitMiddleware(requestsPerWindow = 100, windowMs = 60000, { trustProxy })` — fenêtre fixe par IP, en-têtes `X-RateLimit-Limit / Remaining / Reset`, 429 `{ error, retryAfter }` en cas de dépassement. Avec `trustProxy`, la dernière adresse de `X-Forwarded-For` est utilisée.",
-                            "`new LoggingMiddleware(level)` — journalise la méthode, le chemin (sans query string), le statut et la durée : `\"info\"` (par défaut) chaque requête, `\"debug\"` aussi une ligne à l'arrivée, `\"error\"` uniquement les réponses 5xx.",
-                            "`new ValidationMiddleware(schema, \"body\" | \"query\" | \"params\" | \"all\")` — valide avec un schéma `opticore-validator` et répond 400 `{ message: \"Validation failed\", errors }`, aussi bien montée dans une application web qu'avec `start()`.",
+                            "`new AuthMiddleware(apiKeys)` lit l'en-tête `x-api-key` ou `?apiKey=`. Absente → 401, inconnue → 403. Comparaison SHA-256 en temps constant ; une liste vide refuse tout.",
+                            "`new RateLimitMiddleware(requestsPerWindow = 100, windowMs = 60000, { trustProxy })` fenêtre fixe par IP, en-têtes `X-RateLimit-Limit / Remaining / Reset`, 429 `{ error, retryAfter }` en cas de dépassement. Avec `trustProxy`, la dernière adresse de `X-Forwarded-For` est utilisée.",
+                            "`new LoggingMiddleware(level)` journalise la méthode, le chemin (sans query string), le statut et la durée : `\"info\"` (par défaut) chaque requête, `\"debug\"` aussi une ligne à l'arrivée, `\"error\"` uniquement les réponses 5xx.",
+                            "`new ValidationMiddleware(schema, \"body\" | \"query\" | \"params\" | \"all\")` valide avec un schéma `opticore-validator` et répond 400 `{ message: \"Validation failed\", errors }`, aussi bien montée dans une application web qu'avec `start()`.",
                         ],
                     },
                     { kind: "code", tabs: ["validation.ts", "request-id.middleware.ts"], codes: [validation, custom] },
@@ -424,8 +424,8 @@ export const apiGatewayDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Correspondance par segments** — `/api/users` sert `/api/users/42` mais pas `/api/users-admin`. Seule la méthode configurée est relayée (HEAD est servi par une route GET).",
-                            "**En-têtes** — les en-têtes hop-by-hop et les `X-Forwarded-*` du client sont supprimés ; la gateway ajoute `x-forwarded-for`, `x-forwarded-proto` et `x-gateway-service`.",
+                            "**Correspondance par segments** `/api/users` sert `/api/users/42` mais pas `/api/users-admin`. Seule la méthode configurée est relayée (HEAD est servi par une route GET).",
+                            "**En-têtes** les en-têtes hop-by-hop et les `X-Forwarded-*` du client sont supprimés ; la gateway ajoute `x-forwarded-for`, `x-forwarded-proto` et `x-gateway-service`.",
                             "**502** `{ error: \"Bad Gateway\" }` quand le service amont échoue (le message est ajouté si `NODE_ENV=development`).",
                             "**503** `{ error: \"Service unavailable\" }` quand plus aucune instance n'est saine.",
                             "**404** `{ error: \"Route not found\" }` en mode autonome ; **413** / **400** pour un corps trop gros ou mal formé.",
@@ -452,7 +452,7 @@ export const apiGatewayDoc: ModuleDocI18n = {
                         kind: "p",
                         text:
                             "Avec `healthCheck: \"/health\"`, chaque instance est interrogée en GET tout de suite, puis toutes les `healthCheckInterval` ms (30 s par défaut). Une réponse 2xx / 3xx la marque saine ; toute autre réponse, une erreur ou un timeout la retire de la répartition jusqu'à ce qu'un check suivant réussisse. " +
-                            "L'URL doit rester sur l'origine de l'instance, et les timers ne maintiennent jamais le processus en vie — `stop()` les arrête.",
+                            "L'URL doit rester sur l'origine de l'instance, et les timers ne maintiennent jamais le processus en vie `stop()` les arrête.",
                     },
                     { kind: "h3", id: "http-client", text: "HttpClient" },
                     {

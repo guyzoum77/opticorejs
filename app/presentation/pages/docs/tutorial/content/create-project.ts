@@ -69,10 +69,10 @@ export const createProjectStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Which starter project would you like to use?** — `Standard projet` (an OptiCoreJS app tailored to create RESTful APIs).",
-                            "**Enter the name of project** — only asked when the name passed on the command line is missing or invalid; it must match `^[a-zA-Z0-9][a-zA-Z0-9_-]*$`.",
-                            "**Database** — `Postgres`.",
-                            "**Credentials** — choose `Create database credentials`, then enter the user, the password, the port (`5432`), the host and the database name `bookshelf`.",
+                            "**Which starter project would you like to use?**  `Standard projet` (an OptiCoreJS app tailored to create RESTful APIs).",
+                            "**Enter the name of project**  only asked when the name passed on the command line is missing or invalid; it must match `^[a-zA-Z0-9][a-zA-Z0-9_-]*$`.",
+                            "**Database**  `Postgres`.",
+                            "**Credentials**  choose `Create database credentials`, then enter the user, the password, the port (`5432`), the host and the database name `bookshelf`.",
                         ],
                     },
                     {
@@ -123,9 +123,9 @@ export const createProjectStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`APP_HOST` / `APP_PORT` — mandatory: the server refuses to start when one of them is empty.",
-                            "`HMR_ENABLED=true` — the application restarts by itself every time you save a file.",
-                            "`PROFILE_WEB_TOOL_BAR=true` — the web debug toolbar, served on the home page `/` in development.",
+                            "`APP_HOST` / `APP_PORT`  mandatory: the server refuses to start when one of them is empty.",
+                            "`HMR_ENABLED=true`  the application restarts by itself every time you save a file.",
+                            "`PROFILE_WEB_TOOL_BAR=true`  the web debug toolbar, served on the home page `/` in development.",
                         ],
                     },
                 ],
@@ -174,10 +174,10 @@ export const createProjectStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Which starter project would you like to use?** — `Standard projet` (une application OptiCoreJS pensée pour les API RESTful).",
-                            "**Enter the name of project** — demandé seulement si le nom passé en ligne de commande est absent ou invalide ; il doit respecter `^[a-zA-Z0-9][a-zA-Z0-9_-]*$`.",
-                            "**Base de données** — `Postgres`.",
-                            "**Identifiants** — choisissez `Create database credentials`, puis saisissez l'utilisateur, le mot de passe, le port (`5432`), l'hôte et le nom de base `bookshelf`.",
+                            "**Which starter project would you like to use?**  `Standard projet` (une application OptiCoreJS pensée pour les API RESTful).",
+                            "**Enter the name of project**  demandé seulement si le nom passé en ligne de commande est absent ou invalide ; il doit respecter `^[a-zA-Z0-9][a-zA-Z0-9_-]*$`.",
+                            "**Base de données**  `Postgres`.",
+                            "**Identifiants**  choisissez `Create database credentials`, puis saisissez l'utilisateur, le mot de passe, le port (`5432`), l'hôte et le nom de base `bookshelf`.",
                         ],
                     },
                     {
@@ -228,9 +228,9 @@ export const createProjectStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`APP_HOST` / `APP_PORT` — obligatoires : le serveur refuse de démarrer si l'une des deux est vide.",
-                            "`HMR_ENABLED=true` — l'application redémarre toute seule à chaque fichier sauvegardé.",
-                            "`PROFILE_WEB_TOOL_BAR=true` — la barre de debug web, servie sur la page d'accueil `/` en développement.",
+                            "`APP_HOST` / `APP_PORT`  obligatoires : le serveur refuse de démarrer si l'une des deux est vide.",
+                            "`HMR_ENABLED=true`  l'application redémarre toute seule à chaque fichier sauvegardé.",
+                            "`PROFILE_WEB_TOOL_BAR=true`  la barre de debug web, servie sur la page d'accueil `/` en développement.",
                         ],
                     },
                 ],

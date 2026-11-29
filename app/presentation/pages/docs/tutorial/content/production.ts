@@ -126,10 +126,10 @@ export const productionStep: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`APP_HOST=0.0.0.0` listens on every interface of the machine or container; `APP_HOST` and `APP_PORT` must not be empty, or the server stops at startup.",
-                            "`HMR_ENABLED=false` — no file watching in production; pm2 supervises the process instead.",
-                            "`PROFILE_WEB_TOOL_BAR=false` — the web debug toolbar is a development tool. It also refuses to start when `NODE_ENV` is `production`.",
-                            "`LOG_ENVIRONMENT_*` — logs go to rotating files instead of the console. `LOG_REQUEST_CONTENT` is ignored in production: request bodies are never logged.",
-                            "`JWT_ACCESS_SECRET` — a new secret, different from the development one. Changing it invalidates every token already issued.",
+                            "`HMR_ENABLED=false`  no file watching in production; pm2 supervises the process instead.",
+                            "`PROFILE_WEB_TOOL_BAR=false`  the web debug toolbar is a development tool. It also refuses to start when `NODE_ENV` is `production`.",
+                            "`LOG_ENVIRONMENT_*`  logs go to rotating files instead of the console. `LOG_REQUEST_CONTENT` is ignored in production: request bodies are never logged.",
+                            "`JWT_ACCESS_SECRET`  a new secret, different from the development one. Changing it invalidates every token already issued.",
                         ],
                     },
                     {
@@ -177,7 +177,7 @@ export const productionStep: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "The project ships an `ecosystem.config.js`. Its `prod` application runs `server.ts` with the tsx loader — no build step — in **cluster mode** " +
+                            "The project ships an `ecosystem.config.js`. Its `prod` application runs `server.ts` with the tsx loader  no build step  in **cluster mode** " +
                             "with two instances, restarts a crashed worker, restarts a worker above 1 GB of memory, and writes its logs to `logs/`:",
                     },
                     { kind: "code", tabs: ["ecosystem.config.js"], codes: [ecosystem] },
@@ -214,7 +214,7 @@ export const productionStep: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Congratulations — the Bookshelf API is in production. To go further, the guides cover what we only touched here: caching responses " +
+                            "Congratulations  the Bookshelf API is in production. To go further, the guides cover what we only touched here: caching responses " +
                             "with `opticore-cache`, putting several services behind the API Gateway, social login with OAuth, and the full API reference of every package.",
                     },
                 ],
@@ -242,10 +242,10 @@ export const productionStep: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`APP_HOST=0.0.0.0` écoute sur toutes les interfaces de la machine ou du conteneur ; `APP_HOST` et `APP_PORT` ne doivent pas être vides, sinon le serveur s'arrête au démarrage.",
-                            "`HMR_ENABLED=false` — pas de surveillance de fichiers en production ; c'est pm2 qui supervise le processus.",
-                            "`PROFILE_WEB_TOOL_BAR=false` — la barre de debug web est un outil de développement. Elle refuse d'ailleurs de démarrer quand `NODE_ENV` vaut `production`.",
-                            "`LOG_ENVIRONMENT_*` — les logs partent dans des fichiers avec rotation au lieu de la console. `LOG_REQUEST_CONTENT` est ignoré en production : le contenu des requêtes n'est jamais journalisé.",
-                            "`JWT_ACCESS_SECRET` — un nouveau secret, différent de celui de développement. Le changer invalide tous les jetons déjà émis.",
+                            "`HMR_ENABLED=false`  pas de surveillance de fichiers en production ; c'est pm2 qui supervise le processus.",
+                            "`PROFILE_WEB_TOOL_BAR=false`  la barre de debug web est un outil de développement. Elle refuse d'ailleurs de démarrer quand `NODE_ENV` vaut `production`.",
+                            "`LOG_ENVIRONMENT_*`  les logs partent dans des fichiers avec rotation au lieu de la console. `LOG_REQUEST_CONTENT` est ignoré en production : le contenu des requêtes n'est jamais journalisé.",
+                            "`JWT_ACCESS_SECRET`  un nouveau secret, différent de celui de développement. Le changer invalide tous les jetons déjà émis.",
                         ],
                     },
                     {
@@ -293,7 +293,7 @@ export const productionStep: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Le projet fournit un `ecosystem.config.js`. Son application `prod` exécute `server.ts` avec le loader tsx — sans étape de build — en **mode cluster** " +
+                            "Le projet fournit un `ecosystem.config.js`. Son application `prod` exécute `server.ts` avec le loader tsx  sans étape de build  en **mode cluster** " +
                             "avec deux instances, relance un worker qui plante, redémarre un worker qui dépasse 1 Go de mémoire, et écrit ses logs dans `logs/` :",
                     },
                     { kind: "code", tabs: ["ecosystem.config.js"], codes: [ecosystem] },
@@ -330,7 +330,7 @@ export const productionStep: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Félicitations — l'API Bookshelf est en production. Pour aller plus loin, les guides détaillent ce que l'on n'a fait qu'effleurer ici : mettre des " +
+                            "Félicitations  l'API Bookshelf est en production. Pour aller plus loin, les guides détaillent ce que l'on n'a fait qu'effleurer ici : mettre des " +
                             "réponses en cache avec `opticore-cache`, placer plusieurs services derrière l'API Gateway, la connexion sociale OAuth, et la référence d'API complète de chaque package.",
                     },
                 ],

@@ -140,10 +140,10 @@ export const routerDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`OpticoreRoutingFactory.routes(controller, routes, authenticator?)` — a group of routes sharing a `basePath` (the most common API).",
-                            "`OpticoreRoutingFactory.route(params)` — a single route, optionally protected by a Passport strategy.",
-                            "`OpticoreStandaloneRouterFactory` — store routes one by one, then build a router.",
-                            "`OpticoreRegisterRouter` — lists every feature router of the application.",
+                            "`OpticoreRoutingFactory.routes(controller, routes, authenticator?)` a group of routes sharing a `basePath` (the most common API).",
+                            "`OpticoreRoutingFactory.route(params)` a single route, optionally protected by a Passport strategy.",
+                            "`OpticoreStandaloneRouterFactory` store routes one by one, then build a router.",
+                            "`OpticoreRegisterRouter` lists every feature router of the application.",
                         ],
                     },
                 ],
@@ -290,10 +290,10 @@ export const routerDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`OpticoreRoutingFactory.routes(controller, routes, authenticator?)` — un groupe de routes partageant un `basePath` (l'API la plus courante).",
-                            "`OpticoreRoutingFactory.route(params)` — une route unique, éventuellement protégée par une stratégie Passport.",
-                            "`OpticoreStandaloneRouterFactory` — enregistre les routes une par une, puis construit un routeur.",
-                            "`OpticoreRegisterRouter` — liste tous les routeurs de features de l'application.",
+                            "`OpticoreRoutingFactory.routes(controller, routes, authenticator?)` un groupe de routes partageant un `basePath` (l'API la plus courante).",
+                            "`OpticoreRoutingFactory.route(params)` une route unique, éventuellement protégée par une stratégie Passport.",
+                            "`OpticoreStandaloneRouterFactory` enregistre les routes une par une, puis construit un routeur.",
+                            "`OpticoreRegisterRouter` liste tous les routeurs de features de l'application.",
                         ],
                     },
                 ],

@@ -152,8 +152,8 @@ export const diDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`singleton` — one instance for the whole application. Singletons are created **eagerly**, as soon as the container is built: an error in a factory shows up at startup.",
-                            "`transient` — a new instance on every `resolve()`. Use it for stateful objects (request id, unit of work...).",
+                            "`singleton` one instance for the whole application. Singletons are created **eagerly**, as soon as the container is built: an error in a factory shows up at startup.",
+                            "`transient` a new instance on every `resolve()`. Use it for stateful objects (request id, unit of work...).",
                         ],
                     },
                 ],
@@ -166,11 +166,11 @@ export const diDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`register<T>(key, factory, scope = \"singleton\")` — adds a provider after construction.",
-                            "`resolve<T>(key)` / `getService<T>(key)` — returns the instance.",
-                            "`isRegistered(key)` — `true` if a provider exists for the key.",
-                            "`listDependencies()` — the registered keys, handy for debugging.",
-                            "`getServices()` — resolves every provider and returns a `{ key: instance }` map.",
+                            "`register<T>(key, factory, scope = \"singleton\")` adds a provider after construction.",
+                            "`resolve<T>(key)` / `getService<T>(key)` returns the instance.",
+                            "`isRegistered(key)` `true` if a provider exists for the key.",
+                            "`listDependencies()` the registered keys, handy for debugging.",
+                            "`getServices()` resolves every provider and returns a `{ key: instance }` map.",
                         ],
                     },
                 ],
@@ -225,7 +225,7 @@ export const diDoc: ModuleDocI18n = {
                         kind: "callout",
                         title: "Good to know:",
                         text:
-                            "keys are converted to strings: a class becomes its name and a symbol becomes `Symbol(description)`. Two symbols with the same description therefore collide — prefer unique string keys.",
+                            "keys are converted to strings: a class becomes its name and a symbol becomes `Symbol(description)`. Two symbols with the same description therefore collide prefer unique string keys.",
                     },
                 ],
             },
@@ -279,8 +279,8 @@ export const diDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`singleton` — une seule instance pour toute l'application. Les singletons sont créés **immédiatement**, dès la construction du conteneur : une erreur dans une factory apparaît donc au démarrage.",
-                            "`transient` — une nouvelle instance à chaque `resolve()`. À utiliser pour les objets porteurs d'état (identifiant de requête, unit of work...).",
+                            "`singleton` une seule instance pour toute l'application. Les singletons sont créés **immédiatement**, dès la construction du conteneur : une erreur dans une factory apparaît donc au démarrage.",
+                            "`transient` une nouvelle instance à chaque `resolve()`. À utiliser pour les objets porteurs d'état (identifiant de requête, unit of work...).",
                         ],
                     },
                 ],
@@ -293,11 +293,11 @@ export const diDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`register<T>(key, factory, scope = \"singleton\")` — ajoute un provider après la construction.",
-                            "`resolve<T>(key)` / `getService<T>(key)` — renvoie l'instance.",
-                            "`isRegistered(key)` — `true` si un provider existe pour cette clé.",
-                            "`listDependencies()` — les clés enregistrées, pratique pour déboguer.",
-                            "`getServices()` — résout tous les providers et renvoie un objet `{ clé: instance }`.",
+                            "`register<T>(key, factory, scope = \"singleton\")` ajoute un provider après la construction.",
+                            "`resolve<T>(key)` / `getService<T>(key)` renvoie l'instance.",
+                            "`isRegistered(key)` `true` si un provider existe pour cette clé.",
+                            "`listDependencies()` les clés enregistrées, pratique pour déboguer.",
+                            "`getServices()` résout tous les providers et renvoie un objet `{ clé: instance }`.",
                         ],
                     },
                 ],
@@ -352,7 +352,7 @@ export const diDoc: ModuleDocI18n = {
                         kind: "callout",
                         title: "Bon à savoir :",
                         text:
-                            "les clés sont converties en chaînes : une classe devient son nom et un symbole devient `Symbol(description)`. Deux symboles de même description entrent donc en collision — préférez des clés texte uniques.",
+                            "les clés sont converties en chaînes : une classe devient son nom et un symbole devient `Symbol(description)`. Deux symboles de même description entrent donc en collision préférez des clés texte uniques.",
                     },
                 ],
             },

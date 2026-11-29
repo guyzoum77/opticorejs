@@ -326,9 +326,9 @@ export const authenticationDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**PBKDF2** — at least 600 000 iterations for sha256 / sha3-256, 210 000 for sha512 / sha3-512 / blake2b512; key length and salt of at least 16 bytes; the salt must not contain `$`. `signedHash` holds `salt$hash`, the only value read at verification.",
-                            "**argon2id / bcrypt** — need the RSA key pair: the hash is signed (sha3-512) and the signature is verified before the password, so a hash modified in the database is rejected.",
-                            "`allowWeakParameters: true` (last argument) lifts the minimums — for tests only.",
+                            "**PBKDF2**  at least 600 000 iterations for sha256 / sha3-256, 210 000 for sha512 / sha3-512 / blake2b512; key length and salt of at least 16 bytes; the salt must not contain `$`. `signedHash` holds `salt$hash`, the only value read at verification.",
+                            "**argon2id / bcrypt**  need the RSA key pair: the hash is signed (sha3-512) and the signature is verified before the password, so a hash modified in the database is rejected.",
+                            "`allowWeakParameters: true` (last argument) lifts the minimums  for tests only.",
                         ],
                     },
                     {
@@ -468,9 +468,9 @@ export const authenticationDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**PBKDF2** — au moins 600 000 itérations en sha256 / sha3-256, 210 000 en sha512 / sha3-512 / blake2b512 ; longueur de clé et sel d'au moins 16 octets ; le sel ne doit pas contenir `$`. `signedHash` contient `salt$hash`, seule valeur lue à la vérification.",
-                            "**argon2id / bcrypt** — exigent la paire RSA : le hachage est signé (sha3-512) et la signature est vérifiée avant le mot de passe ; un hachage modifié en base est donc rejeté.",
-                            "`allowWeakParameters: true` (dernier argument) lève les minimums — à réserver aux tests.",
+                            "**PBKDF2**  au moins 600 000 itérations en sha256 / sha3-256, 210 000 en sha512 / sha3-512 / blake2b512 ; longueur de clé et sel d'au moins 16 octets ; le sel ne doit pas contenir `$`. `signedHash` contient `salt$hash`, seule valeur lue à la vérification.",
+                            "**argon2id / bcrypt**  exigent la paire RSA : le hachage est signé (sha3-512) et la signature est vérifiée avant le mot de passe ; un hachage modifié en base est donc rejeté.",
+                            "`allowWeakParameters: true` (dernier argument) lève les minimums  à réserver aux tests.",
                         ],
                     },
                     {

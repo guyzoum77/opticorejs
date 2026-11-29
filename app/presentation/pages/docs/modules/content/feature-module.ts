@@ -127,7 +127,7 @@ export const featureModuleDoc: ModuleDocI18n = {
         title: "Feature modules",
         lede:
             "`opticore-feature-component` is the interactive generator that scaffolds a whole business feature in `src/features/<name>/` " +
-            "— entities, use cases, ports, adapters and routes — and registers its router for you.",
+            " entities, use cases, ports, adapters and routes  and registers its router for you.",
         packages: ["opticore-feature-component"],
         sections: [
             {
@@ -159,10 +159,10 @@ export const featureModuleDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**OptiCoreJs CLEAN Module** (recommended) — Clean Architecture with domain, application and infrastructure layers.",
-                            "**MVC Architecture** — models, views, controllers and routes.",
-                            "**Layered Architecture** — the classic N-tier layout: entities, DTOs, repositories, services, controllers.",
-                            "**Build your own architecture** — create folders and files one by one (see below).",
+                            "**OptiCoreJs CLEAN Module** (recommended)  Clean Architecture with domain, application and infrastructure layers.",
+                            "**MVC Architecture**  models, views, controllers and routes.",
+                            "**Layered Architecture**  the classic N-tier layout: entities, DTOs, repositories, services, controllers.",
+                            "**Build your own architecture**  create folders and files one by one (see below).",
                         ],
                     },
                     {
@@ -174,9 +174,9 @@ export const featureModuleDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Full CLEAN Architecture component** (default) — the 13 files of the three layers at once.",
-                            "**CLEAN Architecture component by step** — the same 13 targets, each one confirmed with Yes / No; folders are only created for confirmed files.",
-                            "**Simple component** — a lightweight model / repository / service / controller / routes layout.",
+                            "**Full CLEAN Architecture component** (default)  the 13 files of the three layers at once.",
+                            "**CLEAN Architecture component by step**  the same 13 targets, each one confirmed with Yes / No; folders are only created for confirmed files.",
+                            "**Simple component**  a lightweight model / repository / service / controller / routes layout.",
                         ],
                     },
                 ],
@@ -252,11 +252,11 @@ export const featureModuleDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**controller** — asks for the method names.",
-                            "**service** — a class with methods, or a single function.",
-                            "**dto** and **entity** — fields typed as `name:type` pairs.",
-                            "**repository** — asks for the actions.",
-                            "**route** — creates `<name>.route.ts`.",
+                            "**controller**  asks for the method names.",
+                            "**service**  a class with methods, or a single function.",
+                            "**dto** and **entity**  fields typed as `name:type` pairs.",
+                            "**repository**  asks for the actions.",
+                            "**route**  creates `<name>.route.ts`.",
                         ],
                     },
                 ],
@@ -268,7 +268,7 @@ export const featureModuleDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "The `opticore-feature-component/cli` entry point exposes `registerFeatureCommand(program)`, which adds the `feature` command to any Commander program — this is how `opticore feature` works.",
+                            "The `opticore-feature-component/cli` entry point exposes `registerFeatureCommand(program)`, which adds the `feature` command to any Commander program  this is how `opticore feature` works.",
                     },
                     { kind: "code", tabs: ["my-cli.ts"], codes: [embedCli] },
                 ],
@@ -279,7 +279,7 @@ export const featureModuleDoc: ModuleDocI18n = {
         title: "Modules feature",
         lede:
             "`opticore-feature-component` est le générateur interactif qui crée une feature métier complète dans `src/features/<nom>/` " +
-            "— entités, cas d'usage, ports, adapters et routes — et enregistre son routeur à votre place.",
+            " entités, cas d'usage, ports, adapters et routes  et enregistre son routeur à votre place.",
         packages: ["opticore-feature-component"],
         sections: [
             {
@@ -311,10 +311,10 @@ export const featureModuleDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**OptiCoreJs CLEAN Module** (recommandé) — Clean Architecture avec couches domaine, application et infrastructure.",
-                            "**MVC Architecture** — modèles, vues, contrôleurs et routes.",
-                            "**Layered Architecture** — l'organisation N-tiers classique : entités, DTO, repositories, services, contrôleurs.",
-                            "**Build your own architecture** — vous créez dossiers et fichiers un par un (voir plus bas).",
+                            "**OptiCoreJs CLEAN Module** (recommandé)  Clean Architecture avec couches domaine, application et infrastructure.",
+                            "**MVC Architecture**  modèles, vues, contrôleurs et routes.",
+                            "**Layered Architecture**  l'organisation N-tiers classique : entités, DTO, repositories, services, contrôleurs.",
+                            "**Build your own architecture**  vous créez dossiers et fichiers un par un (voir plus bas).",
                         ],
                     },
                     {
@@ -326,9 +326,9 @@ export const featureModuleDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Full CLEAN Architecture component** (par défaut) — les 13 fichiers des trois couches d'un coup.",
-                            "**CLEAN Architecture component by step** — les mêmes 13 cibles, chacune confirmée par Oui / Non ; les dossiers ne sont créés que pour les fichiers confirmés.",
-                            "**Simple component** — une organisation légère modèle / repository / service / contrôleur / routes.",
+                            "**Full CLEAN Architecture component** (par défaut)  les 13 fichiers des trois couches d'un coup.",
+                            "**CLEAN Architecture component by step**  les mêmes 13 cibles, chacune confirmée par Oui / Non ; les dossiers ne sont créés que pour les fichiers confirmés.",
+                            "**Simple component**  une organisation légère modèle / repository / service / contrôleur / routes.",
                         ],
                     },
                 ],
@@ -404,11 +404,11 @@ export const featureModuleDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**controller** — demande les noms des méthodes.",
-                            "**service** — une classe avec méthodes, ou une fonction unique.",
-                            "**dto** et **entity** — des champs typés sous forme de paires `nom:type`.",
-                            "**repository** — demande les actions.",
-                            "**route** — crée `<nom>.route.ts`.",
+                            "**controller**  demande les noms des méthodes.",
+                            "**service**  une classe avec méthodes, ou une fonction unique.",
+                            "**dto** et **entity**  des champs typés sous forme de paires `nom:type`.",
+                            "**repository**  demande les actions.",
+                            "**route**  crée `<nom>.route.ts`.",
                         ],
                     },
                 ],
@@ -420,7 +420,7 @@ export const featureModuleDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Le point d'entrée `opticore-feature-component/cli` expose `registerFeatureCommand(program)`, qui ajoute la commande `feature` à n'importe quel programme Commander — c'est ainsi que fonctionne `opticore feature`.",
+                            "Le point d'entrée `opticore-feature-component/cli` expose `registerFeatureCommand(program)`, qui ajoute la commande `feature` à n'importe quel programme Commander  c'est ainsi que fonctionne `opticore feature`.",
                     },
                     { kind: "code", tabs: ["my-cli.ts"], codes: [embedCli] },
                 ],

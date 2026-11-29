@@ -130,10 +130,10 @@ export function Config() {
                     <SyntaxCodeBlock tabs={["config.service.ts"]} codes={[configServiceExample]} />
                     <ul>
                         <li>
-                            <code>getEnvironmentValue(envPath)</code> — {t.config_ex_service_get}
+                            <code>getEnvironmentValue(envPath)</code>  {t.config_ex_service_get}
                         </li>
                         <li>
-                            <code>env.appHost / env.appPort / env.dataBaseName</code> —{" "}
+                            <code>env.appHost / env.appPort / env.dataBaseName</code> {" "}
                             {t.config_ex_service_fields}
                         </li>
                     </ul>
@@ -145,23 +145,23 @@ export function Config() {
                     <SyntaxCodeBlock tabs={["env.ts"]} codes={[envVarsExample]} />
                     <ul>
                         <li>
-                            <code>appHost / appPort</code> — {t.config_ex_env_app}
+                            <code>appHost / appPort</code>  {t.config_ex_env_app}
                         </li>
                         <li>
                             <code>dataBaseHost / ...Port / ...User / ...Password / ...Name</code>{" "}
-                            — {t.config_ex_env_db}
+                             {t.config_ex_env_db}
                         </li>
                         <li>
-                            <code>defaultLocal / apiVersion</code> — {t.config_ex_env_locale}
+                            <code>defaultLocal / apiVersion</code>  {t.config_ex_env_locale}
                         </li>
                         <li>
-                            <code>logLevelInfo / logFileEnabled</code> — {t.config_ex_env_log}
+                            <code>logLevelInfo / logFileEnabled</code>  {t.config_ex_env_log}
                         </li>
                         <li>
-                            <code>hmrEnabled / hmrDebounceMs</code> — {t.config_ex_env_hmr}
+                            <code>hmrEnabled / hmrDebounceMs</code>  {t.config_ex_env_hmr}
                         </li>
                         <li>
-                            <code>profileWebToolbar</code> — {t.config_ex_env_toolbar}
+                            <code>profileWebToolbar</code>  {t.config_ex_env_toolbar}
                         </li>
                     </ul>
 
@@ -172,11 +172,11 @@ export function Config() {
                     <SyntaxCodeBlock tabs={["yaml.ts"]} codes={[yamlExample]} />
                     <ul>
                         <li>
-                            <code>new YamlParsing(env.defaultLocal, envPath)</code> —{" "}
+                            <code>new YamlParsing(env.defaultLocal, envPath)</code> {" "}
                             {t.config_ex_yaml_ctor}
                         </li>
                         <li>
-                            <code>yaml.readFile(environment.corsOptions)</code> —{" "}
+                            <code>yaml.readFile(environment.corsOptions)</code> {" "}
                             {t.config_ex_yaml_read}
                         </li>
                     </ul>
@@ -191,22 +191,22 @@ export function Config() {
                     />
                     <ul>
                         <li>
-                            <code>locationTranslationFile: ["utils", "translations"]</code> —{" "}
+                            <code>locationTranslationFile: ["utils", "translations"]</code> {" "}
                             {t.config_ex_i18n_location}
                         </li>
                         <li>
-                            <code>localLang: "en"</code> — {t.config_ex_i18n_locallang}
+                            <code>localLang: "en"</code>  {t.config_ex_i18n_locallang}
                         </li>
                         <li>
-                            <code>translate({"{"} key, localeLanguage, params {"}"})</code> —{" "}
+                            <code>translate({"{"} key, localeLanguage, params {"}"})</code> {" "}
                             {t.config_ex_i18n_translate}
                         </li>
                         <li>
-                            <code>TranslationLoader.loadTranslations(dir)</code> —{" "}
+                            <code>TranslationLoader.loadTranslations(dir)</code> {" "}
                             {t.config_ex_i18n_load}
                         </li>
                         <li>
-                            <code>TranslationLoader.t(key, locale, params)</code> —{" "}
+                            <code>TranslationLoader.t(key, locale, params)</code> {" "}
                             {t.config_ex_i18n_t}
                         </li>
                     </ul>

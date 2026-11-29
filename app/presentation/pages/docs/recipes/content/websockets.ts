@@ -192,9 +192,9 @@ export const websocketsRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`serverAttachments` — `{ name, enabledBy?, attach(server, context) }`: `attach` receives the `http.Server` and the context (environment, Express app...).",
-                            "`enabledBy: \"REALTIME_ENABLED\"` — the attachment is skipped when this variable is `\"false\"`; unset or any other value keeps it on.",
-                            "`shutdown: [closeRealtime]` — on SIGINT / SIGTERM the sockets are closed before the process exits.",
+                            "`serverAttachments`  `{ name, enabledBy?, attach(server, context) }`: `attach` receives the `http.Server` and the context (environment, Express app...).",
+                            "`enabledBy: \"REALTIME_ENABLED\"`  the attachment is skipped when this variable is `\"false\"`; unset or any other value keeps it on.",
+                            "`shutdown: [closeRealtime]`  on SIGINT / SIGTERM the sockets are closed before the process exits.",
                         ],
                     },
                     {
@@ -286,9 +286,9 @@ export const websocketsRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`serverAttachments` — `{ name, enabledBy?, attach(server, context) }` : `attach` reçoit le `http.Server` et le contexte (environnement, application Express...).",
-                            "`enabledBy: \"REALTIME_ENABLED\"` — l'attachement est ignoré quand cette variable vaut `\"false\"` ; absente ou avec une autre valeur, il reste actif.",
-                            "`shutdown: [closeRealtime]` — sur SIGINT / SIGTERM, les sockets sont fermées avant la sortie du processus.",
+                            "`serverAttachments`  `{ name, enabledBy?, attach(server, context) }` : `attach` reçoit le `http.Server` et le contexte (environnement, application Express...).",
+                            "`enabledBy: \"REALTIME_ENABLED\"`  l'attachement est ignoré quand cette variable vaut `\"false\"` ; absente ou avec une autre valeur, il reste actif.",
+                            "`shutdown: [closeRealtime]`  sur SIGINT / SIGTERM, les sockets sont fermées avant la sortie du processus.",
                         ],
                     },
                     {

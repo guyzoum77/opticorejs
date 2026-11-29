@@ -137,7 +137,7 @@ export const dockerRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`OPTICORE_HMR_CHILD=1` — the template's `webServerOptions` provider always passes `hotReload` options, which would start the hot reload supervisor inside the container; this variable tells the web app it is already the supervised process (pm2 sets it too).",
+                            "`OPTICORE_HMR_CHILD=1`  the template's `webServerOptions` provider always passes `hotReload` options, which would start the hot reload supervisor inside the container; this variable tells the web app it is already the supervised process (pm2 sets it too).",
                             "`npm ci` keeps the dev dependencies: `tsx` is a devDependency of the template. To use `npm ci --omit=dev`, move `tsx` to `dependencies` first.",
                             "`COPY --chown=node:node` lets the app write `logs/` and the profiler cache as the `node` user.",
                             "`.dockerignore` keeps the local `.env` files, logs and caches out of the image: no secret is baked in.",
@@ -172,9 +172,9 @@ export const dockerRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`APP_HOST=0.0.0.0` — inside a container, listening on `localhost` would not be reachable from the host.",
-                            "`DATA_BASE_HOST=postgres` — the name of the Compose service.",
-                            "`HMR_ENABLED=false` and `PROFILE_WEB_TOOL_BAR=false` — no file watching, no debug toolbar.",
+                            "`APP_HOST=0.0.0.0`  inside a container, listening on `localhost` would not be reachable from the host.",
+                            "`DATA_BASE_HOST=postgres`  the name of the Compose service.",
+                            "`HMR_ENABLED=false` and `PROFILE_WEB_TOOL_BAR=false`  no file watching, no debug toolbar.",
                         ],
                     },
                 ],
@@ -230,7 +230,7 @@ export const dockerRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`OPTICORE_HMR_CHILD=1` — le provider `webServerOptions` du template passe toujours des options `hotReload`, ce qui démarrerait le superviseur de rechargement à chaud dans le conteneur ; cette variable indique à l'application web qu'elle est déjà le processus supervisé (pm2 la définit aussi).",
+                            "`OPTICORE_HMR_CHILD=1`  le provider `webServerOptions` du template passe toujours des options `hotReload`, ce qui démarrerait le superviseur de rechargement à chaud dans le conteneur ; cette variable indique à l'application web qu'elle est déjà le processus supervisé (pm2 la définit aussi).",
                             "`npm ci` garde les dépendances de développement : `tsx` est une devDependency du template. Pour utiliser `npm ci --omit=dev`, déplacez d'abord `tsx` dans `dependencies`.",
                             "`COPY --chown=node:node` permet à l'application d'écrire `logs/` et le cache du profiler sous l'utilisateur `node`.",
                             "`.dockerignore` garde les fichiers `.env` locaux, les logs et les caches hors de l'image : aucun secret n'y est figé.",
@@ -265,9 +265,9 @@ export const dockerRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`APP_HOST=0.0.0.0` — dans un conteneur, écouter sur `localhost` ne serait pas joignable depuis l'hôte.",
-                            "`DATA_BASE_HOST=postgres` — le nom du service Compose.",
-                            "`HMR_ENABLED=false` et `PROFILE_WEB_TOOL_BAR=false` — pas de surveillance de fichiers, pas de barre de debug.",
+                            "`APP_HOST=0.0.0.0`  dans un conteneur, écouter sur `localhost` ne serait pas joignable depuis l'hôte.",
+                            "`DATA_BASE_HOST=postgres`  le nom du service Compose.",
+                            "`HMR_ENABLED=false` et `PROFILE_WEB_TOOL_BAR=false`  pas de surveillance de fichiers, pas de barre de debug.",
                         ],
                     },
                 ],

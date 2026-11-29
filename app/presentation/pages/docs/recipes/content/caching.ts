@@ -138,10 +138,10 @@ export const cachingRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Response cache** — `GET /books` and `GET /books/:id` answered from memory, with `X-Cache-*` headers.",
-                            "**Invalidation** — the cached book responses are dropped after every write.",
-                            "**HTTP client cache** — book details fetched from the Open Library API once per ISBN and per day.",
-                            "**Key/value cache** — an expensive computation memoised with `getOrSet()`.",
+                            "**Response cache**  `GET /books` and `GET /books/:id` answered from memory, with `X-Cache-*` headers.",
+                            "**Invalidation**  the cached book responses are dropped after every write.",
+                            "**HTTP client cache**  book details fetched from the Open Library API once per ISBN and per day.",
+                            "**Key/value cache**  an expensive computation memoised with `getOrSet()`.",
                         ],
                     },
                 ],
@@ -154,7 +154,7 @@ export const cachingRecipe: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "`opticore-cache` loads its `CACHE_*` variables with `dotenv` when it is imported, from the **`.env` file at the project root** — not from " +
+                            "`opticore-cache` loads its `CACHE_*` variables with `dotenv` when it is imported, from the **`.env` file at the project root**  not from " +
                             "`config/env/.env`, which is only loaded later when the web server starts. Create this root file:",
                     },
                     { kind: "code", tabs: [".env"], codes: [rootEnv], lang: "sh" },
@@ -186,7 +186,7 @@ export const cachingRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "Only `GET` requests answered with `res.json()` and a 2xx status are stored — which is what `opticore-router` sends.",
+                            "Only `GET` requests answered with `res.json()` and a 2xx status are stored  which is what `opticore-router` sends.",
                             "Requests with an `Authorization` or `Cookie` header are never served from the shared cache, and neither are responses that set a cookie or carry `Cache-Control: private / no-store / no-cache`.",
                             "`x-cache-bypass: true` or `x-no-cache: true` skips the cache for one request.",
                             "Use `CacheMiddleware` rather than `SCacheMiddleware.cacheMiddleware()` here: the latter creates its own repository and does not accept `keyGenerator`, so you could not invalidate what it stores.",
@@ -272,10 +272,10 @@ export const cachingRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Cache de réponses** — `GET /books` et `GET /books/:id` servis depuis la mémoire, avec des en-têtes `X-Cache-*`.",
-                            "**Invalidation** — les réponses de livres en cache sont supprimées après chaque écriture.",
-                            "**Cache du client HTTP** — les détails d'un livre récupérés auprès de l'API Open Library une fois par ISBN et par jour.",
-                            "**Cache clé/valeur** — un calcul coûteux mémorisé avec `getOrSet()`.",
+                            "**Cache de réponses**  `GET /books` et `GET /books/:id` servis depuis la mémoire, avec des en-têtes `X-Cache-*`.",
+                            "**Invalidation**  les réponses de livres en cache sont supprimées après chaque écriture.",
+                            "**Cache du client HTTP**  les détails d'un livre récupérés auprès de l'API Open Library une fois par ISBN et par jour.",
+                            "**Cache clé/valeur**  un calcul coûteux mémorisé avec `getOrSet()`.",
                         ],
                     },
                 ],
@@ -288,7 +288,7 @@ export const cachingRecipe: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "`opticore-cache` charge ses variables `CACHE_*` avec `dotenv` dès son import, depuis le **fichier `.env` à la racine du projet** — et non depuis " +
+                            "`opticore-cache` charge ses variables `CACHE_*` avec `dotenv` dès son import, depuis le **fichier `.env` à la racine du projet**  et non depuis " +
                             "`config/env/.env`, qui n'est chargé que plus tard, au démarrage du serveur web. Créez ce fichier à la racine :",
                     },
                     { kind: "code", tabs: [".env"], codes: [rootEnv], lang: "sh" },
@@ -320,7 +320,7 @@ export const cachingRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "Seules les requêtes `GET` qui répondent par `res.json()` avec un code 2xx sont stockées — c'est ce qu'envoie `opticore-router`.",
+                            "Seules les requêtes `GET` qui répondent par `res.json()` avec un code 2xx sont stockées  c'est ce qu'envoie `opticore-router`.",
                             "Une requête avec un en-tête `Authorization` ou `Cookie` n'est jamais servie depuis le cache partagé, pas plus qu'une réponse qui pose un cookie ou porte `Cache-Control: private / no-store / no-cache`.",
                             "`x-cache-bypass: true` ou `x-no-cache: true` contourne le cache pour une requête.",
                             "Utilisez ici `CacheMiddleware` plutôt que `SCacheMiddleware.cacheMiddleware()` : ce dernier crée son propre repository et n'accepte pas `keyGenerator`, vous ne pourriez donc pas invalider ce qu'il stocke.",

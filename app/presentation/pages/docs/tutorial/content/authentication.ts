@@ -395,7 +395,7 @@ export const authenticationStep: ModuleDocI18n = {
                         kind: "p",
                         text:
                             "The template's `config/env/.env` already has empty `JWT_ACCESS_SECRET` and `JWT_ACCESS_EXPIRES_IN` keys. Generate a random secret " +
-                            "of at least 32 bytes — `opticore-jwt` refuses to sign with a shorter HMAC key — and fill both keys:",
+                            "of at least 32 bytes  `opticore-jwt` refuses to sign with a shorter HMAC key  and fill both keys:",
                     },
                     { kind: "code", tabs: ["shell", "config/env/.env"], codes: [envSecret, envFile], lang: "sh" },
                     {
@@ -457,7 +457,7 @@ export const authenticationStep: ModuleDocI18n = {
                         items: [
                             "`hashPassword()` never throws: when it refuses the parameters it resolves `undefined`, hence the check.",
                             "`verifyHashPassword()` only reads the stored `salt$hash` (second argument) for PBKDF2 and compares in constant time.",
-                            "`JWToken.sign(payload, secret, \"HS256\", \"sha256\", { expiresIn })`: for HS256 the HMAC digest is `sha256` — pass the same one to `verify()`.",
+                            "`JWToken.sign(payload, secret, \"HS256\", \"sha256\", { expiresIn })`: for HS256 the HMAC digest is `sha256`  pass the same one to `verify()`.",
                             "An unknown email and a wrong password both return `null`: the API answers the same `401` so it does not reveal which accounts exist.",
                         ],
                     },
@@ -490,8 +490,8 @@ export const authenticationStep: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "The guard is a plain Express middleware. It reads the `Authorization: Bearer <token>` header, verifies the token — `JWToken.verify()` " +
-                            "never throws, it returns `VALID`, `EXPIRED` or `INVALID` — and answers `401` unless the token is valid. On success the account id is " +
+                            "The guard is a plain Express middleware. It reads the `Authorization: Bearer <token>` header, verifies the token  `JWToken.verify()` " +
+                            "never throws, it returns `VALID`, `EXPIRED` or `INVALID`  and answers `401` unless the token is valid. On success the account id is " +
                             "kept in `res.locals.userId` for the next handlers:",
                     },
                     { kind: "code", tabs: ["src/helpers/middleware/auth.guard.ts"], codes: [guard] },
@@ -571,7 +571,7 @@ export const authenticationStep: ModuleDocI18n = {
                         kind: "p",
                         text:
                             "Le `config/env/.env` du template contient déjà les clés vides `JWT_ACCESS_SECRET` et `JWT_ACCESS_EXPIRES_IN`. Générez un secret aléatoire " +
-                            "d'au moins 32 octets — `opticore-jwt` refuse de signer avec une clé HMAC plus courte — et remplissez les deux clés :",
+                            "d'au moins 32 octets  `opticore-jwt` refuse de signer avec une clé HMAC plus courte  et remplissez les deux clés :",
                     },
                     { kind: "code", tabs: ["shell", "config/env/.env"], codes: [envSecret, envFile], lang: "sh" },
                     {
@@ -633,7 +633,7 @@ export const authenticationStep: ModuleDocI18n = {
                         items: [
                             "`hashPassword()` ne lève jamais d'erreur : s'il refuse les paramètres, il renvoie `undefined`, d'où la vérification.",
                             "`verifyHashPassword()` ne lit que le `sel$empreinte` stocké (deuxième argument) en PBKDF2 et compare en temps constant.",
-                            "`JWToken.sign(payload, secret, \"HS256\", \"sha256\", { expiresIn })` : en HS256, le condensat HMAC est `sha256` — passez le même à `verify()`.",
+                            "`JWToken.sign(payload, secret, \"HS256\", \"sha256\", { expiresIn })` : en HS256, le condensat HMAC est `sha256`  passez le même à `verify()`.",
                             "Un e-mail inconnu et un mauvais mot de passe renvoient tous deux `null` : l'API répond le même `401` pour ne pas révéler quels comptes existent.",
                         ],
                     },
@@ -666,8 +666,8 @@ export const authenticationStep: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "La garde est un simple middleware Express. Elle lit l'en-tête `Authorization: Bearer <token>`, vérifie le jeton — `JWToken.verify()` " +
-                            "ne lève jamais d'erreur, il renvoie `VALID`, `EXPIRED` ou `INVALID` — et répond `401` si le jeton n'est pas valide. En cas de succès, l'id " +
+                            "La garde est un simple middleware Express. Elle lit l'en-tête `Authorization: Bearer <token>`, vérifie le jeton  `JWToken.verify()` " +
+                            "ne lève jamais d'erreur, il renvoie `VALID`, `EXPIRED` ou `INVALID`  et répond `401` si le jeton n'est pas valide. En cas de succès, l'id " +
                             "du compte est gardé dans `res.locals.userId` pour les handlers suivants :",
                     },
                     { kind: "code", tabs: ["src/helpers/middleware/auth.guard.ts"], codes: [guard] },

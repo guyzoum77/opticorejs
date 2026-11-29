@@ -118,10 +118,10 @@ export const loggingDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`success({ title?, message? })`, `info({ title?, message? })` — normal flow.",
-                            "`warn({ title?, message })` and `deprecation({ title?, message })` — things that will need attention.",
-                            "`error({ message, title?, errorType?, stackTrace?, httpCodeValue? })` — failures, with the stack and the HTTP status.",
-                            "`debug(message)` — skipped when the environment is `production`.",
+                            "`success({ title?, message? })`, `info({ title?, message? })` normal flow.",
+                            "`warn({ title?, message })` and `deprecation({ title?, message })` things that will need attention.",
+                            "`error({ message, title?, errorType?, stackTrace?, httpCodeValue? })` failures, with the stack and the HTTP status.",
+                            "`debug(message)` skipped when the environment is `production`.",
                         ],
                     },
                 ],
@@ -139,12 +139,12 @@ export const loggingDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`logLevels` — filter of emitted levels (`INFO`, `WARN`, `ERROR`, `DEBUG`, `SUCCESS`, `DEPRECATION`, exposed by `logLevelsConstant`).",
-                            "`transports.file` — `{ enabled, path, maxSizeMB?, rotate? }`; when the file reaches `maxSizeMB` it is archived as `app-<timestamp>.log`.",
-                            "`transports.console` — `{ enabled }`, coloured output.",
-                            "`transports.remote` — `{ enabled, endpoint }`; each entry is POSTed as `{ message }` (5 s timeout, no redirects, errors swallowed). Defaults to `LOG_ENVIRONMENT_REMOTE_ENDPOINT`.",
-                            "`environment` — defaults to `LOG_ENVIRONMENT`, then `NODE_ENV`, then `development`.",
-                            "`format(timestamp, level, title, errorType, stackTrace, message, httpCode)` — custom console format.",
+                            "`logLevels` filter of emitted levels (`INFO`, `WARN`, `ERROR`, `DEBUG`, `SUCCESS`, `DEPRECATION`, exposed by `logLevelsConstant`).",
+                            "`transports.file` `{ enabled, path, maxSizeMB?, rotate? }`; when the file reaches `maxSizeMB` it is archived as `app-<timestamp>.log`.",
+                            "`transports.console` `{ enabled }`, coloured output.",
+                            "`transports.remote` `{ enabled, endpoint }`; each entry is POSTed as `{ message }` (5 s timeout, no redirects, errors swallowed). Defaults to `LOG_ENVIRONMENT_REMOTE_ENDPOINT`.",
+                            "`environment` defaults to `LOG_ENVIRONMENT`, then `NODE_ENV`, then `development`.",
+                            "`format(timestamp, level, title, errorType, stackTrace, message, httpCode)` custom console format.",
                         ],
                     },
                     { kind: "h3", text: "Use case: production configuration" },
@@ -168,7 +168,7 @@ export const loggingDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Every value is sanitised before being written: newlines become a literal `\\n`, control characters are escaped, and secrets are replaced by `***` — " +
+                            "Every value is sanitised before being written: newlines become a literal `\\n`, control characters are escaped, and secrets are replaced by `***` " +
                             "credentials in URLs, `Bearer` / `Basic` headers, JWTs, `password=`, `token:`... This blocks log injection and keeps tokens out of your log files.",
                     },
                     { kind: "code", tabs: ["sanitize.ts"], codes: [sanitize] },
@@ -232,10 +232,10 @@ export const loggingDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`success({ title?, message? })`, `info({ title?, message? })` — déroulement normal.",
-                            "`warn({ title?, message })` et `deprecation({ title?, message })` — points qui demanderont de l'attention.",
-                            "`error({ message, title?, errorType?, stackTrace?, httpCodeValue? })` — échecs, avec la pile d'appels et le code HTTP.",
-                            "`debug(message)` — ignoré quand l'environnement vaut `production`.",
+                            "`success({ title?, message? })`, `info({ title?, message? })` déroulement normal.",
+                            "`warn({ title?, message })` et `deprecation({ title?, message })` points qui demanderont de l'attention.",
+                            "`error({ message, title?, errorType?, stackTrace?, httpCodeValue? })` échecs, avec la pile d'appels et le code HTTP.",
+                            "`debug(message)` ignoré quand l'environnement vaut `production`.",
                         ],
                     },
                 ],
@@ -253,12 +253,12 @@ export const loggingDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`logLevels` — filtre des niveaux émis (`INFO`, `WARN`, `ERROR`, `DEBUG`, `SUCCESS`, `DEPRECATION`, exposés par `logLevelsConstant`).",
-                            "`transports.file` — `{ enabled, path, maxSizeMB?, rotate? }` ; quand le fichier atteint `maxSizeMB`, il est archivé en `app-<timestamp>.log`.",
-                            "`transports.console` — `{ enabled }`, sortie en couleur.",
-                            "`transports.remote` — `{ enabled, endpoint }` ; chaque entrée est envoyée en POST sous la forme `{ message }` (timeout de 5 s, sans redirection, erreurs ignorées). Par défaut `LOG_ENVIRONMENT_REMOTE_ENDPOINT`.",
-                            "`environment` — par défaut `LOG_ENVIRONMENT`, puis `NODE_ENV`, puis `development`.",
-                            "`format(timestamp, level, title, errorType, stackTrace, message, httpCode)` — format console personnalisé.",
+                            "`logLevels` filtre des niveaux émis (`INFO`, `WARN`, `ERROR`, `DEBUG`, `SUCCESS`, `DEPRECATION`, exposés par `logLevelsConstant`).",
+                            "`transports.file` `{ enabled, path, maxSizeMB?, rotate? }` ; quand le fichier atteint `maxSizeMB`, il est archivé en `app-<timestamp>.log`.",
+                            "`transports.console` `{ enabled }`, sortie en couleur.",
+                            "`transports.remote` `{ enabled, endpoint }` ; chaque entrée est envoyée en POST sous la forme `{ message }` (timeout de 5 s, sans redirection, erreurs ignorées). Par défaut `LOG_ENVIRONMENT_REMOTE_ENDPOINT`.",
+                            "`environment` par défaut `LOG_ENVIRONMENT`, puis `NODE_ENV`, puis `development`.",
+                            "`format(timestamp, level, title, errorType, stackTrace, message, httpCode)` format console personnalisé.",
                         ],
                     },
                     { kind: "h3", text: "Cas d'usage : configuration de production" },
@@ -282,7 +282,7 @@ export const loggingDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Chaque valeur est assainie avant écriture : les retours à la ligne deviennent un `\\n` littéral, les caractères de contrôle sont échappés et les secrets sont remplacés par `***` — " +
+                            "Chaque valeur est assainie avant écriture : les retours à la ligne deviennent un `\\n` littéral, les caractères de contrôle sont échappés et les secrets sont remplacés par `***` " +
                             "identifiants dans les URL, en-têtes `Bearer` / `Basic`, JWT, `password=`, `token:`... Cela bloque l'injection de logs et garde les jetons hors de vos fichiers.",
                     },
                     { kind: "code", tabs: ["sanitize.ts"], codes: [sanitize] },

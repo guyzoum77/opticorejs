@@ -74,11 +74,13 @@ export function ApiLayout({ toc, children }: ApiLayoutProps) {
 
     useEffect(() => {
         const obs = new IntersectionObserver(
-            (entries) => {
-                const visible = entries
-                    .filter((e) => e.isIntersecting)
-                    .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-                if (visible.length) setActiveId(visible[0].target.id);
+            (entries: IntersectionObserverEntry[]): void => {
+                const visible: IntersectionObserverEntry[] = entries
+                    .filter((e: IntersectionObserverEntry): boolean => e.isIntersecting)
+                    .sort((a: IntersectionObserverEntry, b: IntersectionObserverEntry): number => a.boundingClientRect.top - b.boundingClientRect.top);
+                if (visible.length) {
+                    setActiveId(visible[0].target.id);
+                }
             },
             { rootMargin: "-80px 0px -70% 0px", threshold: 0 }
         );

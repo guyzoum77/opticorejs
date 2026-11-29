@@ -179,9 +179,9 @@ export const errorsDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**401** — `INVALID_CREDENTIALS`, `INVALID_REFRESH_TOKEN`, `REFRESH_TOKEN_REUSED`, `SOCIAL_AUTH_FAILED`, `UNAUTHORIZED`.",
-                            "**403** — `ACCOUNT_BANNED`, `ACCOUNT_INACTIVE`, `FORBIDDEN`.",
-                            "**409** — `SOCIAL_EMAIL_CONFLICT`.",
+                            "**401**  `INVALID_CREDENTIALS`, `INVALID_REFRESH_TOKEN`, `REFRESH_TOKEN_REUSED`, `SOCIAL_AUTH_FAILED`, `UNAUTHORIZED`.",
+                            "**403**  `ACCOUNT_BANNED`, `ACCOUNT_INACTIVE`, `FORBIDDEN`.",
+                            "**409**  `SOCIAL_EMAIL_CONFLICT`.",
                             "Any other code → the fallback (400).",
                         ],
                     },
@@ -221,10 +221,10 @@ export const errorsDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "Process — `uncaughtException`, `unhandledRejection`, `warning`, `processBeforeExit`, `exited`, `message`...",
-                            "Workers — `workerCreated`, `workerError`, `workerExited`, `workerMessage`.",
-                            "Signals — `sigtermSignalReceived`, `sighupSignalReceived`, `sigquitSignalReceived`, `sigusr2SignalReceived`, `sigbreakSignalReceived`, `resourceLimitSignalReceived` (SIGXCPU / SIGXFSZ, exit code `128 + n`).",
-                            "Server — `serverClosing`, `dropNewConnection`, `hostUndefined`, `portUndefined`, `hostPortUndefined`.",
+                            "Process  `uncaughtException`, `unhandledRejection`, `warning`, `processBeforeExit`, `exited`, `message`...",
+                            "Workers  `workerCreated`, `workerError`, `workerExited`, `workerMessage`.",
+                            "Signals  `sigtermSignalReceived`, `sighupSignalReceived`, `sigquitSignalReceived`, `sigusr2SignalReceived`, `sigbreakSignalReceived`, `resourceLimitSignalReceived` (SIGXCPU / SIGXFSZ, exit code `128 + n`).",
+                            "Server  `serverClosing`, `dropNewConnection`, `hostUndefined`, `portUndefined`, `hostPortUndefined`.",
                             "`CEvent` and `CEventNameError` hold the event names, `CErrorName` the error names (`EADDRINUSE`...), `CCodeError` the Node `ERR_*` codes.",
                         ],
                     },
@@ -249,11 +249,11 @@ export const errorsDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`JavaScriptErrors` — `evalError`, `rangeError`, `referenceError`, `syntaxError`, `typeError`, `uRIError`.",
-                            "`AssertionErrors` — `assertionError` and the JavaScript errors.",
-                            "`SystemErrors` — `eAcces`, `eAddrInUse`, `eConnRefused`, `eConnReset`, `eExist`, `eNoEnt`, `ePerm`, `ePipe`, `eTimedOut`...",
-                            "`OpenSSLErrors` — `errOsSLEvpUnsupported`, `errOsSLBadDecrypt`, `errOsSLWrongFinalBlockLength`.",
-                            "`InternalErrors` — `errInvalidArgType`, `errHttpHeadersSent`, `errStreamDestroyed`, `errTlsCertAltNameInvalid`...",
+                            "`JavaScriptErrors`  `evalError`, `rangeError`, `referenceError`, `syntaxError`, `typeError`, `uRIError`.",
+                            "`AssertionErrors`  `assertionError` and the JavaScript errors.",
+                            "`SystemErrors`  `eAcces`, `eAddrInUse`, `eConnRefused`, `eConnReset`, `eExist`, `eNoEnt`, `ePerm`, `ePipe`, `eTimedOut`...",
+                            "`OpenSSLErrors`  `errOsSLEvpUnsupported`, `errOsSLBadDecrypt`, `errOsSLWrongFinalBlockLength`.",
+                            "`InternalErrors`  `errInvalidArgType`, `errHttpHeadersSent`, `errStreamDestroyed`, `errTlsCertAltNameInvalid`...",
                         ],
                     },
                     { kind: "code", tabs: ["errors.ts"], codes: [stackTrace] },
@@ -342,9 +342,9 @@ export const errorsDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**401** — `INVALID_CREDENTIALS`, `INVALID_REFRESH_TOKEN`, `REFRESH_TOKEN_REUSED`, `SOCIAL_AUTH_FAILED`, `UNAUTHORIZED`.",
-                            "**403** — `ACCOUNT_BANNED`, `ACCOUNT_INACTIVE`, `FORBIDDEN`.",
-                            "**409** — `SOCIAL_EMAIL_CONFLICT`.",
+                            "**401**  `INVALID_CREDENTIALS`, `INVALID_REFRESH_TOKEN`, `REFRESH_TOKEN_REUSED`, `SOCIAL_AUTH_FAILED`, `UNAUTHORIZED`.",
+                            "**403**  `ACCOUNT_BANNED`, `ACCOUNT_INACTIVE`, `FORBIDDEN`.",
+                            "**409**  `SOCIAL_EMAIL_CONFLICT`.",
                             "Tout autre code → la valeur de repli (400).",
                         ],
                     },
@@ -384,10 +384,10 @@ export const errorsDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "Processus — `uncaughtException`, `unhandledRejection`, `warning`, `processBeforeExit`, `exited`, `message`...",
-                            "Workers — `workerCreated`, `workerError`, `workerExited`, `workerMessage`.",
-                            "Signaux — `sigtermSignalReceived`, `sighupSignalReceived`, `sigquitSignalReceived`, `sigusr2SignalReceived`, `sigbreakSignalReceived`, `resourceLimitSignalReceived` (SIGXCPU / SIGXFSZ, code de sortie `128 + n`).",
-                            "Serveur — `serverClosing`, `dropNewConnection`, `hostUndefined`, `portUndefined`, `hostPortUndefined`.",
+                            "Processus  `uncaughtException`, `unhandledRejection`, `warning`, `processBeforeExit`, `exited`, `message`...",
+                            "Workers  `workerCreated`, `workerError`, `workerExited`, `workerMessage`.",
+                            "Signaux  `sigtermSignalReceived`, `sighupSignalReceived`, `sigquitSignalReceived`, `sigusr2SignalReceived`, `sigbreakSignalReceived`, `resourceLimitSignalReceived` (SIGXCPU / SIGXFSZ, code de sortie `128 + n`).",
+                            "Serveur  `serverClosing`, `dropNewConnection`, `hostUndefined`, `portUndefined`, `hostPortUndefined`.",
                             "`CEvent` et `CEventNameError` contiennent les noms d'événements, `CErrorName` les noms d'erreurs (`EADDRINUSE`...), `CCodeError` les codes `ERR_*` de Node.",
                         ],
                     },
@@ -412,11 +412,11 @@ export const errorsDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`JavaScriptErrors` — `evalError`, `rangeError`, `referenceError`, `syntaxError`, `typeError`, `uRIError`.",
-                            "`AssertionErrors` — `assertionError` et les erreurs JavaScript.",
-                            "`SystemErrors` — `eAcces`, `eAddrInUse`, `eConnRefused`, `eConnReset`, `eExist`, `eNoEnt`, `ePerm`, `ePipe`, `eTimedOut`...",
-                            "`OpenSSLErrors` — `errOsSLEvpUnsupported`, `errOsSLBadDecrypt`, `errOsSLWrongFinalBlockLength`.",
-                            "`InternalErrors` — `errInvalidArgType`, `errHttpHeadersSent`, `errStreamDestroyed`, `errTlsCertAltNameInvalid`...",
+                            "`JavaScriptErrors`  `evalError`, `rangeError`, `referenceError`, `syntaxError`, `typeError`, `uRIError`.",
+                            "`AssertionErrors`  `assertionError` et les erreurs JavaScript.",
+                            "`SystemErrors`  `eAcces`, `eAddrInUse`, `eConnRefused`, `eConnReset`, `eExist`, `eNoEnt`, `ePerm`, `ePipe`, `eTimedOut`...",
+                            "`OpenSSLErrors`  `errOsSLEvpUnsupported`, `errOsSLBadDecrypt`, `errOsSLWrongFinalBlockLength`.",
+                            "`InternalErrors`  `errInvalidArgType`, `errHttpHeadersSent`, `errStreamDestroyed`, `errTlsCertAltNameInvalid`...",
                         ],
                     },
                     { kind: "code", tabs: ["errors.ts"], codes: [stackTrace] },

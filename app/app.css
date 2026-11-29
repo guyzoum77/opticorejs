@@ -57,7 +57,7 @@
 }
 
 [data-theme="light"] {
-    --bg: #ffffff;
+    --bg: #f6f6f6;
     --bg-elev: color-mix(in oklab, var(--blue-50) 45%, white);
     --bg-elev-2: var(--blue-50);
     --bg-code: color-mix(in oklab, var(--blue-50) 70%, white);

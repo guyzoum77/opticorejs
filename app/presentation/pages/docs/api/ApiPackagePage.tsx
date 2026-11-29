@@ -41,7 +41,7 @@ export function ApiPackagePage({ pkg }: { pkg: ApiPackage }) {
                 {pkg.guide && (
                     <>
                         {" "}
-                        — {t.api_guide_a}
+                        {t.api_guide_a}
                         <Link to={pkg.guide} viewTransition style={{ color: "var(--accent)" }}>
                             {t.api_guide_b}
                         </Link>

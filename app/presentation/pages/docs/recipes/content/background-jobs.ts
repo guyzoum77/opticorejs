@@ -205,15 +205,15 @@ export const backgroundJobsRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**`intervals`** — a task every N milliseconds on this instance (`{ name, everyMs, enabledBy?, run }`). Never two runs at once; a failed run is logged; the WebServer stops them on shutdown.",
-                            "**`scheduledJobs`** — jobs at given times (cron), run by **your** scheduler: `defineScheduledJobs(scheduler, jobs, { name, enabledBy })` registers the jobs, then starts the scheduler.",
-                            "**`workers`** — a long-running loop (queue consumer, outbox, retries): `{ name, enabledBy?, start(context) }`.",
+                            "**`intervals`**  a task every N milliseconds on this instance (`{ name, everyMs, enabledBy?, run }`). Never two runs at once; a failed run is logged; the WebServer stops them on shutdown.",
+                            "**`scheduledJobs`**  jobs at given times (cron), run by **your** scheduler: `defineScheduledJobs(scheduler, jobs, { name, enabledBy })` registers the jobs, then starts the scheduler.",
+                            "**`workers`**  a long-running loop (queue consumer, outbox, retries): `{ name, enabledBy?, start(context) }`.",
                         ],
                     },
                     {
                         kind: "p",
                         text:
-                            "They run only in the process that serves requests — never in the hot reload supervisor — after the routes, the database and the dependencies. " +
+                            "They run only in the process that serves requests  never in the hot reload supervisor  after the routes, the database and the dependencies. " +
                             "`enabledBy: \"VAR\"` switches one off when `process.env.VAR === \"false\"` (unset or any other value keeps it on).",
                     },
                 ],
@@ -245,7 +245,7 @@ export const backgroundJobsRecipe: ModuleDocI18n = {
                         kind: "p",
                         text:
                             "The framework does not ship a cron engine: it accepts any scheduler that implements `IJobScheduler<TJob>` (`register(job)` and `start()`). " +
-                            "Here an adapter for `node-cron` 3 — its tasks are created stopped (`scheduled: false`) and started by `start()`:",
+                            "Here an adapter for `node-cron` 3  its tasks are created stopped (`scheduled: false`) and started by `start()`:",
                     },
                     { kind: "code", tabs: ["shell"], codes: [install], lang: "sh" },
                     {
@@ -332,15 +332,15 @@ export const backgroundJobsRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**`intervals`** — une tâche toutes les N millisecondes sur cette instance (`{ name, everyMs, enabledBy?, run }`). Jamais deux exécutions à la fois ; un échec est journalisé ; le WebServer les arrête à l'arrêt.",
-                            "**`scheduledJobs`** — des tâches à heures fixes (cron), exécutées par **votre** ordonnanceur : `defineScheduledJobs(scheduler, jobs, { name, enabledBy })` enregistre les tâches, puis démarre l'ordonnanceur.",
-                            "**`workers`** — une boucle de longue durée (consommateur de file, outbox, relances) : `{ name, enabledBy?, start(context) }`.",
+                            "**`intervals`**  une tâche toutes les N millisecondes sur cette instance (`{ name, everyMs, enabledBy?, run }`). Jamais deux exécutions à la fois ; un échec est journalisé ; le WebServer les arrête à l'arrêt.",
+                            "**`scheduledJobs`**  des tâches à heures fixes (cron), exécutées par **votre** ordonnanceur : `defineScheduledJobs(scheduler, jobs, { name, enabledBy })` enregistre les tâches, puis démarre l'ordonnanceur.",
+                            "**`workers`**  une boucle de longue durée (consommateur de file, outbox, relances) : `{ name, enabledBy?, start(context) }`.",
                         ],
                     },
                     {
                         kind: "p",
                         text:
-                            "Elles ne tournent que dans le processus qui sert les requêtes — jamais dans le superviseur du rechargement à chaud — après les routes, la base de données et les dépendances. " +
+                            "Elles ne tournent que dans le processus qui sert les requêtes  jamais dans le superviseur du rechargement à chaud  après les routes, la base de données et les dépendances. " +
                             "`enabledBy: \"VAR\"` en désactive une quand `process.env.VAR === \"false\"` (absente ou toute autre valeur la laisse active).",
                     },
                 ],
@@ -372,7 +372,7 @@ export const backgroundJobsRecipe: ModuleDocI18n = {
                         kind: "p",
                         text:
                             "Le framework ne fournit pas de moteur cron : il accepte tout ordonnanceur qui implémente `IJobScheduler<TJob>` (`register(job)` et `start()`). " +
-                            "Voici un adaptateur pour `node-cron` 3 — ses tâches sont créées arrêtées (`scheduled: false`) et démarrées par `start()` :",
+                            "Voici un adaptateur pour `node-cron` 3  ses tâches sont créées arrêtées (`scheduled: false`) et démarrées par `start()` :",
                     },
                     { kind: "code", tabs: ["shell"], codes: [install], lang: "sh" },
                     {

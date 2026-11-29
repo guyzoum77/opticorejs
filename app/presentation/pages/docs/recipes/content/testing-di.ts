@@ -79,7 +79,7 @@ export const testingDiRecipe: ModuleDocI18n = {
     en: {
         title: "Swap dependencies in tests",
         lede:
-            "Resolve your services from an `SContainer` and replace any of them in a test — a fake repository instead of PostgreSQL — " +
+            "Resolve your services from an `SContainer` and replace any of them in a test  a fake repository instead of PostgreSQL  " +
             "without touching the use case or the controller.",
         packages: ["opticore-dependency-inject"],
         sections: [
@@ -96,7 +96,7 @@ export const testingDiRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`new SContainer(language, dependencies)` — the language comes first; it is used for the container's own error messages.",
+                            "`new SContainer(language, dependencies)`  the language comes first; it is used for the container's own error messages.",
                             "**The first registration of a key wins**: the constructor skips a key already registered. Putting the overrides first is enough to replace a provider.",
                             "Singletons are built as soon as the container is created (and once): the use case receives the repository that was registered for its key at that moment.",
                         ],
@@ -112,7 +112,7 @@ export const testingDiRecipe: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "A factory receives the container when it runs: declare it as `(container?: SContainer) => ...` (the `TDependency` type declares `factory: () => any`, so the parameter must be optional).",
-                            "`scope: \"singleton\"` (default) — one instance per container; `\"transient\"` — a new value at every `resolve()`.",
+                            "`scope: \"singleton\"` (default)  one instance per container; `\"transient\"`  a new value at every `resolve()`.",
                             "`getService<T>(key)` and `resolve<T>(key)` both throw `Dependency with key '...' not found` for an unknown key; a dependency cycle throws `Circular dependency detected: A -> B -> A`.",
                         ],
                     },
@@ -162,7 +162,7 @@ export const testingDiRecipe: ModuleDocI18n = {
     fr: {
         title: "Remplacer des dépendances dans les tests",
         lede:
-            "Résoudre vos services depuis un `SContainer` et en remplacer n'importe lequel dans un test — un faux repository au lieu de PostgreSQL — " +
+            "Résoudre vos services depuis un `SContainer` et en remplacer n'importe lequel dans un test  un faux repository au lieu de PostgreSQL  " +
             "sans toucher au cas d'usage ni au contrôleur.",
         packages: ["opticore-dependency-inject"],
         sections: [
@@ -179,7 +179,7 @@ export const testingDiRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`new SContainer(langue, dépendances)` — la langue vient en premier ; elle sert aux messages d'erreur du conteneur.",
+                            "`new SContainer(langue, dépendances)`  la langue vient en premier ; elle sert aux messages d'erreur du conteneur.",
                             "**Le premier enregistrement d'une clé gagne** : le constructeur ignore une clé déjà enregistrée. Placer les remplacements en tête suffit à remplacer un provider.",
                             "Les singletons sont construits dès la création du conteneur (et une seule fois) : le cas d'usage reçoit le repository enregistré pour sa clé à ce moment-là.",
                         ],
@@ -195,7 +195,7 @@ export const testingDiRecipe: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "Une factory reçoit le conteneur quand elle s'exécute : déclarez-la `(container?: SContainer) => ...` (le type `TDependency` déclare `factory: () => any`, le paramètre doit donc être optionnel).",
-                            "`scope: \"singleton\"` (par défaut) — une instance par conteneur ; `\"transient\"` — une nouvelle valeur à chaque `resolve()`.",
+                            "`scope: \"singleton\"` (par défaut)  une instance par conteneur ; `\"transient\"`  une nouvelle valeur à chaque `resolve()`.",
                             "`getService<T>(key)` et `resolve<T>(key)` lèvent tous deux `Dependency with key '...' not found` pour une clé inconnue ; un cycle de dépendances lève `Circular dependency detected: A -> B -> A`.",
                         ],
                     },

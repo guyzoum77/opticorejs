@@ -258,8 +258,8 @@ type PostgresOptions = postgres.Options<any>;`,
     connection(): void;
 }`,
                 description: {
-                    en: "A health check: `connection()` connects, pings `DATA_BASE_NAME`, logs the result and closes the client — no client or `Db` is exposed. With `MONGO_SERVER=true` and `DATA_BASE_SERVER_URI` set, that URI (Atlas) is used as is.",
-                    fr: "Un contrôle de santé : `connection()` se connecte, envoie un ping sur `DATA_BASE_NAME`, journalise le résultat puis ferme le client — aucun client ni `Db` n'est exposé. Avec `MONGO_SERVER=true` et `DATA_BASE_SERVER_URI`, cette URI (Atlas) est utilisée telle quelle.",
+                    en: "A health check: `connection()` connects, pings `DATA_BASE_NAME`, logs the result and closes the client no client or `Db` is exposed. With `MONGO_SERVER=true` and `DATA_BASE_SERVER_URI` set, that URI (Atlas) is used as is.",
+                    fr: "Un contrôle de santé : `connection()` se connecte, envoie un ping sur `DATA_BASE_NAME`, journalise le résultat puis ferme le client aucun client ni `Db` n'est exposé. Avec `MONGO_SERVER=true` et `DATA_BASE_SERVER_URI`, cette URI (Atlas) est utilisée telle quelle.",
                 },
             },
             {
@@ -402,8 +402,8 @@ type PostgresOptions = postgres.Options<any>;`,
         groupKey: "sb_mod_data",
         guide: "/docs/modules/orm-orchestrator",
         summary: {
-            en: "Interactive CLI and API that generate models in the native format of Prisma, TypeORM, Drizzle, MikroORM or Sequelize — no runtime layer.",
-            fr: "CLI interactive et API qui génèrent des modèles au format natif de Prisma, TypeORM, Drizzle, MikroORM ou Sequelize — sans couche d'exécution.",
+            en: "Interactive CLI and API that generate models in the native format of Prisma, TypeORM, Drizzle, MikroORM or Sequelize no runtime layer.",
+            fr: "CLI interactive et API qui génèrent des modèles au format natif de Prisma, TypeORM, Drizzle, MikroORM ou Sequelize sans couche d'exécution.",
         },
         install: "npm install --save-dev opticore-orm-orchestrator",
         entries: [
@@ -457,8 +457,8 @@ function attachOrmCommands(cmd: Command): void;
 function forceOpticoreColors(): void;
 function handleOrmCliError(err: unknown): void;`,
                 description: {
-                    en: "From the `opticore-orm-orchestrator/cli` entry: mounts an `orm-orchestrator` sub-command (with `init`, `make:model`, `make:enum`, `list`) on your own commander program — this is how `opticore-cli` exposes it.",
-                    fr: "Depuis l'entrée `opticore-orm-orchestrator/cli` : monte une sous-commande `orm-orchestrator` (avec `init`, `make:model`, `make:enum`, `list`) sur votre propre programme commander — c'est ainsi qu'`opticore-cli` l'expose.",
+                    en: "From the `opticore-orm-orchestrator/cli` entry: mounts an `orm-orchestrator` sub-command (with `init`, `make:model`, `make:enum`, `list`) on your own commander program this is how `opticore-cli` exposes it.",
+                    fr: "Depuis l'entrée `opticore-orm-orchestrator/cli` : monte une sous-commande `orm-orchestrator` (avec `init`, `make:model`, `make:enum`, `list`) sur votre propre programme commander c'est ainsi qu'`opticore-cli` l'expose.",
                 },
             },
             {

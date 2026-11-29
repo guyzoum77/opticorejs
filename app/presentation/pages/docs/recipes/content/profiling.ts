@@ -94,7 +94,7 @@ export const profilingRecipe: ModuleDocI18n = {
     en: {
         title: "Profile requests and SQL queries",
         lede:
-            "See what each request does — time, memory, logs, exceptions and the SQL it runs — in the web debug toolbar, " +
+            "See what each request does  time, memory, logs, exceptions and the SQL it runs  in the web debug toolbar, " +
             "including the queries of `opticore-postgres`, which no preset covers.",
         packages: ["opticore-profiler", "opticore-webapp", "opticore-postgres", "opticore-mysqldb", "opticore-logger"],
         sections: [
@@ -112,10 +112,10 @@ export const profilingRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`allowedIps` — who may open the profiler pages (`127.0.0.1` and `::1` by default); anybody else gets a 404. Behind a proxy, set Express's `trust proxy`.",
-                            "`excludePaths` — never profiled (health checks, browser noise); `\"/x/*\"` matches a prefix.",
-                            "`retentionMs` — profiles older than this are purged after each write (24 hours by default).",
-                            "`routePrefix` — where the pages live (`/_profiler` by default).",
+                            "`allowedIps`  who may open the profiler pages (`127.0.0.1` and `::1` by default); anybody else gets a 404. Behind a proxy, set Express's `trust proxy`.",
+                            "`excludePaths`  never profiled (health checks, browser noise); `\"/x/*\"` matches a prefix.",
+                            "`retentionMs`  profiles older than this are purged after each write (24 hours by default).",
+                            "`routePrefix`  where the pages live (`/_profiler` by default).",
                         ],
                     },
                 ],
@@ -204,7 +204,7 @@ export const profilingRecipe: ModuleDocI18n = {
     fr: {
         title: "Profiler les requêtes et le SQL",
         lede:
-            "Voir ce que fait chaque requête — temps, mémoire, logs, exceptions et SQL exécuté — dans la barre de debug web, " +
+            "Voir ce que fait chaque requête  temps, mémoire, logs, exceptions et SQL exécuté  dans la barre de debug web, " +
             "y compris les requêtes d'`opticore-postgres`, qu'aucun preset ne couvre.",
         packages: ["opticore-profiler", "opticore-webapp", "opticore-postgres", "opticore-mysqldb", "opticore-logger"],
         sections: [
@@ -222,10 +222,10 @@ export const profilingRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`allowedIps` — qui peut ouvrir les pages du profiler (`127.0.0.1` et `::1` par défaut) ; les autres reçoivent une 404. Derrière un proxy, réglez `trust proxy` dans Express.",
-                            "`excludePaths` — jamais profilés (health checks, bruit du navigateur) ; `\"/x/*\"` correspond à un préfixe.",
-                            "`retentionMs` — les profils plus anciens sont purgés après chaque écriture (24 heures par défaut).",
-                            "`routePrefix` — où vivent les pages (`/_profiler` par défaut).",
+                            "`allowedIps`  qui peut ouvrir les pages du profiler (`127.0.0.1` et `::1` par défaut) ; les autres reçoivent une 404. Derrière un proxy, réglez `trust proxy` dans Express.",
+                            "`excludePaths`  jamais profilés (health checks, bruit du navigateur) ; `\"/x/*\"` correspond à un préfixe.",
+                            "`retentionMs`  les profils plus anciens sont purgés après chaque écriture (24 heures par défaut).",
+                            "`routePrefix`  où vivent les pages (`/_profiler` par défaut).",
                         ],
                     },
                 ],

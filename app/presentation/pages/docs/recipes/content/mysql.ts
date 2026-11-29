@@ -158,8 +158,8 @@ export const mysqlRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`OpticoreMySQLRepository` — `findAll`, `findOne`, `findUnique`, `create`, `update`, `delete` with a `where` object (`equals`, `contains`, `gt`, `gte`, `lt`, `lte`, `in`, `notIn`), `orderBy`, `take` and `skip`. Every value is bound as a parameter.",
-                            "`OptiCoreMySQLDriver` — `makeQuery(sql, values)` for any parameterised SQL statement, resolving `{ results, fields }`.",
+                            "`OpticoreMySQLRepository`  `findAll`, `findOne`, `findUnique`, `create`, `update`, `delete` with a `where` object (`equals`, `contains`, `gt`, `gte`, `lt`, `lte`, `in`, `notIn`), `orderBy`, `take` and `skip`. Every value is bound as a parameter.",
+                            "`OptiCoreMySQLDriver`  `makeQuery(sql, values)` for any parameterised SQL statement, resolving `{ results, fields }`.",
                         ],
                     },
                 ],
@@ -216,7 +216,7 @@ export const mysqlRecipe: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "Row types extend `RowDataPacket` (re-exported by `opticore-mysqldb`).",
-                            "Conditions on several columns are combined with `AND`; there is no `OR` and no join — use `makeQuery()` for those.",
+                            "Conditions on several columns are combined with `AND`; there is no `OR` and no join  use `makeQuery()` for those.",
                             "`findAll()` and `create()` log a database error and resolve `undefined` instead of throwing: the adapter turns `undefined` into an exception so a failure is never mistaken for an empty result.",
                             "`update()` and `delete()` refuse an empty `where`, and `take` / `skip` must be non-negative integers.",
                             "Only scalar values can be bound: `toColumns()` leaves out the fields that are not provided.",
@@ -281,8 +281,8 @@ export const mysqlRecipe: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`OpticoreMySQLRepository` — `findAll`, `findOne`, `findUnique`, `create`, `update`, `delete` avec un objet `where` (`equals`, `contains`, `gt`, `gte`, `lt`, `lte`, `in`, `notIn`), `orderBy`, `take` et `skip`. Chaque valeur est passée en paramètre.",
-                            "`OptiCoreMySQLDriver` — `makeQuery(sql, values)` pour n'importe quelle requête SQL paramétrée, qui résout `{ results, fields }`.",
+                            "`OpticoreMySQLRepository`  `findAll`, `findOne`, `findUnique`, `create`, `update`, `delete` avec un objet `where` (`equals`, `contains`, `gt`, `gte`, `lt`, `lte`, `in`, `notIn`), `orderBy`, `take` et `skip`. Chaque valeur est passée en paramètre.",
+                            "`OptiCoreMySQLDriver`  `makeQuery(sql, values)` pour n'importe quelle requête SQL paramétrée, qui résout `{ results, fields }`.",
                         ],
                     },
                 ],

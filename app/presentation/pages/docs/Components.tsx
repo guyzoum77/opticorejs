@@ -146,17 +146,17 @@ export function Components() {
                     <SyntaxCodeBlock tabs={["middlewares.ts"]} codes={[middlewaresExample]} />
                     <ul>
                         <li>
-                            <code>extends BaseMiddleware</code> — {t.comp_ex_mw_base}
+                            <code>extends BaseMiddleware</code>  {t.comp_ex_mw_base}
                         </li>
                         <li>
-                            <code>req.headers["x-request-id"] ??= ...</code> —{" "}
+                            <code>req.headers["x-request-id"] ??= ...</code> {" "}
                             {t.comp_ex_mw_nullish}
                         </li>
                         <li>
-                            <code>gateway.addMiddleware(...)</code> — {t.comp_ex_mw_add}
+                            <code>gateway.addMiddleware(...)</code>  {t.comp_ex_mw_add}
                         </li>
                         <li>
-                            <code>new RateLimitMiddleware(100, 60000)</code> —{" "}
+                            <code>new RateLimitMiddleware(100, 60000)</code> {" "}
                             {t.comp_ex_mw_ratelimit}
                         </li>
                     </ul>
@@ -171,11 +171,11 @@ export function Components() {
                     />
                     <ul>
                         <li>
-                            <code>server.on("request", ...)</code> — {t.comp_ex_int_onrequest}
+                            <code>server.on("request", ...)</code>  {t.comp_ex_int_onrequest}
                         </li>
                         <li>
                             <code>requestCallsEvent(req, res, host, port, ts, envPath, "en")</code>{" "}
-                            — {t.comp_ex_int_args}
+                             {t.comp_ex_int_args}
                         </li>
                     </ul>
 
@@ -186,15 +186,15 @@ export function Components() {
                     <SyntaxCodeBlock tabs={["invoice.router.ts"]} codes={[guardsExample]} />
                     <ul>
                         <li>
-                            <code>TAuthenticatorFunction&lt;ICustomContext&gt;</code> —{" "}
+                            <code>TAuthenticatorFunction&lt;ICustomContext&gt;</code> {" "}
                             {t.comp_ex_guard_type}
                         </li>
                         <li>
                             <code>passport.authenticate("jwt", {"{"} session: false {"}"})</code>{" "}
-                            — {t.comp_ex_guard_passport}
+                             {t.comp_ex_guard_passport}
                         </li>
                         <li>
-                            <code>routes(Controller, routes, jwtAuthenticator)</code> —{" "}
+                            <code>routes(Controller, routes, jwtAuthenticator)</code> {" "}
                             {t.comp_ex_guard_thirdarg}
                         </li>
                     </ul>
@@ -207,17 +207,17 @@ export function Components() {
                     <ul>
                         <li>
                             <code>new StackTraceError(message, name, status, isOperational)</code>{" "}
-                            — {t.comp_ex_err_stacktrace}
+                             {t.comp_ex_err_stacktrace}
                         </li>
                         <li>
-                            <code>new ServerListenEventError("en")</code> — {t.comp_ex_err_listen}
+                            <code>new ServerListenEventError("en")</code>  {t.comp_ex_err_listen}
                         </li>
                         <li>
-                            <code>event.uncaughtException / event.unhandledRejection</code> —{" "}
+                            <code>event.uncaughtException / event.unhandledRejection</code> {" "}
                             {t.comp_ex_err_event}
                         </li>
                         <li>
-                            <code>(reason, promise) =&gt; ...</code> — {t.comp_ex_err_rejection}
+                            <code>(reason, promise) =&gt; ...</code>  {t.comp_ex_err_rejection}
                         </li>
                     </ul>
 

@@ -167,10 +167,10 @@ export const ormDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**ORMs** — Prisma, TypeORM, Drizzle, MikroORM, Sequelize.",
-                            "**Providers** (Prisma, Drizzle, MikroORM) — postgresql, mysql, sqlite, sqlserver, mongodb.",
-                            "**Scalar types** — `string`, `number`, `boolean`, `Date`, `bigint`, `object`, `Buffer`, `float`, `decimal`, `enum`.",
-                            "**Relations** — ManyToOne, OneToMany, ManyToMany, OneToOne, with an optional inverse side.",
+                            "**ORMs**  Prisma, TypeORM, Drizzle, MikroORM, Sequelize.",
+                            "**Providers** (Prisma, Drizzle, MikroORM)  postgresql, mysql, sqlite, sqlserver, mongodb.",
+                            "**Scalar types**  `string`, `number`, `boolean`, `Date`, `bigint`, `object`, `Buffer`, `float`, `decimal`, `enum`.",
+                            "**Relations**  ManyToOne, OneToMany, ManyToMany, OneToOne, with an optional inverse side.",
                         ],
                     },
                     { kind: "code", tabs: ["commands"], codes: [commands], lang: "sh" },
@@ -216,11 +216,11 @@ export const ormDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Primary key** — Int autoincrement, String `cuid()`, String `uuid()` or none.",
-                            "**Timestamps** — optional `createdAt` / `updatedAt`.",
-                            "**Fields** — one per prompt; an empty name ends the loop and `?` prints the types table. Each field asks for a default, Unique? and Nullable? (precision and scale for `decimal`).",
-                            "**Relations** — the wizard asks the type, the target model and the inverse side; typing `relation` as a field name opens it too.",
-                            "**Alias** — an optional table name (`@@map`, `@Entity(\"posts\")`, ...).",
+                            "**Primary key**  Int autoincrement, String `cuid()`, String `uuid()` or none.",
+                            "**Timestamps**  optional `createdAt` / `updatedAt`.",
+                            "**Fields**  one per prompt; an empty name ends the loop and `?` prints the types table. Each field asks for a default, Unique? and Nullable? (precision and scale for `decimal`).",
+                            "**Relations**  the wizard asks the type, the target model and the inverse side; typing `relation` as a field name opens it too.",
+                            "**Alias**  an optional table name (`@@map`, `@Entity(\"posts\")`, ...).",
                             "If the model already exists, the command offers to **add properties** without overwriting the file.",
                         ],
                     },
@@ -234,10 +234,10 @@ export const ormDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`Prisma` — `model {}` blocks appended to `prisma/schema.prisma`.",
-                            "`TypeORM` / `MikroORM` — one `<kebab-name>.entity.ts` per model.",
-                            "`Drizzle` — a single schema file using `pgTable`, `mysqlTable` or `sqliteTable` depending on the provider (ManyToMany is not supported).",
-                            "`Sequelize` — one `<kebab-name>.model.ts` per model, an `index.ts` barrel and a join-table model for ManyToMany.",
+                            "`Prisma`  `model {}` blocks appended to `prisma/schema.prisma`.",
+                            "`TypeORM` / `MikroORM`  one `<kebab-name>.entity.ts` per model.",
+                            "`Drizzle`  a single schema file using `pgTable`, `mysqlTable` or `sqliteTable` depending on the provider (ManyToMany is not supported).",
+                            "`Sequelize`  one `<kebab-name>.model.ts` per model, an `index.ts` barrel and a join-table model for ManyToMany.",
                         ],
                     },
                 ],
@@ -285,10 +285,10 @@ export const ormDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`preview(model)` — returns the code without writing it.",
-                            "`writeModel(model)` — writes the files and returns their paths.",
-                            "`listModels()` — `{ name, file }[]` of the existing models.",
-                            "`addField(modelName, field)` / `addRelation(modelName, relation)` — extend an existing model.",
+                            "`preview(model)`  returns the code without writing it.",
+                            "`writeModel(model)`  writes the files and returns their paths.",
+                            "`listModels()`  `{ name, file }[]` of the existing models.",
+                            "`addField(modelName, field)` / `addRelation(modelName, relation)`  extend an existing model.",
                         ],
                     },
                     { kind: "h3", id: "embed-cli", text: "Embedding the commands in your own CLI" },
@@ -304,7 +304,7 @@ export const ormDoc: ModuleDocI18n = {
     fr: {
         title: "ORM Orchestrator",
         lede:
-            "`opticore-orm-orchestrator` est une CLI interactive qui génère vos modèles et entités dans le **format natif de votre ORM** — " +
+            "`opticore-orm-orchestrator` est une CLI interactive qui génère vos modèles et entités dans le **format natif de votre ORM**  " +
             "Prisma, TypeORM, Drizzle, MikroORM ou Sequelize. Elle n'ajoute aucune couche à l'exécution : les fichiers générés sont du code ORM classique, que vous possédez et modifiez librement.",
         packages: ["opticore-orm-orchestrator", "opticore-cli"],
         sections: [
@@ -322,10 +322,10 @@ export const ormDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**ORM** — Prisma, TypeORM, Drizzle, MikroORM, Sequelize.",
-                            "**Fournisseurs** (Prisma, Drizzle, MikroORM) — postgresql, mysql, sqlite, sqlserver, mongodb.",
-                            "**Types scalaires** — `string`, `number`, `boolean`, `Date`, `bigint`, `object`, `Buffer`, `float`, `decimal`, `enum`.",
-                            "**Relations** — ManyToOne, OneToMany, ManyToMany, OneToOne, avec un côté inverse optionnel.",
+                            "**ORM**  Prisma, TypeORM, Drizzle, MikroORM, Sequelize.",
+                            "**Fournisseurs** (Prisma, Drizzle, MikroORM)  postgresql, mysql, sqlite, sqlserver, mongodb.",
+                            "**Types scalaires**  `string`, `number`, `boolean`, `Date`, `bigint`, `object`, `Buffer`, `float`, `decimal`, `enum`.",
+                            "**Relations**  ManyToOne, OneToMany, ManyToMany, OneToOne, avec un côté inverse optionnel.",
                         ],
                     },
                     { kind: "code", tabs: ["commandes"], codes: [commands], lang: "sh" },
@@ -371,11 +371,11 @@ export const ormDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Clé primaire** — Int autoincrement, String `cuid()`, String `uuid()` ou aucune.",
-                            "**Horodatage** — `createdAt` / `updatedAt` en option.",
-                            "**Champs** — un par question ; un nom vide termine la saisie et `?` affiche la table des types. Chaque champ demande une valeur par défaut, Unique? et Nullable? (précision et échelle pour `decimal`).",
-                            "**Relations** — l'assistant demande le type, le modèle cible et le côté inverse ; taper `relation` comme nom de champ l'ouvre aussi.",
-                            "**Alias** — un nom de table optionnel (`@@map`, `@Entity(\"posts\")`, ...).",
+                            "**Clé primaire**  Int autoincrement, String `cuid()`, String `uuid()` ou aucune.",
+                            "**Horodatage**  `createdAt` / `updatedAt` en option.",
+                            "**Champs**  un par question ; un nom vide termine la saisie et `?` affiche la table des types. Chaque champ demande une valeur par défaut, Unique? et Nullable? (précision et échelle pour `decimal`).",
+                            "**Relations**  l'assistant demande le type, le modèle cible et le côté inverse ; taper `relation` comme nom de champ l'ouvre aussi.",
+                            "**Alias**  un nom de table optionnel (`@@map`, `@Entity(\"posts\")`, ...).",
                             "Si le modèle existe déjà, la commande propose d'**ajouter des propriétés** sans écraser le fichier.",
                         ],
                     },
@@ -389,10 +389,10 @@ export const ormDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`Prisma` — blocs `model {}` ajoutés à `prisma/schema.prisma`.",
-                            "`TypeORM` / `MikroORM` — un fichier `<nom-kebab>.entity.ts` par modèle.",
-                            "`Drizzle` — un seul fichier de schéma utilisant `pgTable`, `mysqlTable` ou `sqliteTable` selon le fournisseur (ManyToMany n'est pas pris en charge).",
-                            "`Sequelize` — un fichier `<nom-kebab>.model.ts` par modèle, un barrel `index.ts` et un modèle de table de jointure pour ManyToMany.",
+                            "`Prisma`  blocs `model {}` ajoutés à `prisma/schema.prisma`.",
+                            "`TypeORM` / `MikroORM`  un fichier `<nom-kebab>.entity.ts` par modèle.",
+                            "`Drizzle`  un seul fichier de schéma utilisant `pgTable`, `mysqlTable` ou `sqliteTable` selon le fournisseur (ManyToMany n'est pas pris en charge).",
+                            "`Sequelize`  un fichier `<nom-kebab>.model.ts` par modèle, un barrel `index.ts` et un modèle de table de jointure pour ManyToMany.",
                         ],
                     },
                 ],
@@ -440,10 +440,10 @@ export const ormDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`preview(model)` — renvoie le code sans l'écrire.",
-                            "`writeModel(model)` — écrit les fichiers et renvoie leurs chemins.",
-                            "`listModels()` — `{ name, file }[]` des modèles existants.",
-                            "`addField(modelName, field)` / `addRelation(modelName, relation)` — enrichissent un modèle existant.",
+                            "`preview(model)`  renvoie le code sans l'écrire.",
+                            "`writeModel(model)`  écrit les fichiers et renvoie leurs chemins.",
+                            "`listModels()`  `{ name, file }[]` des modèles existants.",
+                            "`addField(modelName, field)` / `addRelation(modelName, relation)`  enrichissent un modèle existant.",
                         ],
                     },
                     { kind: "h3", id: "embed-cli", text: "Intégrer les commandes dans votre propre CLI" },

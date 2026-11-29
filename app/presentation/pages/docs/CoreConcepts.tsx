@@ -211,19 +211,19 @@ export function CoreConcepts() {
                     <SyntaxCodeBlock tabs={["invoice.entity.ts"]} codes={[entityExample]} />
                     <ul>
                         <li>
-                            <code>_id / _amount / _updatedAt</code> — {t.cc_entities_ex_fields}
+                            <code>_id / _amount / _updatedAt</code>  {t.cc_entities_ex_fields}
                         </li>
                         <li>
-                            <code>constructor(id, amount, updatedAt)</code> — {t.cc_entities_ex_ctor}
+                            <code>constructor(id, amount, updatedAt)</code>  {t.cc_entities_ex_ctor}
                         </li>
                         <li>
-                            <code>get id() / get amount()</code> — {t.cc_entities_ex_getters}
+                            <code>get id() / get amount()</code>  {t.cc_entities_ex_getters}
                         </li>
                         <li>
-                            <code>touch()</code> — {t.cc_entities_ex_touch}
+                            <code>touch()</code>  {t.cc_entities_ex_touch}
                         </li>
                         <li>
-                            <code>validate()</code> — {t.cc_entities_ex_validate}
+                            <code>validate()</code>  {t.cc_entities_ex_validate}
                         </li>
                     </ul>
 
@@ -234,17 +234,17 @@ export function CoreConcepts() {
                     <SyntaxCodeBlock tabs={["invoice.usecase.ts"]} codes={[useCaseExample]} />
                     <ul>
                         <li>
-                            <code>IInvoiceRepository</code> — {t.cc_uc_ex_port}
+                            <code>IInvoiceRepository</code>  {t.cc_uc_ex_port}
                         </li>
                         <li>
-                            <code>constructor(private readonly repository)</code> —{" "}
+                            <code>constructor(private readonly repository)</code> {" "}
                             {t.cc_uc_ex_ctor}
                         </li>
                         <li>
-                            <code>findAll() / findById(id)</code> — {t.cc_uc_ex_methods}
+                            <code>findAll() / findById(id)</code>  {t.cc_uc_ex_methods}
                         </li>
                         <li>
-                            <code>InvoiceDtoMapper</code> — {t.cc_uc_ex_mapper}
+                            <code>InvoiceDtoMapper</code>  {t.cc_uc_ex_mapper}
                         </li>
                     </ul>
 
@@ -258,25 +258,25 @@ export function CoreConcepts() {
                     />
                     <ul>
                         <li>
-                            <code>interface IInvoiceRepository</code> — {t.cc_ports_ex_iface}
+                            <code>interface IInvoiceRepository</code>  {t.cc_ports_ex_iface}
                         </li>
                         <li>
-                            <code>findAll() / findById() / create()</code> —{" "}
+                            <code>findAll() / findById() / create()</code> {" "}
                             {t.cc_ports_ex_methods}
                         </li>
                         <li>
-                            <code>implements IInvoiceRepository</code> — {t.cc_ports_ex_impl}
+                            <code>implements IInvoiceRepository</code>  {t.cc_ports_ex_impl}
                         </li>
                         <li>
-                            <code>constructor(private readonly sql: Sql)</code> —{" "}
+                            <code>constructor(private readonly sql: Sql)</code> {" "}
                             {t.cc_ports_ex_ctor}
                         </li>
                         <li>
-                            <code>new QueryBuilder(...).execute(this.sql)</code> —{" "}
+                            <code>new QueryBuilder(...).execute(this.sql)</code> {" "}
                             {t.cc_ports_ex_query}
                         </li>
                         <li>
-                            <code>new InvoiceEntity(r.id, r.amount, r.updatedAt)</code> —{" "}
+                            <code>new InvoiceEntity(r.id, r.amount, r.updatedAt)</code> {" "}
                             {t.cc_ports_ex_map}
                         </li>
                     </ul>
@@ -291,21 +291,21 @@ export function CoreConcepts() {
                     />
                     <ul>
                         <li>
-                            <code>OpticoreRoutingFactory.routes(Controller, [...])</code> —{" "}
+                            <code>OpticoreRoutingFactory.routes(Controller, [...])</code> {" "}
                             {t.cc_routing_ex_factory}
                         </li>
                         <li>
-                            <code>path / method / middlewares / handler</code> —{" "}
+                            <code>path / method / middlewares / handler</code> {" "}
                             {t.cc_routing_ex_fields}
                         </li>
                         <li>
-                            <code>(ctx: ICustomContext) =&gt; ...</code> — {t.cc_routing_ex_ctx}
+                            <code>(ctx: ICustomContext) =&gt; ...</code>  {t.cc_routing_ex_ctx}
                         </li>
                         <li>
-                            <code>IMultipleRouteDefinition</code> — {t.cc_routing_ex_type}
+                            <code>IMultipleRouteDefinition</code>  {t.cc_routing_ex_type}
                         </li>
                         <li>
-                            <code>TFeatureRoutes</code> — {t.cc_routing_ex_feature}
+                            <code>TFeatureRoutes</code>  {t.cc_routing_ex_feature}
                         </li>
                     </ul>
 
@@ -316,26 +316,26 @@ export function CoreConcepts() {
                     <SyntaxCodeBlock tabs={["container.ts"]} codes={[diExample]} />
                     <ul>
                         <li>
-                            <code>new SContainer("en", [...])</code> — {t.cc_di_ex_lang}
+                            <code>new SContainer("en", [...])</code>  {t.cc_di_ex_lang}
                         </li>
                         <li>
-                            <code>key</code> — {t.cc_di_ex_key}
+                            <code>key</code>  {t.cc_di_ex_key}
                         </li>
                         <li>
-                            <code>factory</code> — {t.cc_di_ex_factory}
+                            <code>factory</code>  {t.cc_di_ex_factory}
                         </li>
                         <li>
-                            <code>scope: "singleton"</code> — {t.cc_di_ex_scope}
+                            <code>scope: "singleton"</code>  {t.cc_di_ex_scope}
                         </li>
                         <li>
-                            <code>c?.resolve("InvoiceRepository")</code> — {t.cc_di_ex_resolve}
+                            <code>c?.resolve("InvoiceRepository")</code>  {t.cc_di_ex_resolve}
                         </li>
                         <li>
-                            <code>container.getService&lt;T&gt;("Key")</code> —{" "}
+                            <code>container.getService&lt;T&gt;("Key")</code> {" "}
                             {t.cc_di_ex_getservice}
                         </li>
                         <li>
-                            <code>container.listDependencies()</code> — {t.cc_di_ex_list}
+                            <code>container.listDependencies()</code>  {t.cc_di_ex_list}
                         </li>
                     </ul>
 

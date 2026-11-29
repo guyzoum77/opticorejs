@@ -3,6 +3,7 @@ import type { Route } from "./+types/docs.module";
 import { ModuleDocPage } from "~/presentation/pages/docs/modules/ModuleDocPage";
 import { findModulePageBySlug } from "~/presentation/pages/docs/modules/modulePages";
 
+
 export function loader({ params }: Route.LoaderArgs) {
     const page = findModulePageBySlug(params.slug);
     if (!page) throw data(null, { status: 404 });
@@ -11,7 +12,7 @@ export function loader({ params }: Route.LoaderArgs) {
 
 export function meta({ loaderData }: Route.MetaArgs) {
     const page = findModulePageBySlug(loaderData?.slug);
-    return [{ title: `${page?.content.en.title ?? "Docs"} — OptiCoreJS Documentation` }];
+    return [{ title: `${page?.content.en.title ?? "Docs"} OptiCoreJS Documentation` }];
 }
 
 export default function ModuleRoute({ loaderData }: Route.ComponentProps) {

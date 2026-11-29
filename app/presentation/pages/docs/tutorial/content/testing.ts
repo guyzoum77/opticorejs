@@ -199,7 +199,7 @@ export const testingStep: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "`BooksUseCase` depends on `IBooksRepository`, not on PostgreSQL. A test can therefore give it a repository that keeps the books in a `Map` — " +
+                            "`BooksUseCase` depends on `IBooksRepository`, not on PostgreSQL. A test can therefore give it a repository that keeps the books in a `Map`  " +
                             "the same contract, no database:",
                     },
                     { kind: "code", tabs: ["in-memory-books.repository.ts"], codes: [inMemoryRepository] },
@@ -235,7 +235,7 @@ export const testingStep: ModuleDocI18n = {
                         items: [
                             "a request without a token, or with a token signed by another secret, never reaches the controller: `requireJwt` answers `401`;",
                             "with a valid token, a body without `title` is stopped by `validate(createBooksSchema)`: `400` with `errors.title`;",
-                            "both cases answer before the controller, so the database is never queried — `postgres.getConnection()` only connects on the first query.",
+                            "both cases answer before the controller, so the database is never queried  `postgres.getConnection()` only connects on the first query.",
                         ],
                     },
                     {
@@ -302,7 +302,7 @@ export const testingStep: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "`BooksUseCase` dépend de `IBooksRepository`, pas de PostgreSQL. Un test peut donc lui donner un repository qui garde les livres dans une `Map` — " +
+                            "`BooksUseCase` dépend de `IBooksRepository`, pas de PostgreSQL. Un test peut donc lui donner un repository qui garde les livres dans une `Map`  " +
                             "même contrat, sans base de données :",
                     },
                     { kind: "code", tabs: ["in-memory-books.repository.ts"], codes: [inMemoryRepository] },
@@ -338,7 +338,7 @@ export const testingStep: ModuleDocI18n = {
                         items: [
                             "une requête sans jeton, ou avec un jeton signé par un autre secret, n'atteint jamais le contrôleur : `requireJwt` répond `401` ;",
                             "avec un jeton valide, un corps sans `title` est arrêté par `validate(createBooksSchema)` : `400` avec `errors.title` ;",
-                            "les deux cas répondent avant le contrôleur : la base n'est jamais interrogée — `postgres.getConnection()` ne se connecte qu'à la première requête.",
+                            "les deux cas répondent avant le contrôleur : la base n'est jamais interrogée  `postgres.getConnection()` ne se connecte qu'à la première requête.",
                         ],
                     },
                     {

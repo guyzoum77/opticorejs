@@ -88,7 +88,7 @@ const en: Translations = {
     foot_sponsors: "npm packages",
     foot_brand: "MIT license",
     foot_copy: "MIT © 2026 OptiCore Contributors",
-    foot_build: "v1.0 · built on a Tuesday",
+    foot_build: "v1.0",
 
     tw_accent: "Accent",
     tw_color: "Color",
@@ -750,7 +750,7 @@ const fr: Translations = {
     foot_sponsors: "Packages npm",
     foot_brand: "Licence MIT",
     foot_copy: "MIT © 2026 Contributeurs OptiCore",
-    foot_build: "v1.0 · publié mardi",
+    foot_build: "v1.0",
 
     tw_accent: "Accent",
     tw_color: "Couleur",

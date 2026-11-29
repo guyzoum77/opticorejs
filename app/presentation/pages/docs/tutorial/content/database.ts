@@ -161,7 +161,7 @@ export const databaseStep: ModuleDocI18n = {
                         kind: "p",
                         text:
                             "Only the infrastructure layer moves: the entity, the DTOs and the repository **port** (`IBooksRepository`) stay as they are. " +
-                            "That is the point of the Clean Architecture layout generated in step 3 — swapping the storage never touches the domain.",
+                            "That is the point of the Clean Architecture layout generated in step 3  swapping the storage never touches the domain.",
                     },
                     { kind: "tree", tabs: ["bookshelf-api"], trees: [tree] },
                 ],
@@ -233,7 +233,7 @@ export const databaseStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`new QueryBuilder<BookRow>(\"books\")` — a fresh builder per query; `BookRow` types the rows exactly as they are stored.",
+                            "`new QueryBuilder<BookRow>(\"books\")`  a fresh builder per query; `BookRow` types the rows exactly as they are stored.",
                             "`execute()` / `first()` read, `insert()` / `update()` / `delete()` write and return the affected rows (`RETURNING *`).",
                             "`toDomain()` and `toPersistence()` are the only places that know the column names: the rest of the feature only sees `BooksEntity`.",
                             "The constructor takes the `sql` pool as a default parameter: tests (step 9) or a transaction can pass another one.",
@@ -355,7 +355,7 @@ export const databaseStep: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`new QueryBuilder<BookRow>(\"books\")` — un nouveau builder par requête ; `BookRow` type les lignes exactement comme elles sont stockées.",
+                            "`new QueryBuilder<BookRow>(\"books\")`  un nouveau builder par requête ; `BookRow` type les lignes exactement comme elles sont stockées.",
                             "`execute()` / `first()` lisent, `insert()` / `update()` / `delete()` écrivent et renvoient les lignes concernées (`RETURNING *`).",
                             "`toDomain()` et `toPersistence()` sont les seuls endroits qui connaissent les noms de colonnes : le reste de la feature ne voit que `BooksEntity`.",
                             "Le constructeur reçoit le pool `sql` en paramètre par défaut : les tests (étape 9) ou une transaction peuvent en passer un autre.",

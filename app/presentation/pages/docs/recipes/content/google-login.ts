@@ -248,7 +248,7 @@ export const googleLoginRecipe: ModuleDocI18n = {
                         items: [
                             "`/register` creates a PKCE verifier, signs a short-lived `state`, stores it in an `oauth_state` cookie and redirects to Google.",
                             "`/register/callback` checks the `state` (anti-CSRF, single use), exchanges the code with the verifier, verifies Google's ID token and reads the profile.",
-                            "The account is found by its Google identity, else **linked** to an existing account with the same **verified** e-mail, else created — then the session cookies are set and the browser goes to `successUrl`.",
+                            "The account is found by its Google identity, else **linked** to an existing account with the same **verified** e-mail, else created  then the session cookies are set and the browser goes to `successUrl`.",
                             "Any error redirects to `errorUrl`; `onError` tells you why.",
                         ],
                     },
@@ -393,7 +393,7 @@ export const googleLoginRecipe: ModuleDocI18n = {
                         items: [
                             "`/register` crée un vérificateur PKCE, signe un `state` de courte durée, le range dans un cookie `oauth_state` et redirige vers Google.",
                             "`/register/callback` contrôle le `state` (anti-CSRF, usage unique), échange le code avec le vérificateur, vérifie l'ID token de Google et lit le profil.",
-                            "Le compte est retrouvé par son identité Google, sinon **relié** à un compte existant ayant le même e-mail **vérifié**, sinon créé — puis les cookies de session sont posés et le navigateur part vers `successUrl`.",
+                            "Le compte est retrouvé par son identité Google, sinon **relié** à un compte existant ayant le même e-mail **vérifié**, sinon créé  puis les cookies de session sont posés et le navigateur part vers `successUrl`.",
                             "Toute erreur redirige vers `errorUrl` ; `onError` vous en donne la raison.",
                         ],
                     },

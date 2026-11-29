@@ -37,7 +37,7 @@ export function RecipesIndexPage() {
                                     <Link to={r.path} viewTransition style={{ color: "var(--accent)" }}>
                                         <strong>{doc.title}</strong>
                                     </Link>{" "}
-                                    — <RichText text={doc.lede} />
+                                     <RichText text={doc.lede} />
                                 </li>
                             );
                         })}

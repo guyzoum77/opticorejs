@@ -122,9 +122,9 @@ export const cacheDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`HttpCacheFactory` — an HTTP client (fetch, axios, node-http or curl) with a built-in cache.",
-                            "`SCacheMiddleware` / `CacheMiddleware` — Express middlewares to cache responses and expose stats / clear routes.",
-                            "`CacheService` — `getOrSet`, `get`, `set`, `delete`, `invalidate(pattern)` and statistics.",
+                            "`HttpCacheFactory` an HTTP client (fetch, axios, node-http or curl) with a built-in cache.",
+                            "`SCacheMiddleware` / `CacheMiddleware`  Express middlewares to cache responses and expose stats / clear routes.",
+                            "`CacheService`  `getOrSet`, `get`, `set`, `delete`, `invalidate(pattern)` and statistics.",
                         ],
                     },
                     {
@@ -149,11 +149,11 @@ export const cacheDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`namespace` — defaults to `http-cache-<appName>`.",
-                            "`storageType` — `\"disk\"` by default for the HTTP client.",
+                            "`namespace`  defaults to `http-cache-<appName>`.",
+                            "`storageType`  `\"disk\"` by default for the HTTP client.",
                             "`maxSize` (10000) and `defaultTTL` (300000 ms).",
                             "`clientType` and `clientOptions` (`timeout`, `headers`, `baseURL`...).",
-                            "`getWithCache(url, init?, { timeToLive?, bypassCache?, customKey?, namespace? })` — the result carries `_metadata`.",
+                            "`getWithCache(url, init?, { timeToLive?, bypassCache?, customKey?, namespace? })`  the result carries `_metadata`.",
                             "`invalidateCache(urlOrPattern)` accepts `*` wildcards; `clearHttpCache()` empties the namespace.",
                         ],
                     },
@@ -175,13 +175,13 @@ export const cacheDoc: ModuleDocI18n = {
                             "of GET requests and serves it directly on the next call. It is configured through environment variables:",
                     },
                     { kind: "code", tabs: [".env", "app.ts"], codes: [fullDoc.middlewareEnv, fullDoc.middlewareApp] },
-                    { kind: "h3", id: "what-is-cached", text: "What is cached — and what is not" },
+                    { kind: "h3", id: "what-is-cached", text: "What is cached  and what is not" },
                     {
                         kind: "list",
                         items: [
                             "Only `GET` requests answered with `res.json`, a 2xx status, no `Set-Cookie` and no `Cache-Control: private / no-store / no-cache`.",
                             "Skipped: requests with `x-cache-bypass: true` or `x-no-cache: true`, paths containing `/api/admin/` or `/api/debug/`, `/health`, `/metrics` and the routes of `CACHE_SKIP_ROUTES`.",
-                            "Requests carrying an `Authorization` header or a cookie are not cached, unless `CACHE_USER_AWARE=true` and `req.user.id` exists — the user id then becomes part of the key.",
+                            "Requests carrying an `Authorization` header or a cookie are not cached, unless `CACHE_USER_AWARE=true` and `req.user.id` exists  the user id then becomes part of the key.",
                             "The key format is `namespace:METHOD:path[:uid:...][:qs:...]`, with the query string sorted.",
                         ],
                     },
@@ -192,7 +192,7 @@ export const cacheDoc: ModuleDocI18n = {
                         kind: "p",
                         text:
                             "`createStatsMiddleware` answers `GET /api/cache/stats` and `createClearMiddleware` answers `DELETE /api/cache/clear?pattern=...`. " +
-                            "Without an `authorize` callback they are open outside production and return 403 in production — always pass `authorize` in real deployments.",
+                            "Without an `authorize` callback they are open outside production and return 403 in production  always pass `authorize` in real deployments.",
                     },
                     { kind: "h3", id: "custom-key", text: "Custom keys and skip rules" },
                     {
@@ -249,9 +249,9 @@ export const cacheDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`HttpCacheFactory` — un client HTTP (fetch, axios, node-http ou curl) avec cache intégré.",
-                            "`SCacheMiddleware` / `CacheMiddleware` — middlewares Express pour mettre en cache les réponses et exposer des routes de statistiques / purge.",
-                            "`CacheService` — `getOrSet`, `get`, `set`, `delete`, `invalidate(pattern)` et statistiques.",
+                            "`HttpCacheFactory`  un client HTTP (fetch, axios, node-http ou curl) avec cache intégré.",
+                            "`SCacheMiddleware` / `CacheMiddleware`  middlewares Express pour mettre en cache les réponses et exposer des routes de statistiques / purge.",
+                            "`CacheService`  `getOrSet`, `get`, `set`, `delete`, `invalidate(pattern)` et statistiques.",
                         ],
                     },
                     {
@@ -276,11 +276,11 @@ export const cacheDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`namespace` — vaut `http-cache-<appName>` par défaut.",
-                            "`storageType` — `\"disk\"` par défaut pour le client HTTP.",
+                            "`namespace`  vaut `http-cache-<appName>` par défaut.",
+                            "`storageType`  `\"disk\"` par défaut pour le client HTTP.",
                             "`maxSize` (10000) et `defaultTTL` (300000 ms).",
                             "`clientType` et `clientOptions` (`timeout`, `headers`, `baseURL`...).",
-                            "`getWithCache(url, init?, { timeToLive?, bypassCache?, customKey?, namespace? })` — le résultat porte `_metadata`.",
+                            "`getWithCache(url, init?, { timeToLive?, bypassCache?, customKey?, namespace? })`  le résultat porte `_metadata`.",
                             "`invalidateCache(urlOrPattern)` accepte les jokers `*` ; `clearHttpCache()` vide l'espace de noms.",
                         ],
                     },
@@ -302,13 +302,13 @@ export const cacheDoc: ModuleDocI18n = {
                             "des requêtes GET et la renvoie directement à l'appel suivant. Il se configure par variables d'environnement :",
                     },
                     { kind: "code", tabs: [".env", "app.ts"], codes: [fullDoc.middlewareEnv, fullDoc.middlewareApp] },
-                    { kind: "h3", id: "what-is-cached", text: "Ce qui est mis en cache — et ce qui ne l'est pas" },
+                    { kind: "h3", id: "what-is-cached", text: "Ce qui est mis en cache  et ce qui ne l'est pas" },
                     {
                         kind: "list",
                         items: [
                             "Uniquement les requêtes `GET` répondues par `res.json`, avec un statut 2xx, sans `Set-Cookie` et sans `Cache-Control: private / no-store / no-cache`.",
                             "Ignorés : les requêtes avec `x-cache-bypass: true` ou `x-no-cache: true`, les chemins contenant `/api/admin/` ou `/api/debug/`, `/health`, `/metrics` et les routes de `CACHE_SKIP_ROUTES`.",
-                            "Les requêtes portant un en-tête `Authorization` ou un cookie ne sont pas mises en cache, sauf si `CACHE_USER_AWARE=true` et que `req.user.id` existe — l'identifiant utilisateur entre alors dans la clé.",
+                            "Les requêtes portant un en-tête `Authorization` ou un cookie ne sont pas mises en cache, sauf si `CACHE_USER_AWARE=true` et que `req.user.id` existe  l'identifiant utilisateur entre alors dans la clé.",
                             "Le format de clé est `namespace:METHOD:path[:uid:...][:qs:...]`, avec la query string triée.",
                         ],
                     },
@@ -319,7 +319,7 @@ export const cacheDoc: ModuleDocI18n = {
                         kind: "p",
                         text:
                             "`createStatsMiddleware` répond sur `GET /api/cache/stats` et `createClearMiddleware` sur `DELETE /api/cache/clear?pattern=...`. " +
-                            "Sans callback `authorize`, elles sont ouvertes hors production et renvoient 403 en production — passez toujours `authorize` en déploiement réel.",
+                            "Sans callback `authorize`, elles sont ouvertes hors production et renvoient 403 en production  passez toujours `authorize` en déploiement réel.",
                     },
                     { kind: "h3", id: "custom-key", text: "Clés personnalisées et règles d'exclusion" },
                     {

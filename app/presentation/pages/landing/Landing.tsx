@@ -329,9 +329,6 @@ export function Landing() {
             <section className="hero">
                 <div className="hero-inner">
                     <div>
-                        <div className="eyebrow">
-                            <span className="dot" /> {t.hero_eyebrow}
-                        </div>
                         <h1>
                             {t.hero_title_a}
                             <em>{t.hero_title_em}</em>
@@ -340,7 +337,7 @@ export function Landing() {
                         <p className="lede">{t.hero_lede}</p>
                         <div className="cta-row">
                             <Link to="/docs" className="btn btn-primary">
-                                {t.hero_cta_docs} <Icon name="arrow" size={14} className="arrow" />
+                                {t.hero_cta_docs} <Icon name="chevron" size={14} className="chevron" />
                             </Link>
                             <a href="https://github.com/guyzoum77/opticorejs.git" className="btn btn-ghost">
                                 <Icon name="github" size={14} /> {t.hero_cta_github}
@@ -627,7 +624,7 @@ export function Landing() {
                     <p>{t.cta_lede}</p>
                     <div className="cta-row center">
                         <Link to="/docs" className="btn btn-primary">
-                            {t.cta_get_started} <Icon name="arrow" size={14} className="arrow" />
+                            {t.cta_get_started} <Icon name="chevron" size={14} className="chevron" />
                         </Link>
                         <Link to="/tutorial" className="btn btn-ghost">
                             {t.cta_concepts}

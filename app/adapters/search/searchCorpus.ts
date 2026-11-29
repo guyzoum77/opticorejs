@@ -29,7 +29,7 @@ export const SEARCH_CORPUS: SearchResult[] = [
         },
         ...p.content.en.sections.map((s) => ({
             group: "Ecosystem",
-            title: p.content.en.title + " — " + s.title,
+            title: p.content.en.title + s.title,
             crumb: "docs › modules › " + p.slug,
             href: p.path + "#" + s.id,
         })),
@@ -55,7 +55,7 @@ export const SEARCH_CORPUS: SearchResult[] = [
         { group: "API", title: p.name, crumb: "api › " + p.slug, href: "/api/" + p.slug },
         ...p.entries.map((e) => ({
             group: "API",
-            title: e.name + " — " + p.name,
+            title: e.name + p.name,
             crumb: "api › " + p.slug,
             href: "/api/" + p.slug + "#" + apiEntryId(e.kind, e.name),
         })),

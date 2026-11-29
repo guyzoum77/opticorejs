@@ -483,7 +483,7 @@ export function Features() {
                     <SyntaxCodeBlock tabs={["npx"]} codes={[scaffoldCmd]} lang="sh" />
                     <ul>
                         <li>
-                            <code>npx create-feature-module</code> — {t.feat_ex_scaffold}
+                            <code>npx create-feature-module</code>  {t.feat_ex_scaffold}
                         </li>
                     </ul>
 
@@ -494,7 +494,7 @@ export function Features() {
                     />
                     <ul>
                         <li>
-                            <code>presentOne / presentMany / presentNotFound</code> —{" "}
+                            <code>presentOne / presentMany / presentNotFound</code> {" "}
                             {t.feat_ex_presenter_methods}
                         </li>
                     </ul>
@@ -506,7 +506,7 @@ export function Features() {
                     />
                     <ul>
                         <li>
-                            <code>findAll / findById / create / update / delete</code> —{" "}
+                            <code>findAll / findById / create / update / delete</code> {" "}
                             {t.feat_ex_repo_methods}
                         </li>
                     </ul>
@@ -518,7 +518,7 @@ export function Features() {
                     />
                     <ul>
                         <li>
-                            <code>handleCreate / handleUpdate / handleDelete</code> —{" "}
+                            <code>handleCreate / handleUpdate / handleDelete</code> {" "}
                             {t.feat_ex_service_methods}
                         </li>
                     </ul>
@@ -527,13 +527,13 @@ export function Features() {
                     <SyntaxCodeBlock tabs={["cart.dto.ts"]} codes={[cartDto]} />
                     <ul>
                         <li>
-                            <code>CreateCartDto / UpdateCartDto</code> — {t.feat_ex_dto_input}
+                            <code>CreateCartDto / UpdateCartDto</code>  {t.feat_ex_dto_input}
                         </li>
                         <li>
-                            <code>CartResponseDto</code> — {t.feat_ex_dto_response}
+                            <code>CartResponseDto</code>  {t.feat_ex_dto_response}
                         </li>
                         <li>
-                            <code>CartDtoMapper.toResponse(List)</code> — {t.feat_ex_dto_mapper}
+                            <code>CartDtoMapper.toResponse(List)</code>  {t.feat_ex_dto_mapper}
                         </li>
                     </ul>
 
@@ -541,18 +541,18 @@ export function Features() {
                     <SyntaxCodeBlock tabs={["cart.use-case.ts"]} codes={[cartUseCase]} />
                     <ul>
                         <li>
-                            <code>constructor(private readonly repository)</code> —{" "}
+                            <code>constructor(private readonly repository)</code> {" "}
                             {t.feat_ex_uc_ctor}
                         </li>
                         <li>
-                            <code>crypto.randomUUID()</code> — {t.feat_ex_uc_uuid}
+                            <code>crypto.randomUUID()</code>  {t.feat_ex_uc_uuid}
                         </li>
                         <li>
-                            <code>existing.updateName(dto.name) / existing.touch()</code> —{" "}
+                            <code>existing.updateName(dto.name) / existing.touch()</code> {" "}
                             {t.feat_ex_uc_update}
                         </li>
                         <li>
-                            <code>delete(id): Promise&lt;boolean&gt;</code> — {t.feat_ex_uc_delete}
+                            <code>delete(id): Promise&lt;boolean&gt;</code>  {t.feat_ex_uc_delete}
                         </li>
                     </ul>
 
@@ -572,16 +572,16 @@ export function Features() {
                     />
                     <ul>
                         <li>
-                            <code>Clean Arch</code> — {t.feat_ex_tree_clean}
+                            <code>Clean Arch</code>  {t.feat_ex_tree_clean}
                         </li>
                         <li>
-                            <code>Step by Step</code> — {t.feat_ex_tree_step}
+                            <code>Step by Step</code>  {t.feat_ex_tree_step}
                         </li>
                         <li>
-                            <code>Simple</code> — {t.feat_ex_tree_simple}
+                            <code>Simple</code>  {t.feat_ex_tree_simple}
                         </li>
                         <li>
-                            <code>Custom</code> — {t.feat_ex_tree_custom}
+                            <code>Custom</code>  {t.feat_ex_tree_custom}
                         </li>
                     </ul>
 
@@ -622,22 +622,22 @@ export function Features() {
                     />
                     <ul>
                         <li>
-                            <code>server.ts → webApp.server.ts</code> — {t.feat_run_ex_entry}
+                            <code>server.ts → webApp.server.ts</code>  {t.feat_run_ex_entry}
                         </li>
                         <li>
-                            <code>bootstrapWebServer(appConfig)</code> — {t.feat_run_ex_bootstrap}
+                            <code>bootstrapWebServer(appConfig)</code>  {t.feat_run_ex_bootstrap}
                         </li>
                         <li>
-                            <code>server: webServerOptions</code> — {t.feat_run_ex_options}
+                            <code>server: webServerOptions</code>  {t.feat_run_ex_options}
                         </li>
                         <li>
-                            <code>instrumentation / profiler</code> — {t.feat_run_ex_profiler}
+                            <code>instrumentation / profiler</code>  {t.feat_run_ex_profiler}
                         </li>
                         <li>
-                            <code>routers: registerRouter()</code> — {t.feat_run_ex_routers}
+                            <code>routers: registerRouter()</code>  {t.feat_run_ex_routers}
                         </li>
                         <li>
-                            <code>dependencies: dependenciesProvider</code> — {t.feat_run_ex_deps}
+                            <code>dependencies: dependenciesProvider</code>  {t.feat_run_ex_deps}
                         </li>
                     </ul>
                     <p>{t.feat_run_db_p}</p>
@@ -668,29 +668,29 @@ export function Features() {
                     <SyntaxCodeBlock tabs={["shell"]} codes={[devtoolsCli]} lang="sh" />
                     <ul>
                         <li>
-                            <code>opticore-installer</code> — {t.feat_ex_devtools_installer}
+                            <code>opticore-installer</code>  {t.feat_ex_devtools_installer}
                         </li>
                         <li>
-                            <code>create-feature-module</code> — {t.feat_ex_devtools_feature}
+                            <code>create-feature-module</code>  {t.feat_ex_devtools_feature}
                         </li>
                         <li>
-                            <code>app-manager</code> — {t.feat_ex_devtools_manager}
+                            <code>app-manager</code>  {t.feat_ex_devtools_manager}
                         </li>
                     </ul>
                     <p>{t.feat_devtools_p2}</p>
                     <SyntaxCodeBlock tabs={["server.ts"]} codes={[hotReloadExample]} lang="ts" />
                     <ul>
                         <li>
-                            <code>watchExtensions</code> — {t.feat_ex_hotreload_watch}
+                            <code>watchExtensions</code>  {t.feat_ex_hotreload_watch}
                         </li>
                         <li>
-                            <code>hotReloadExtensions</code> — {t.feat_ex_hotreload_hot}
+                            <code>hotReloadExtensions</code>  {t.feat_ex_hotreload_hot}
                         </li>
                         <li>
-                            <code>debounceMs</code> — {t.feat_ex_hotreload_debounce}
+                            <code>debounceMs</code>  {t.feat_ex_hotreload_debounce}
                         </li>
                         <li>
-                            <code>hotReload.attach(server)</code> — {t.feat_ex_hotreload_attach}
+                            <code>hotReload.attach(server)</code>  {t.feat_ex_hotreload_attach}
                         </li>
                     </ul>
 
@@ -701,11 +701,11 @@ export function Features() {
                     <SyntaxCodeBlock tabs={["logger.ts"]} codes={[loggerExample]} />
                     <ul>
                         <li>
-                            <code>new LoggerCore(loggerConfig(envPath))</code> —{" "}
+                            <code>new LoggerCore(loggerConfig(envPath))</code> {" "}
                             {t.feat_ex_logger_core}
                         </li>
                         <li>
-                            <code>logger.info / warn / error({"{"} title, message {"}"})</code> —{" "}
+                            <code>logger.info / warn / error({"{"} title, message {"}"})</code> {" "}
                             {t.feat_ex_logger_levels}
                         </li>
                     </ul>
@@ -717,10 +717,10 @@ export function Features() {
                     <SyntaxCodeBlock tabs={["env.ts"]} codes={[envExample]} />
                     <ul>
                         <li>
-                            <code>getEnvironmentValue(envPath)</code> — {t.feat_ex_env_get}
+                            <code>getEnvironmentValue(envPath)</code>  {t.feat_ex_env_get}
                         </li>
                         <li>
-                            <code>env.appPort / env.defaultLocal</code> — {t.feat_ex_env_typed}
+                            <code>env.appPort / env.defaultLocal</code>  {t.feat_ex_env_typed}
                         </li>
                     </ul>
 
@@ -731,19 +731,19 @@ export function Features() {
                     <SyntaxCodeBlock tabs={["create-order.dto.ts"]} codes={[validationExample]} />
                     <ul>
                         <li>
-                            <code>schema: {"{"} field: [{"{"} rule, message {"}"}] {"}"}</code> —{" "}
+                            <code>schema: {"{"} field: [{"{"} rule, message {"}"}] {"}"}</code> {" "}
                             {t.feat_ex_val_schema}
                         </li>
                         <li>
-                            <code>{"{"} rule: "minLength", args: [8] {"}"}</code> —{" "}
+                            <code>{"{"} rule: "minLength", args: [8] {"}"}</code> {" "}
                             {t.feat_ex_val_args}
                         </li>
                         <li>
-                            <code>new Validator(schema).validate(req.body)</code> —{" "}
+                            <code>new Validator(schema).validate(req.body)</code> {" "}
                             {t.feat_ex_val_validate}
                         </li>
                         <li>
-                            <code>ResponseHandler.error(...)</code> — {t.feat_ex_val_response}
+                            <code>ResponseHandler.error(...)</code>  {t.feat_ex_val_response}
                         </li>
                     </ul>
 

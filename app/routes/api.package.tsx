@@ -11,7 +11,7 @@ export function loader({ params }: Route.LoaderArgs) {
 
 export function meta({ loaderData }: Route.MetaArgs) {
     const pkg = findApiPackage(loaderData?.slug);
-    return [{ title: `${pkg?.name ?? "API"} — OptiCoreJS API reference` }];
+    return [{ title: `${pkg?.name ?? "API"} OptiCoreJS API reference` }];
 }
 
 export default function ApiPackageRoute({ loaderData }: Route.ComponentProps) {

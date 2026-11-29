@@ -188,9 +188,9 @@ export const socialAuthDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`GET {basePath}/:provider/register` — creates a PKCE code verifier (32 random bytes) and its S256 challenge, a `state` signed with HMAC-SHA256, stores the verifier in the nonce store, sets the `oauth_state` cookie and redirects to the provider.",
-                            "`GET {basePath}/:provider/register/callback` — checks that the cookie equals `state` (anti-CSRF), the signature, the provider and the expiry, consumes the nonce (single use), exchanges the code with the `code_verifier`, fetches the profile, registers or links the account, sets the session cookies and redirects to `successUrl`.",
-                            "`POST {basePath}/refresh` — reads the `refresh_token` cookie, rotates both tokens and answers `204`. On failure the cookies are cleared and the answer is `401`.",
+                            "`GET {basePath}/:provider/register`  creates a PKCE code verifier (32 random bytes) and its S256 challenge, a `state` signed with HMAC-SHA256, stores the verifier in the nonce store, sets the `oauth_state` cookie and redirects to the provider.",
+                            "`GET {basePath}/:provider/register/callback`  checks that the cookie equals `state` (anti-CSRF), the signature, the provider and the expiry, consumes the nonce (single use), exchanges the code with the `code_verifier`, fetches the profile, registers or links the account, sets the session cookies and redirects to `successUrl`.",
+                            "`POST {basePath}/refresh`  reads the `refresh_token` cookie, rotates both tokens and answers `204`. On failure the cookies are cleared and the answer is `401`.",
                             "Any error calls `onError(error, { provider, step })` then redirects to `errorUrl`.",
                         ],
                     },
@@ -208,11 +208,11 @@ export const socialAuthDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`provider` — `{ clientId, clientSecret, redirectUri, scope?, requestTimeoutMs? }` per provider (`trustEmail` for Facebook only).",
-                            "`security` — `stateSecret` (at least 32 bytes), `stateTtlSeconds` (300, between 1 and 3600), optional `nonceStore`.",
-                            "`session` — `jwtSecret` (HS*) **or** `privateKey` / `publicKey` (RS*, ES*, PS*), `accessTokenTtl` (`\"15m\"`), `refreshTokenTtl` (`\"30d\"`), `cookieOptions` (`secure: true`, `sameSite: \"lax\"`, `domain`), `issuer`, `audience`, `jtiStore`.",
-                            "`repository` — your `userRepository` and `identityRepository` (see below).",
-                            "`redirects` — `successUrl` and `errorUrl` of your frontend; `basePath` defaults to `/auth`.",
+                            "`provider`  `{ clientId, clientSecret, redirectUri, scope?, requestTimeoutMs? }` per provider (`trustEmail` for Facebook only).",
+                            "`security`  `stateSecret` (at least 32 bytes), `stateTtlSeconds` (300, between 1 and 3600), optional `nonceStore`.",
+                            "`session`  `jwtSecret` (HS*) **or** `privateKey` / `publicKey` (RS*, ES*, PS*), `accessTokenTtl` (`\"15m\"`), `refreshTokenTtl` (`\"30d\"`), `cookieOptions` (`secure: true`, `sameSite: \"lax\"`, `domain`), `issuer`, `audience`, `jtiStore`.",
+                            "`repository`  your `userRepository` and `identityRepository` (see below).",
+                            "`redirects`  `successUrl` and `errorUrl` of your frontend; `basePath` defaults to `/auth`.",
                         ],
                     },
                 ],
@@ -249,9 +249,9 @@ export const socialAuthDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Google** — scope `openid email profile`, `prompt=select_account`. The id_token is verified against Google's JWKS (RS256, issuer, `aud = clientId`). The e-mail is trusted only when `email_verified === true`.",
-                            "**Facebook** — Graph API with `appsecret_proof` and `debug_token` verification. The e-mail is never considered verified, unless you set `trustEmail: true`.",
-                            "**X (Twitter)** — scope `users.read tweet.read offline.access`. No e-mail is returned, so an X account is never linked by e-mail.",
+                            "**Google**  scope `openid email profile`, `prompt=select_account`. The id_token is verified against Google's JWKS (RS256, issuer, `aud = clientId`). The e-mail is trusted only when `email_verified === true`.",
+                            "**Facebook**  Graph API with `appsecret_proof` and `debug_token` verification. The e-mail is never considered verified, unless you set `trustEmail: true`.",
+                            "**X (Twitter)**  scope `users.read tweet.read offline.access`. No e-mail is returned, so an X account is never linked by e-mail.",
                         ],
                     },
                 ],
@@ -343,9 +343,9 @@ export const socialAuthDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`GET {basePath}/:provider/register` — crée un code verifier PKCE (32 octets aléatoires) et son challenge S256, un `state` signé en HMAC-SHA256, garde le verifier dans le nonce store, pose le cookie `oauth_state` et redirige vers le fournisseur.",
-                            "`GET {basePath}/:provider/register/callback` — vérifie que le cookie est égal au `state` (anti-CSRF), la signature, le fournisseur et l'expiration, consomme le nonce (usage unique), échange le code avec le `code_verifier`, récupère le profil, inscrit ou rattache le compte, pose les cookies de session et redirige vers `successUrl`.",
-                            "`POST {basePath}/refresh` — lit le cookie `refresh_token`, fait tourner les deux jetons et répond `204`. En cas d'échec, les cookies sont effacés et la réponse est `401`.",
+                            "`GET {basePath}/:provider/register`  crée un code verifier PKCE (32 octets aléatoires) et son challenge S256, un `state` signé en HMAC-SHA256, garde le verifier dans le nonce store, pose le cookie `oauth_state` et redirige vers le fournisseur.",
+                            "`GET {basePath}/:provider/register/callback`  vérifie que le cookie est égal au `state` (anti-CSRF), la signature, le fournisseur et l'expiration, consomme le nonce (usage unique), échange le code avec le `code_verifier`, récupère le profil, inscrit ou rattache le compte, pose les cookies de session et redirige vers `successUrl`.",
+                            "`POST {basePath}/refresh`  lit le cookie `refresh_token`, fait tourner les deux jetons et répond `204`. En cas d'échec, les cookies sont effacés et la réponse est `401`.",
                             "Toute erreur appelle `onError(error, { provider, step })` puis redirige vers `errorUrl`.",
                         ],
                     },
@@ -363,11 +363,11 @@ export const socialAuthDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`provider` — `{ clientId, clientSecret, redirectUri, scope?, requestTimeoutMs? }` par fournisseur (`trustEmail` pour Facebook uniquement).",
-                            "`security` — `stateSecret` (au moins 32 octets), `stateTtlSeconds` (300, entre 1 et 3600), `nonceStore` optionnel.",
-                            "`session` — `jwtSecret` (HS*) **ou** `privateKey` / `publicKey` (RS*, ES*, PS*), `accessTokenTtl` (`\"15m\"`), `refreshTokenTtl` (`\"30d\"`), `cookieOptions` (`secure: true`, `sameSite: \"lax\"`, `domain`), `issuer`, `audience`, `jtiStore`.",
-                            "`repository` — votre `userRepository` et votre `identityRepository` (voir ci-dessous).",
-                            "`redirects` — `successUrl` et `errorUrl` de votre frontend ; `basePath` vaut `/auth` par défaut.",
+                            "`provider`  `{ clientId, clientSecret, redirectUri, scope?, requestTimeoutMs? }` par fournisseur (`trustEmail` pour Facebook uniquement).",
+                            "`security`  `stateSecret` (au moins 32 octets), `stateTtlSeconds` (300, entre 1 et 3600), `nonceStore` optionnel.",
+                            "`session`  `jwtSecret` (HS*) **ou** `privateKey` / `publicKey` (RS*, ES*, PS*), `accessTokenTtl` (`\"15m\"`), `refreshTokenTtl` (`\"30d\"`), `cookieOptions` (`secure: true`, `sameSite: \"lax\"`, `domain`), `issuer`, `audience`, `jtiStore`.",
+                            "`repository`  votre `userRepository` et votre `identityRepository` (voir ci-dessous).",
+                            "`redirects`  `successUrl` et `errorUrl` de votre frontend ; `basePath` vaut `/auth` par défaut.",
                         ],
                     },
                 ],
@@ -404,9 +404,9 @@ export const socialAuthDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "**Google** — portée `openid email profile`, `prompt=select_account`. L'id_token est vérifié avec les JWKS de Google (RS256, émetteur, `aud = clientId`). L'e-mail n'est considéré comme fiable que si `email_verified === true`.",
-                            "**Facebook** — Graph API avec `appsecret_proof` et vérification `debug_token`. L'e-mail n'est jamais considéré comme vérifié, sauf si vous définissez `trustEmail: true`.",
-                            "**X (Twitter)** — portée `users.read tweet.read offline.access`. Aucun e-mail n'est renvoyé : un compte X n'est donc jamais rattaché par e-mail.",
+                            "**Google**  portée `openid email profile`, `prompt=select_account`. L'id_token est vérifié avec les JWKS de Google (RS256, émetteur, `aud = clientId`). L'e-mail n'est considéré comme fiable que si `email_verified === true`.",
+                            "**Facebook**  Graph API avec `appsecret_proof` et vérification `debug_token`. L'e-mail n'est jamais considéré comme vérifié, sauf si vous définissez `trustEmail: true`.",
+                            "**X (Twitter)**  portée `users.read tweet.read offline.access`. Aucun e-mail n'est renvoyé : un compte X n'est donc jamais rattaché par e-mail.",
                         ],
                     },
                 ],

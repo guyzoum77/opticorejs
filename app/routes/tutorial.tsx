@@ -12,7 +12,7 @@ export function loader({ params }: Route.LoaderArgs) {
 export function meta({ loaderData }: Route.MetaArgs) {
     const step = findTutorialStep(loaderData?.slug);
     const title = step ? `${step.number}. ${step.content.en.title}` : "Tutorial";
-    return [{ title: `${title} — OptiCoreJS Tutorial` }];
+    return [{ title: `${title} OptiCoreJS Tutorial` }];
 }
 
 export default function TutorialRoute({ loaderData }: Route.ComponentProps) {

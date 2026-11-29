@@ -205,12 +205,12 @@ export const environmentDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`appHost` / `appPort` ← `APP_HOST` / `APP_PORT` — mandatory for the web server.",
+                            "`appHost` / `appPort` ← `APP_HOST` / `APP_PORT` mandatory for the web server.",
                             "`apiVersion` ← `API_VERSION`.",
-                            "`defaultLocal` ← `DEFAULT_LOCAL_LANG` — `en` or `fr`.",
+                            "`defaultLocal` ← `DEFAULT_LOCAL_LANG` `en` or `fr`.",
                             "`nodeEnv` ← `NODE_ENV`.",
                             "`corsOptions` ← `CORS_OPTIONS`.",
-                            "`PROTOCOL_TRANSFER` — `http` or `https`, used to build the URLs shown in the logs.",
+                            "`PROTOCOL_TRANSFER` `http` or `https`, used to build the URLs shown in the logs.",
                         ],
                     },
                     { kind: "h3", text: "Database" },
@@ -218,7 +218,7 @@ export const environmentDoc: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`dataBaseHost`, `dataBasePort`, `dataBaseUser`, `dataBasePassword`, `dataBaseName` ← `DATA_BASE_HOST`, `DATA_BASE_PORT`, `DATA_BASE_USER`, `DATA_BASE_PASSWORD`, `DATA_BASE_NAME`.",
-                            "`argumentsDatabaseConnection` ← `ARGUMENTS_DATABASE_CONNECTION` — extra query string appended to the MySQL URL.",
+                            "`argumentsDatabaseConnection` ← `ARGUMENTS_DATABASE_CONNECTION` extra query string appended to the MySQL URL.",
                             "`urlConnection` ← `URL_CONNECTION`.",
                         ],
                     },
@@ -226,9 +226,9 @@ export const environmentDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`LOG_ENVIRONMENT_FILE_ENABLED`, `LOG_ENVIRONMENT_FILE_ROTATE`, `LOG_ENVIRONMENT_FILE_MAX_SIZE`, `LOG_ENVIRONMENT_CONSOLE_ENABLED`, `LOG_ENVIRONMENT_REMOTE_ENDPOINT` and the `LOG_ENVIRONMENT_LOG_LEVEL_*` flags — logger transports and levels.",
-                            "`HMR_ENABLED`, `HMR_DEBOUNCE_MS` (500), `HMR_MAX_RESTARTS` (5), `HMR_AUTO_RESTART`, `HMR_WATCH_PATTERNS`, `HMR_IGNORE_PATTERNS` — hot reload of the web app.",
-                            "`profileWebToolbar` ← `PROFILE_WEB_TOOL_BAR` — web debug toolbar.",
+                            "`LOG_ENVIRONMENT_FILE_ENABLED`, `LOG_ENVIRONMENT_FILE_ROTATE`, `LOG_ENVIRONMENT_FILE_MAX_SIZE`, `LOG_ENVIRONMENT_CONSOLE_ENABLED`, `LOG_ENVIRONMENT_REMOTE_ENDPOINT` and the `LOG_ENVIRONMENT_LOG_LEVEL_*` flags logger transports and levels.",
+                            "`HMR_ENABLED`, `HMR_DEBOUNCE_MS` (500), `HMR_MAX_RESTARTS` (5), `HMR_AUTO_RESTART`, `HMR_WATCH_PATTERNS`, `HMR_IGNORE_PATTERNS` hot reload of the web app.",
+                            "`profileWebToolbar` ← `PROFILE_WEB_TOOL_BAR` web debug toolbar.",
                         ],
                     },
                     { kind: "h3", text: "Authentication" },
@@ -250,7 +250,7 @@ export const environmentDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Authentication settings must never be \"roughly right\". `parseAuthEnvironment(env)` validates them strictly and fails fast at startup — " +
+                            "Authentication settings must never be \"roughly right\". `parseAuthEnvironment(env)` validates them strictly and fails fast at startup " +
                             "a perfect fit for the `guards` of the web app configuration.",
                     },
                     { kind: "code", tabs: ["auth.env.ts", ".env"], codes: [authParse, authEnvFile] },
@@ -370,12 +370,12 @@ export const environmentDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`appHost` / `appPort` ← `APP_HOST` / `APP_PORT` — obligatoires pour le serveur web.",
+                            "`appHost` / `appPort` ← `APP_HOST` / `APP_PORT` obligatoires pour le serveur web.",
                             "`apiVersion` ← `API_VERSION`.",
-                            "`defaultLocal` ← `DEFAULT_LOCAL_LANG` — `en` ou `fr`.",
+                            "`defaultLocal` ← `DEFAULT_LOCAL_LANG` `en` ou `fr`.",
                             "`nodeEnv` ← `NODE_ENV`.",
                             "`corsOptions` ← `CORS_OPTIONS`.",
-                            "`PROTOCOL_TRANSFER` — `http` ou `https`, sert à construire les URL affichées dans les logs.",
+                            "`PROTOCOL_TRANSFER` `http` ou `https`, sert à construire les URL affichées dans les logs.",
                         ],
                     },
                     { kind: "h3", text: "Base de données" },
@@ -383,7 +383,7 @@ export const environmentDoc: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`dataBaseHost`, `dataBasePort`, `dataBaseUser`, `dataBasePassword`, `dataBaseName` ← `DATA_BASE_HOST`, `DATA_BASE_PORT`, `DATA_BASE_USER`, `DATA_BASE_PASSWORD`, `DATA_BASE_NAME`.",
-                            "`argumentsDatabaseConnection` ← `ARGUMENTS_DATABASE_CONNECTION` — query string ajoutée à l'URL MySQL.",
+                            "`argumentsDatabaseConnection` ← `ARGUMENTS_DATABASE_CONNECTION` query string ajoutée à l'URL MySQL.",
                             "`urlConnection` ← `URL_CONNECTION`.",
                         ],
                     },
@@ -391,9 +391,9 @@ export const environmentDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`LOG_ENVIRONMENT_FILE_ENABLED`, `LOG_ENVIRONMENT_FILE_ROTATE`, `LOG_ENVIRONMENT_FILE_MAX_SIZE`, `LOG_ENVIRONMENT_CONSOLE_ENABLED`, `LOG_ENVIRONMENT_REMOTE_ENDPOINT` et les drapeaux `LOG_ENVIRONMENT_LOG_LEVEL_*` — sorties et niveaux du logger.",
-                            "`HMR_ENABLED`, `HMR_DEBOUNCE_MS` (500), `HMR_MAX_RESTARTS` (5), `HMR_AUTO_RESTART`, `HMR_WATCH_PATTERNS`, `HMR_IGNORE_PATTERNS` — rechargement à chaud de l'application web.",
-                            "`profileWebToolbar` ← `PROFILE_WEB_TOOL_BAR` — barre de debug web.",
+                            "`LOG_ENVIRONMENT_FILE_ENABLED`, `LOG_ENVIRONMENT_FILE_ROTATE`, `LOG_ENVIRONMENT_FILE_MAX_SIZE`, `LOG_ENVIRONMENT_CONSOLE_ENABLED`, `LOG_ENVIRONMENT_REMOTE_ENDPOINT` et les drapeaux `LOG_ENVIRONMENT_LOG_LEVEL_*` sorties et niveaux du logger.",
+                            "`HMR_ENABLED`, `HMR_DEBOUNCE_MS` (500), `HMR_MAX_RESTARTS` (5), `HMR_AUTO_RESTART`, `HMR_WATCH_PATTERNS`, `HMR_IGNORE_PATTERNS` rechargement à chaud de l'application web.",
+                            "`profileWebToolbar` ← `PROFILE_WEB_TOOL_BAR` barre de debug web.",
                         ],
                     },
                     { kind: "h3", text: "Authentification" },
@@ -415,7 +415,7 @@ export const environmentDoc: ModuleDocI18n = {
                     {
                         kind: "p",
                         text:
-                            "Les réglages d'authentification ne doivent jamais être « à peu près justes ». `parseAuthEnvironment(env)` les valide strictement et échoue dès le démarrage — " +
+                            "Les réglages d'authentification ne doivent jamais être « à peu près justes ». `parseAuthEnvironment(env)` les valide strictement et échoue dès le démarrage " +
                             "idéal dans les `guards` de la configuration de l'application web.",
                     },
                     { kind: "code", tabs: ["auth.env.ts", ".env"], codes: [authParse, authEnvFile] },

@@ -192,7 +192,7 @@ export const databasesDoc: ModuleDocI18n = {
     en: {
         title: "Database drivers",
         lede:
-            "OptiCoreJS ships three thin, safe drivers — PostgreSQL, MySQL and MongoDB — with translated connection logs and query builders that " +
+            "OptiCoreJS ships three thin, safe drivers : PostgreSQL, MySQL and MongoDB with translated connection logs and query builders that " +
             "parameterise every value. They live in the infrastructure layer, behind your repository ports.",
         packages: ["opticore-postgres", "opticore-mysqldb", "opticore-mongodb"],
         sections: [
@@ -212,7 +212,7 @@ export const databasesDoc: ModuleDocI18n = {
                         title: "Driver or ORM?",
                         text:
                             "Use a driver when you want plain SQL/queries, full control and no schema layer. If you prefer models, relations and migrations, " +
-                            "generate them with the ORM Orchestrator (Prisma, TypeORM, Drizzle, MikroORM, Sequelize) — both approaches fit behind the same repository ports.",
+                            "generate them with the ORM Orchestrator (Prisma, TypeORM, Drizzle, MikroORM, Sequelize) both approaches fit behind the same repository ports.",
                     },
                 ],
             },
@@ -229,10 +229,10 @@ export const databasesDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`connection()` — checks the connection and logs it (known errors such as wrong password, unknown database or refused connection are translated, credentials masked).",
-                            "`getConnection()` — returns the pool (a postgres.js `sql` tag).",
-                            "`transaction(cb)` — runs `cb(tx)` inside `BEGIN`; commit on success, rollback on error.",
-                            "`closeConnection()` — closes the pool.",
+                            "`connection()` checks the connection and logs it (known errors such as wrong password, unknown database or refused connection are translated, credentials masked).",
+                            "`getConnection()` returns the pool (a postgres.js `sql` tag).",
+                            "`transaction(cb)` runs `cb(tx)` inside `BEGIN`; commit on success, rollback on error.",
+                            "`closeConnection()` closes the pool.",
                         ],
                     },
                     { kind: "h3", id: "postgres-query-builder", text: "Query builder" },
@@ -242,7 +242,7 @@ export const databasesDoc: ModuleDocI18n = {
                         items: [
                             "Filters: `where(col, value)`, `where(col, op, value)` with `= != <> > >= < <= like ilike \"not like\"`, `orWhere`, `whereIn`, `whereNotIn`, `whereBetween`, `whereNull`, `whereNotNull`, `like(col, pattern, caseInsensitive)`, `whereRaw(fragment, params)` with `?` placeholders.",
                             "Shape: `select(cols)`, `orderBy(col, \"ASC\" | \"DESC\")`, `limit(n)`, `offset(n)`.",
-                            "Execution: `execute`, `first`, `count`, `exists`, `insert`, `insertMany`, `update`, `delete` — each one takes the pool or a transaction.",
+                            "Execution: `execute`, `first`, `count`, `exists`, `insert`, `insertMany`, `update`, `delete` each one takes the pool or a transaction.",
                             "Config: `defaultLimit` (10), `maxLimit` (1000), `validateFields` (whitelist of columns).",
                         ],
                     },
@@ -283,7 +283,7 @@ export const databasesDoc: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`findAll(table, { where?, take?, skip?, orderBy? })`, `findOne(table, options)`, `findUnique(table, where)`.",
-                            "`create(table, data)` — inserts then reads the row back by `id` (auto-increment `id` column expected).",
+                            "`create(table, data)` inserts then reads the row back by `id` (auto-increment `id` column expected).",
                             "`update(table, where, data)` returns the updated rows; `delete(table, where)` returns `affectedRows`.",
                             "`where` accepts a scalar (equality), `null` (IS NULL) or `{ equals, contains, gt, gte, lt, lte, in, notIn }`; conditions are combined with AND.",
                         ],
@@ -354,7 +354,7 @@ export const databasesDoc: ModuleDocI18n = {
     fr: {
         title: "Drivers de base de données",
         lede:
-            "OptiCoreJS fournit trois drivers légers et sûrs — PostgreSQL, MySQL et MongoDB — avec des logs de connexion traduits et des query builders qui " +
+            "OptiCoreJS fournit trois drivers légers et sûrs PostgreSQL, MySQL et MongoDB avec des logs de connexion traduits et des query builders qui " +
             "paramètrent chaque valeur. Ils vivent dans la couche infrastructure, derrière vos ports de repository.",
         packages: ["opticore-postgres", "opticore-mysqldb", "opticore-mongodb"],
         sections: [
@@ -374,7 +374,7 @@ export const databasesDoc: ModuleDocI18n = {
                         title: "Driver ou ORM ?",
                         text:
                             "Choisissez un driver si vous voulez du SQL / des requêtes simples, un contrôle total et aucune couche de schéma. Si vous préférez des modèles, des relations et des migrations, " +
-                            "générez-les avec l'ORM Orchestrator (Prisma, TypeORM, Drizzle, MikroORM, Sequelize) — les deux approches se placent derrière les mêmes ports de repository.",
+                            "générez-les avec l'ORM Orchestrator (Prisma, TypeORM, Drizzle, MikroORM, Sequelize) les deux approches se placent derrière les mêmes ports de repository.",
                     },
                 ],
             },
@@ -391,10 +391,10 @@ export const databasesDoc: ModuleDocI18n = {
                     {
                         kind: "list",
                         items: [
-                            "`connection()` — vérifie la connexion et la journalise (les erreurs connues comme un mauvais mot de passe, une base inconnue ou une connexion refusée sont traduites, les identifiants masqués).",
-                            "`getConnection()` — renvoie le pool (un tag `sql` de postgres.js).",
-                            "`transaction(cb)` — exécute `cb(tx)` dans un `BEGIN` ; commit en cas de succès, rollback en cas d'erreur.",
-                            "`closeConnection()` — ferme le pool.",
+                            "`connection()` vérifie la connexion et la journalise (les erreurs connues comme un mauvais mot de passe, une base inconnue ou une connexion refusée sont traduites, les identifiants masqués).",
+                            "`getConnection()` renvoie le pool (un tag `sql` de postgres.js).",
+                            "`transaction(cb)` exécute `cb(tx)` dans un `BEGIN` ; commit en cas de succès, rollback en cas d'erreur.",
+                            "`closeConnection()` ferme le pool.",
                         ],
                     },
                     { kind: "h3", id: "postgres-query-builder", text: "Query builder" },
@@ -404,7 +404,7 @@ export const databasesDoc: ModuleDocI18n = {
                         items: [
                             "Filtres : `where(col, value)`, `where(col, op, value)` avec `= != <> > >= < <= like ilike \"not like\"`, `orWhere`, `whereIn`, `whereNotIn`, `whereBetween`, `whereNull`, `whereNotNull`, `like(col, pattern, caseInsensitive)`, `whereRaw(fragment, params)` avec des marqueurs `?`.",
                             "Forme : `select(cols)`, `orderBy(col, \"ASC\" | \"DESC\")`, `limit(n)`, `offset(n)`.",
-                            "Exécution : `execute`, `first`, `count`, `exists`, `insert`, `insertMany`, `update`, `delete` — chacune prend le pool ou une transaction.",
+                            "Exécution : `execute`, `first`, `count`, `exists`, `insert`, `insertMany`, `update`, `delete` chacune prend le pool ou une transaction.",
                             "Config : `defaultLimit` (10), `maxLimit` (1000), `validateFields` (liste blanche de colonnes).",
                         ],
                     },
@@ -445,7 +445,7 @@ export const databasesDoc: ModuleDocI18n = {
                         kind: "list",
                         items: [
                             "`findAll(table, { where?, take?, skip?, orderBy? })`, `findOne(table, options)`, `findUnique(table, where)`.",
-                            "`create(table, data)` — insère puis relit la ligne par son `id` (colonne `id` auto-incrémentée attendue).",
+                            "`create(table, data)` insère puis relit la ligne par son `id` (colonne `id` auto-incrémentée attendue).",
                             "`update(table, where, data)` renvoie les lignes mises à jour ; `delete(table, where)` renvoie `affectedRows`.",
                             "`where` accepte un scalaire (égalité), `null` (IS NULL) ou `{ equals, contains, gt, gte, lt, lte, in, notIn }` ; les conditions sont combinées par AND.",
                         ],

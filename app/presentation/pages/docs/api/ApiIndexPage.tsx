@@ -36,7 +36,7 @@ export function ApiIndexPage() {
                                 <Link to={"/api/" + p.slug} viewTransition style={{ color: "var(--accent)" }}>
                                     <code>{p.name}</code>
                                 </Link>{" "}
-                                — <RichText text={p.summary[lang] ?? p.summary.en} />
+                                <RichText text={p.summary[lang] ?? p.summary.en} />
                             </li>
                         ))}
                     </ul>
