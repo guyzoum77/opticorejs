@@ -1,7 +1,7 @@
 // Home page and introduction: aligned with the documentation (built server bundle, like react-router-serve).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequestHandler } from "react-router";
 
 const build = await import("../build/server/index.js");
@@ -32,6 +32,7 @@ test("every internal link of the home page leads to an existing page", async () 
     const links = new Set([...html.matchAll(/href="(\/[^"#]*)(#[^"]*)?"/g)].map((m) => m[1]));
     for (const link of links) {
         if (link.startsWith("/assets/")) continue;
+        if (existsSync(new URL(`../public${link}`, import.meta.url))) continue;
         assert.equal((await get(link)).status, 200, link);
     }
 });

@@ -19,7 +19,7 @@ export function TopNav({ active, onSearch }: TopNavProps) {
             <div className="nav-inner">
                 <div className="brand">
                     <Link to="/" viewTransition className="brand-link">
-                        <img src="/assets/opticorejs-logo.png" alt="" className="brand-logo" />
+                        <img src="/logo/logo_truite_pro_hexagone_png.png" alt="" className="brand-logo" />
                         <span className="brand-name">
                             OptiCore<b>JS</b>
                         </span>

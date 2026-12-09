@@ -638,7 +638,7 @@ export function Landing() {
                 <div className="footer-inner">
                     <div className="footer-brand">
                         <div className="brand">
-                            <img src="/assets/opticorejs-logo.png" alt="" className="brand-logo" />
+                            <img src="/logo/logo_truite_pro_hexagone_png.png" alt="" className="brand-logo" />
                             <span className="brand-name">
                                 OptiCore<b>JS</b>
                             </span>

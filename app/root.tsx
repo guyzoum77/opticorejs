@@ -25,7 +25,8 @@ export const headers: Route.HeadersFunction = () => ({
 });
 
 export const links: Route.LinksFunction = () => [
-    { rel: "icon", href: "/assets/opticorejs-logo.png" },
+    { rel: "icon", type: "image/png", href: "/logo/logo_truite_pro_hexagone_png.png" },
+    { rel: "apple-touch-icon", href: "/logo/logo_truite_pro_hexagone_png.png" },
     { rel: "preconnect", href: "https://fonts.googleapis.com" },
     { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
     {
