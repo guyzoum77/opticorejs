@@ -63,9 +63,7 @@ export function TopNav({ active, onSearch }: TopNavProps) {
                     >
                         {t.nav_tutorial}
                     </Link>
-                    <a href="#" className="nav-link">
-                        {t.nav_master_course}
-                    </a>
+                    {/* "Master Course" (t.nav_master_course) is hidden until its page exists. */}
                 </nav>
 
                 <div className="nav-spacer" />
