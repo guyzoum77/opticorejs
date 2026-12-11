@@ -605,9 +605,7 @@ export function Landing() {
                         <div className="lbl">{t.stat_3}</div>
                     </div>
                     <div className="stat">
-                        <div className="num">
-                            en<em>/fr</em>
-                        </div>
+                        <div className="num">{t.stat_4_num}</div>
                         <div className="lbl">{t.stat_4}</div>
                     </div>
                 </div>
@@ -618,7 +616,7 @@ export function Landing() {
                 <div className="cta-band-inner">
                     <h2>
                         {t.cta_title_a}
-                        <em>{t.cta_title_em}</em>
+                        {t.cta_title_em}
                         {t.cta_title_b}
                     </h2>
                     <p>{t.cta_lede}</p>
