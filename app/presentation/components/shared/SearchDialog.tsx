@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { SEARCH_CORPUS } from "~/adapters/search/searchCorpus";
 import { useLang } from "~/application/hooks/useLang";
 import { Icon } from "./Icon";
@@ -63,10 +64,28 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
         return () => window.removeEventListener("keydown", handler);
     }, [open, filtered, focused, onClose]);
 
-    if (!open) return null;
+    // Lock the page scroll while the dialog is open; the scrollbar width is kept
+    // as padding so the page behind does not shift.
+    useEffect(() => {
+        if (!open) return;
+        const html = document.documentElement;
+        const body = document.body;
+        const scrollbar = window.innerWidth - html.clientWidth;
+        const prev = { overflow: html.style.overflow, paddingRight: body.style.paddingRight };
+        html.style.overflow = "hidden";
+        if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+        return () => {
+            html.style.overflow = prev.overflow;
+            body.style.paddingRight = prev.paddingRight;
+        };
+    }, [open]);
+
+    if (!open || typeof document === "undefined") return null;
 
     let i = -1;
-    return (
+    // Rendered in <body>: the animated page wrapper keeps a `transform`, which would
+    // make this `position: fixed` overlay scroll with the page.
+    return createPortal(
         <div className="search-overlay" onClick={onClose}>
             <div className="search-dialog" onClick={(e) => e.stopPropagation()}>
                 <div className="search-input-wrap">
@@ -124,6 +143,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
                     )}
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 }

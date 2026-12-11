@@ -1641,6 +1641,7 @@ button {
 .search-results {
     max-height: 50vh;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 8px;
 }
 .search-group-title {
