@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { useCmdK } from "~/application/hooks/useCmdK";
 import { useLang } from "~/application/hooks/useLang";
 import { useSidebarScroll } from "~/application/hooks/useSidebarScroll";
+import { type Theme, useTheme } from "~/application/hooks/useTheme";
 import { useTweaks } from "~/application/hooks/useTweaks";
 import { SearchDialog } from "~/presentation/components/shared/SearchDialog";
 import { TopNav } from "~/presentation/components/shared/TopNav";
@@ -15,7 +16,7 @@ import {
 import { renderBlock, RichText } from "../modules/ModuleDocPage";
 import { TUTORIAL_STEPS, type TutorialStep } from "./tutorialSteps";
 
-const TWEAK_DEFAULTS = { accent: "#0B5DF4", theme: "dark", density: "comfortable" };
+const TWEAK_DEFAULTS = { accent: "#0B5DF4", density: "comfortable" };
 
 function TutorialSidebar({ current }: { current: TutorialStep }) {
     const [lang, , t] = useLang();
@@ -72,11 +73,11 @@ export function TutorialPage({ step }: { step: TutorialStep }) {
     }, [doc]);
 
     const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    const [theme, setTheme] = useTheme();
     useEffect(() => {
         document.documentElement.style.setProperty("--brand", tw.accent as string);
-        document.documentElement.dataset.theme = tw.theme as string;
         document.documentElement.dataset.density = tw.density as string;
-    }, [tw.accent, tw.theme, tw.density]);
+    }, [tw.accent, tw.density]);
 
     const scrollTo = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
         const el = document.getElementById(id);
@@ -180,8 +181,8 @@ export function TutorialPage({ step }: { step: TutorialStep }) {
                 <TweakSection label="Appearance">
                     <TweakRadio
                         label="Theme"
-                        value={tw.theme as string}
-                        onChange={(v) => setTweak("theme", v)}
+                        value={theme}
+                        onChange={(v) => setTheme(v as Theme)}
                         options={[
                             { value: "dark", label: "Dark" },
                             { value: "light", label: "Light" },

@@ -1,6 +1,7 @@
 import { type MouseEvent, useEffect, useState } from "react";
 import { useCmdK } from "~/application/hooks/useCmdK";
 import { useLang } from "~/application/hooks/useLang";
+import { type Theme, useTheme } from "~/application/hooks/useTheme";
 import { useTweaks } from "~/application/hooks/useTweaks";
 import { Icon } from "~/presentation/components/shared/Icon";
 import { SearchDialog } from "~/presentation/components/shared/SearchDialog";
@@ -139,7 +140,7 @@ const container = new SContainer("en", [
 const invoiceUseCase = container.getService<InvoiceUseCase>("InvoiceUseCase");
 container.listDependencies();`;
 
-const TWEAK_DEFAULTS = { accent: "#0B5DF4", theme: "dark", density: "comfortable" };
+const TWEAK_DEFAULTS = { accent: "#0B5DF4", density: "comfortable" };
 
 export function CoreConcepts() {
     const [searchOpen, setSearchOpen] = useState(false);
@@ -174,11 +175,11 @@ export function CoreConcepts() {
     }, []);
 
     const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    const [theme, setTheme] = useTheme();
     useEffect(() => {
         document.documentElement.style.setProperty("--brand", tw.accent as string);
-        document.documentElement.dataset.theme = tw.theme as string;
         document.documentElement.dataset.density = tw.density as string;
-    }, [tw.accent, tw.theme, tw.density]);
+    }, [tw.accent, tw.density]);
 
     const scrollTo = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
         const el = document.getElementById(id);
@@ -386,8 +387,8 @@ export function CoreConcepts() {
                 <TweakSection label="Appearance">
                     <TweakRadio
                         label="Theme"
-                        value={tw.theme as string}
-                        onChange={(v) => setTweak("theme", v)}
+                        value={theme}
+                        onChange={(v) => setTheme(v as Theme)}
                         options={[
                             { value: "dark", label: "Dark" },
                             { value: "light", label: "Light" },

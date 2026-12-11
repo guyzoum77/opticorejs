@@ -10,6 +10,7 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { THEME_STORAGE_KEY } from "~/application/hooks/useTheme";
 import "./app.css";
 
 /**
@@ -37,10 +38,16 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" data-theme="dark">
+        <html lang="en" data-theme="dark" suppressHydrationWarning>
             <head>
                 <meta charSet="utf-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
+                {/* Applies the stored theme before the first paint, so a reload never flashes the default one. */}
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
+                    }}
+                />
                 <Meta />
                 <Links />
             </head>
