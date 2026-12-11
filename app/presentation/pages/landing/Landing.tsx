@@ -605,7 +605,7 @@ export function Landing() {
                         <div className="lbl">{t.stat_3}</div>
                     </div>
                     <div className="stat">
-                        <div className="num">{t.stat_4_num}</div>
+                        <div className="num">2</div>
                         <div className="lbl">{t.stat_4}</div>
                     </div>
                 </div>

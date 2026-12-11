@@ -65,8 +65,7 @@ const en: Translations = {
     stat_1: "packages in the ecosystem",
     stat_2: "ORMs handled by ORM Orchestrator",
     stat_3: "database drivers: PostgreSQL, MySQL, MongoDB",
-    stat_4_num: "Translation",
-    stat_4: "translation of messages, logs and documentation in English and French",
+    stat_4: "translation of messages, logs and documentation supported for English and French",
 
     cta_title_a: "Ship a backend you can ",
     cta_title_em: "still understand",
@@ -728,8 +727,7 @@ const fr: Translations = {
     stat_1: "packages dans l'écosystème",
     stat_2: "ORM pris en charge par ORM Orchestrator",
     stat_3: "drivers de base : PostgreSQL, MySQL, MongoDB",
-    stat_4_num: "Traductions",
-    stat_4: "traduction de messages, logs et documentation en anglais et français",
+    stat_4: "traduction de messages, logs et documentation prise en charge pour l’anglais et le français",
 
     cta_title_a: "Livrez un backend que vous ",
     cta_title_em: "comprendrez encore",
