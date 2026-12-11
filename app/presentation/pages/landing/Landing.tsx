@@ -331,7 +331,7 @@ export function Landing() {
                     <div>
                         <h1>
                             {t.hero_title_a}
-                            <em>{t.hero_title_em}</em>
+                            {t.hero_title_em}
                             {t.hero_title_b}
                         </h1>
                         <p className="lede">{t.hero_lede}</p>
@@ -405,7 +405,7 @@ export function Landing() {
                             <div className="section-eyebrow">{t.pillars_eyebrow}</div>
                             <h2>
                                 {t.pillars_title_a}
-                                <em>{t.pillars_title_em}</em>
+                                {t.pillars_title_em}
                                 {t.pillars_title_b}
                             </h2>
                         </div>
@@ -459,7 +459,7 @@ export function Landing() {
                             <div className="section-eyebrow">{t.arch_eyebrow}</div>
                             <h2>
                                 {t.arch_title_a}
-                                <em>{t.arch_title_em}</em>
+                                {t.arch_title_em}
                                 {t.arch_title_b}
                             </h2>
                         </div>

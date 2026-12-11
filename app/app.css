@@ -435,7 +435,6 @@ button {
 .btn-primary {
     background: var(--accent-strong);
     color: var(--accent-fg);
-    box-shadow: 0 8px 24px -10px var(--accent-strong);
 }
 .btn-primary:hover {
     background: var(--accent-strong-hover);
