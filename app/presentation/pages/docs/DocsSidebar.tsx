@@ -50,7 +50,7 @@ export function DocsSidebar({ activeId, onScrollTo }: DocsSidebarProps) {
             group: t.sb_features,
             path: "/docs/features",
             items: [
-                { id: "first-module", label: t.sb_first, badge: t.sb_5min },
+                { id: "first-module", label: t.sb_first },
                 { id: "structure", label: t.sb_struct },
                 { id: "running", label: t.sb_running },
                 { id: "devtools", label: t.sb_devtools },
