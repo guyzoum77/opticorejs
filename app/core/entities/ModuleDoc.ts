@@ -11,7 +11,24 @@ export type DocBlock =
     | { kind: "code"; tabs: string[]; codes: string[]; lang?: "ts" | "sh" }
     | { kind: "tree"; tabs: string[]; trees: string[] }
     | { kind: "list"; items: string[] }
-    | { kind: "callout"; title: string; text: string };
+    | { kind: "callout"; title: string; text: string }
+    | { kind: "sequence"; title: string; actors: SequenceActor[]; steps: SequenceStep[] };
+
+/** A participant of a sequence diagram, drawn as a column with a lifeline. */
+export interface SequenceActor {
+    id: string;
+    label: string;
+    /** Optional second line under the label (e.g. the class handling the calls). */
+    sub?: string;
+}
+
+/**
+ * One step of a sequence diagram: either a message between two actors
+ * (`reply` draws it dashed) or a note about what one actor does on its own.
+ */
+export type SequenceStep =
+    | { from: string; to: string; label: string; reply?: boolean }
+    | { over: string; note: string };
 
 export interface DocSection {
     id: string;

@@ -1,4 +1,4 @@
-import type { ModuleDocI18n } from "~/core/entities/ModuleDoc";
+import type { ModuleDocI18n, SequenceActor, SequenceStep } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-social-auth-provider`;
 
@@ -58,20 +58,39 @@ export const appConfig: IWebServerConfig = {
     preMiddlewares: [{ handler: oauthRouter }],
 };`;
 
-const flow = `Browser                    API (OauthRouter)                     Provider
-   │ GET /auth/google/register  │                                      │
-   │───────────────────────────▶│ code_verifier + S256 challenge       │
-   │                            │ signed state (HMAC) + cookie         │
-   │◀── 302 authorize URL ──────│ oauth_state                          │
-   │──────────────── user consents ───────────────────────────────────▶│
-   │◀──────────────── 302 /callback?code=...&state=... ────────────────│
-   │ GET /auth/google/register/callback                                │
-   │───────────────────────────▶│ check cookie == state, signature,    │
-   │                            │ expiry, one-time nonce               │
-   │                            │── code + code_verifier ─────────────▶│
-   │                            │◀─ tokens + profile ──────────────────│
-   │                            │ register or link account             │
-   │◀── 302 successUrl ─────────│ cookies access_token + refresh_token │`;
+const flowActors = (browser: string, provider: string): SequenceActor[] => [
+    { id: "browser", label: browser },
+    { id: "api", label: "API", sub: "OauthRouter" },
+    { id: "provider", label: provider, sub: "Google · Facebook · X" },
+];
+
+const flowEn: SequenceStep[] = [
+    { from: "browser", to: "api", label: "GET /auth/google/register" },
+    { over: "api", note: "code_verifier + S256 challenge, signed state (HMAC)" },
+    { from: "api", to: "browser", label: "302 authorize URL + oauth_state cookie", reply: true },
+    { from: "browser", to: "provider", label: "user consents" },
+    { from: "provider", to: "browser", label: "302 /callback?code=…&state=…", reply: true },
+    { from: "browser", to: "api", label: "GET /auth/google/register/callback" },
+    { over: "api", note: "check cookie == state, signature, expiry, one-time nonce" },
+    { from: "api", to: "provider", label: "code + code_verifier" },
+    { from: "provider", to: "api", label: "tokens + profile", reply: true },
+    { over: "api", note: "register or link the account" },
+    { from: "api", to: "browser", label: "302 successUrl + access_token, refresh_token cookies", reply: true },
+];
+
+const flowFr: SequenceStep[] = [
+    { from: "browser", to: "api", label: "GET /auth/google/register" },
+    { over: "api", note: "code_verifier + challenge S256, state signé (HMAC)" },
+    { from: "api", to: "browser", label: "302 URL d'autorisation + cookie oauth_state", reply: true },
+    { from: "browser", to: "provider", label: "l'utilisateur consent" },
+    { from: "provider", to: "browser", label: "302 /callback?code=…&state=…", reply: true },
+    { from: "browser", to: "api", label: "GET /auth/google/register/callback" },
+    { over: "api", note: "vérifie cookie == state, signature, expiration, nonce à usage unique" },
+    { from: "api", to: "provider", label: "code + code_verifier" },
+    { from: "provider", to: "api", label: "jetons + profil", reply: true },
+    { over: "api", note: "crée ou lie le compte" },
+    { from: "api", to: "browser", label: "302 successUrl + cookies access_token, refresh_token", reply: true },
+];
 
 const repositories = `import { UserEntity, type UserRepository, type IdentityRepository } from "opticore-social-auth-provider";
 import { db } from "../../../../../core/database";
@@ -184,7 +203,7 @@ export const socialAuthDoc: ModuleDocI18n = {
                 id: "flow",
                 title: "How the flow works",
                 blocks: [
-                    { kind: "code", tabs: ["flow"], codes: [flow], lang: "sh" },
+                    { kind: "sequence", title: "flow", actors: flowActors("Browser", "Provider"), steps: flowEn },
                     {
                         kind: "list",
                         items: [
@@ -339,7 +358,7 @@ export const socialAuthDoc: ModuleDocI18n = {
                 id: "flow",
                 title: "Fonctionnement du flux",
                 blocks: [
-                    { kind: "code", tabs: ["flux"], codes: [flow], lang: "sh" },
+                    { kind: "sequence", title: "flux", actors: flowActors("Navigateur", "Fournisseur"), steps: flowFr },
                     {
                         kind: "list",
                         items: [

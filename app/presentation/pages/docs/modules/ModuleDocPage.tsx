@@ -13,6 +13,7 @@ import {
     TweaksPanel,
 } from "~/presentation/components/tweaks/TweaksPanel";
 import { DocsSidebar } from "../DocsSidebar";
+import { SequenceDiagram } from "../SequenceDiagram";
 import { SyntaxCodeBlock } from "../SyntaxCodeBlock";
 import { TreeBlock } from "../TreeBlock";
 import { findModulePage, MODULE_PAGES } from "./modulePages";
@@ -57,6 +58,15 @@ export function renderBlock(block: DocBlock, key: number): ReactNode {
             );
         case "tree":
             return <TreeBlock key={key} tabs={block.tabs} trees={block.trees} />;
+        case "sequence":
+            return (
+                <SequenceDiagram
+                    key={key}
+                    title={block.title}
+                    actors={block.actors}
+                    steps={block.steps}
+                />
+            );
         case "list":
             return (
                 <ul key={key}>
