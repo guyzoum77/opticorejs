@@ -1,4 +1,4 @@
-import type { ModuleDocI18n, SequenceActor, SequenceStep } from "~/core/entities/ModuleDoc";
+import type { FlowDiagram, FlowNode, ModuleDocI18n } from "~/core/entities/ModuleDoc";
 
 const install = `npm install opticore-social-auth-provider`;
 
@@ -58,39 +58,149 @@ export const appConfig: IWebServerConfig = {
     preMiddlewares: [{ handler: oauthRouter }],
 };`;
 
-const flowActors = (browser: string, provider: string): SequenceActor[] => [
-    { id: "browser", label: browser },
-    { id: "api", label: "API", sub: "OauthRouter" },
-    { id: "provider", label: provider, sub: "Google · Facebook · X" },
-];
+/** Texts of the OAuth flow diagram, so the layout below is shared by both languages. */
+interface FlowTexts {
+    title: string;
+    lanes: [string, string, string];
+    group: string;
+    nodes: Record<
+        "browser" | "error" | "signedIn" | "register" | "nonce" | "account" | "callback" | "guard" | "consent" | "token",
+        [string, string]
+    >;
+    labels: Record<"register" | "authorize" | "code" | "consume" | "exchange" | "tokens" | "cookies" | "invalid", string>;
+    captions: string[];
+}
 
-const flowEn: SequenceStep[] = [
-    { from: "browser", to: "api", label: "GET /auth/google/register" },
-    { over: "api", note: "code_verifier + S256 challenge, signed state (HMAC)" },
-    { from: "api", to: "browser", label: "302 authorize URL + oauth_state cookie", reply: true },
-    { from: "browser", to: "provider", label: "user consents" },
-    { from: "provider", to: "browser", label: "302 /callback?code=…&state=…", reply: true },
-    { from: "browser", to: "api", label: "GET /auth/google/register/callback" },
-    { over: "api", note: "check cookie == state, signature, expiry, one-time nonce" },
-    { from: "api", to: "provider", label: "code + code_verifier" },
-    { from: "provider", to: "api", label: "tokens + profile", reply: true },
-    { over: "api", note: "register or link the account" },
-    { from: "api", to: "browser", label: "302 successUrl + access_token, refresh_token cookies", reply: true },
-];
+// Grid: 3 columns of 200 × 74 cards (x = 30, 280, 530), 3 lanes.
+const C = [30, 280, 530];
+const W = 200;
+const H = 74;
 
-const flowFr: SequenceStep[] = [
-    { from: "browser", to: "api", label: "GET /auth/google/register" },
-    { over: "api", note: "code_verifier + challenge S256, state signé (HMAC)" },
-    { from: "api", to: "browser", label: "302 URL d'autorisation + cookie oauth_state", reply: true },
-    { from: "browser", to: "provider", label: "l'utilisateur consent" },
-    { from: "provider", to: "browser", label: "302 /callback?code=…&state=…", reply: true },
-    { from: "browser", to: "api", label: "GET /auth/google/register/callback" },
-    { over: "api", note: "vérifie cookie == state, signature, expiration, nonce à usage unique" },
-    { from: "api", to: "provider", label: "code + code_verifier" },
-    { from: "provider", to: "api", label: "jetons + profil", reply: true },
-    { over: "api", note: "crée ou lie le compte" },
-    { from: "api", to: "browser", label: "302 successUrl + cookies access_token, refresh_token", reply: true },
-];
+function oauthFlow(t: FlowTexts): FlowDiagram {
+    const node = (
+        id: keyof FlowTexts["nodes"],
+        col: number,
+        y: number,
+        tone: FlowNode["tone"],
+        icon: FlowNode["icon"]
+    ): FlowNode => ({ id, label: t.nodes[id][0], sub: t.nodes[id][1], tone, icon, x: C[col], y, w: W, h: H });
+
+    return {
+        title: t.title,
+        width: 850,
+        height: 632,
+        lanes: [
+            { label: t.lanes[0], x: 10, y: 10, w: 740, h: 140 },
+            { label: t.lanes[1], x: 10, y: 172, w: 740, h: 288 },
+            { label: t.lanes[2], x: 10, y: 482, w: 740, h: 140 },
+        ],
+        groups: [{ label: t.group, tone: "red", x: 266, y: 352, w: 478, h: 100 }],
+        nodes: [
+            node("browser", 0, 58, "gray", "external"),
+            node("error", 1, 58, "red", "shield"),
+            node("signedIn", 2, 58, "green", "code"),
+            node("register", 0, 222, "teal", "window"),
+            node("nonce", 1, 222, "purple", "database"),
+            node("account", 2, 222, "green", "code"),
+            node("callback", 1, 366, "teal", "window"),
+            node("guard", 2, 366, "red", "shield"),
+            node("consent", 0, 530, "orange", "cloud"),
+            node("token", 2, 530, "orange", "cloud"),
+        ],
+        edges: [
+            { from: "browser", to: "register", points: [[130, 132], [130, 222]], tone: "teal", label: t.labels.register, caption: t.captions[0] },
+            { from: "register", to: "nonce", points: [[230, 259], [280, 259]], tone: "purple", dashed: true, caption: t.captions[1] },
+            { from: "register", to: "consent", points: [[130, 296], [130, 530]], tone: "teal", label: t.labels.authorize, caption: t.captions[2] },
+            { from: "consent", to: "callback", points: [[230, 567], [380, 567], [380, 440]], tone: "orange", label: t.labels.code, caption: t.captions[3] },
+            { from: "callback", to: "guard", points: [[480, 403], [530, 403]], tone: "gray", caption: t.captions[4] },
+            { from: "callback", to: "nonce", points: [[380, 366], [380, 296]], tone: "purple", dashed: true, label: t.labels.consume, labelAt: [380, 318], caption: t.captions[5] },
+            { from: "guard", to: "token", points: [[630, 440], [630, 530]], tone: "teal", label: t.labels.exchange, caption: t.captions[6] },
+            { from: "token", to: "account", points: [[730, 567], [776, 567], [776, 259], [730, 259]], tone: "orange", label: t.labels.tokens, labelAt: [776, 330], caption: t.captions[7] },
+            { from: "account", to: "signedIn", points: [[630, 222], [630, 132]], tone: "green", label: t.labels.cookies, caption: t.captions[8] },
+            { from: "guard", to: "error", points: [[560, 366], [560, 330], [505, 330], [505, 160], [380, 160], [380, 132]], tone: "red", dashed: true, label: t.labels.invalid, labelAt: [440, 160], caption: t.captions[9] },
+        ],
+    };
+}
+
+const flowEn = oauthFlow({
+    title: "oauth flow",
+    lanes: ["01 / Client", "02 / API · OauthRouter", "03 / OAuth provider"],
+    group: "Anti-CSRF checks",
+    nodes: {
+        browser: ["Browser", "Sign in with Google"],
+        error: ["Error page", "errorUrl"],
+        signedIn: ["Signed in", "successUrl"],
+        register: ["GET /register", "PKCE + signed state"],
+        nonce: ["Nonce store", "one-time verifier"],
+        account: ["Account", "register or link"],
+        callback: ["GET /callback", "code + state"],
+        guard: ["State check", "HMAC · expiry · nonce"],
+        consent: ["Consent screen", "Google · Facebook · X"],
+        token: ["Token endpoint", "tokens + profile"],
+    },
+    labels: {
+        register: "GET /register",
+        authorize: "302 authorize",
+        code: "code + state",
+        consume: "consume",
+        exchange: "code + verifier",
+        tokens: "tokens + profile",
+        cookies: "set cookies",
+        invalid: "invalid?",
+    },
+    captions: [
+        "The browser calls `GET /auth/google/register`.",
+        "The router creates the PKCE `code_verifier` and keeps it in the nonce store.",
+        "302 to the provider's authorize URL with the S256 challenge and a signed `state`; the `oauth_state` cookie is set.",
+        "Once the user consents, the provider redirects to `/callback` with `code` and `state`.",
+        "The callback checks cookie == `state`, the HMAC signature, the provider and the expiry.",
+        "The nonce is consumed: a `state` can be used only once.",
+        "The code is exchanged with the `code_verifier` at the provider's token endpoint.",
+        "With the tokens and the profile, the account is registered or linked.",
+        "`access_token` and `refresh_token` cookies are set, then 302 to `successUrl`.",
+        "Any failure calls `onError(error, { provider, step })`, then redirects to `errorUrl`.",
+    ],
+});
+
+const flowFr = oauthFlow({
+    title: "flux oauth",
+    lanes: ["01 / Client", "02 / API · OauthRouter", "03 / Fournisseur OAuth"],
+    group: "Contrôles anti-CSRF",
+    nodes: {
+        browser: ["Navigateur", "connexion Google"],
+        error: ["Page d'erreur", "errorUrl"],
+        signedIn: ["Connecté", "successUrl"],
+        register: ["GET /register", "PKCE + state signé"],
+        nonce: ["Nonce store", "verifier à usage unique"],
+        account: ["Compte", "création ou liaison"],
+        callback: ["GET /callback", "code + state"],
+        guard: ["Contrôle state", "HMAC · délai · nonce"],
+        consent: ["Consentement", "Google · Facebook · X"],
+        token: ["Endpoint token", "jetons + profil"],
+    },
+    labels: {
+        register: "GET /register",
+        authorize: "302 authorize",
+        code: "code + state",
+        consume: "consomme",
+        exchange: "code + verifier",
+        tokens: "jetons + profil",
+        cookies: "cookies",
+        invalid: "invalide ?",
+    },
+    captions: [
+        "Le navigateur appelle `GET /auth/google/register`.",
+        "Le routeur crée le `code_verifier` PKCE et le garde dans le nonce store.",
+        "302 vers l'URL d'autorisation du fournisseur avec le challenge S256 et un `state` signé ; le cookie `oauth_state` est posé.",
+        "Après le consentement, le fournisseur redirige vers `/callback` avec `code` et `state`.",
+        "Le callback vérifie cookie == `state`, la signature HMAC, le fournisseur et l'expiration.",
+        "Le nonce est consommé : un `state` ne sert qu'une fois.",
+        "Le code est échangé avec le `code_verifier` auprès de l'endpoint token du fournisseur.",
+        "Avec les jetons et le profil, le compte est créé ou lié.",
+        "Les cookies `access_token` et `refresh_token` sont posés, puis 302 vers `successUrl`.",
+        "Toute erreur appelle `onError(error, { provider, step })`, puis redirige vers `errorUrl`.",
+    ],
+});
 
 const repositories = `import { UserEntity, type UserRepository, type IdentityRepository } from "opticore-social-auth-provider";
 import { db } from "../../../../../core/database";
@@ -203,7 +313,7 @@ export const socialAuthDoc: ModuleDocI18n = {
                 id: "flow",
                 title: "How the flow works",
                 blocks: [
-                    { kind: "sequence", title: "flow", actors: flowActors("Browser", "Provider"), steps: flowEn },
+                    { kind: "flow", diagram: flowEn },
                     {
                         kind: "list",
                         items: [
@@ -358,7 +468,7 @@ export const socialAuthDoc: ModuleDocI18n = {
                 id: "flow",
                 title: "Fonctionnement du flux",
                 blocks: [
-                    { kind: "sequence", title: "flux", actors: flowActors("Navigateur", "Fournisseur"), steps: flowFr },
+                    { kind: "flow", diagram: flowFr },
                     {
                         kind: "list",
                         items: [

@@ -12,23 +12,68 @@ export type DocBlock =
     | { kind: "tree"; tabs: string[]; trees: string[] }
     | { kind: "list"; items: string[] }
     | { kind: "callout"; title: string; text: string }
-    | { kind: "sequence"; title: string; actors: SequenceActor[]; steps: SequenceStep[] };
-
-/** A participant of a sequence diagram, drawn as a column with a lifeline. */
-export interface SequenceActor {
-    id: string;
-    label: string;
-    /** Optional second line under the label (e.g. the class handling the calls). */
-    sub?: string;
-}
+    | { kind: "flow"; diagram: FlowDiagram };
 
 /**
- * One step of a sequence diagram: either a message between two actors
- * (`reply` draws it dashed) or a note about what one actor does on its own.
+ * Architecture / flow diagram: numbered lanes holding components (nodes),
+ * dashed sub-groups, and orthogonal edges. Coordinates are in the SVG
+ * `viewBox` space (`width` × `height`).
  */
-export type SequenceStep =
-    | { from: string; to: string; label: string; reply?: boolean }
-    | { over: string; note: string };
+export interface FlowDiagram {
+    title: string;
+    width: number;
+    height: number;
+    lanes: FlowLane[];
+    groups?: FlowGroup[];
+    nodes: FlowNode[];
+    edges: FlowEdge[];
+}
+
+export type FlowTone = "gray" | "teal" | "green" | "red" | "orange" | "purple";
+export type FlowIcon = "external" | "window" | "code" | "shield" | "list" | "cloud" | "database";
+
+export interface FlowLane {
+    label: string;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+}
+
+export interface FlowGroup {
+    label: string;
+    tone: FlowTone;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+}
+
+export interface FlowNode {
+    id: string;
+    label: string;
+    sub: string;
+    tone: FlowTone;
+    icon: FlowIcon;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+}
+
+export interface FlowEdge {
+    from: string;
+    to: string;
+    /** Polyline from the source side to the target side; corners are rounded. */
+    points: [number, number][];
+    tone: FlowTone;
+    dashed?: boolean;
+    label?: string;
+    /** Centre of the label pill; defaults to the middle of the longest segment. */
+    labelAt?: [number, number];
+    /** Sentence shown under the diagram when the animation reaches this edge. Edges without one are not played. */
+    caption?: string;
+}
 
 export interface DocSection {
     id: string;

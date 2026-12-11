@@ -1260,23 +1260,93 @@ button {
     overflow-x: auto;
 }
 
-/* ---------- Animated sequence diagram ---------- */
-.seq {
-    background: var(--bg-code);
+/* ---------- Flow / architecture diagram ---------- */
+.flowd {
+    /* Dark theme (default). */
+    --fd-bg: #06101f;
+    --fd-grid: rgba(143, 180, 250, 0.055);
+    --fd-lane-fill: rgba(99, 151, 248, 0.045);
+    --fd-lane-line: rgba(143, 180, 250, 0.22);
+    --fd-lane-text: #91a6c6;
+    --fd-lane-solid: #0a1527;
+    --fd-title: #e7effe;
+    --fd-sub: #8d9cb6;
+    --fd-pill: #0a1729;
+    --fd-gray: #8f9aab;
+    --fd-gray-fill: #111a29;
+    --fd-teal: #56b6c6;
+    --fd-teal-fill: #0a2130;
+    --fd-green: #52b48d;
+    --fd-green-fill: #0b2320;
+    --fd-red: #e2728b;
+    --fd-red-fill: #29111e;
+    --fd-orange: #e39654;
+    --fd-orange-fill: #281a0f;
+    --fd-purple: #9b84f2;
+    --fd-purple-fill: #1a1535;
+
+    margin: 24px 0;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    margin: 20px 0;
+    border-radius: 12px;
     overflow: hidden;
+    background: var(--fd-bg);
 }
-.seq-controls {
+[data-theme="light"] .flowd {
+    --fd-bg: #f8fafc;
+    --fd-grid: #e9eef3;
+    --fd-lane-fill: rgba(222, 233, 241, 0.5);
+    --fd-lane-line: #b7cbd9;
+    --fd-lane-text: #4b5b6b;
+    --fd-lane-solid: #ebf1f6;
+    --fd-title: #1f2530;
+    --fd-sub: #5f6b78;
+    --fd-pill: #ffffff;
+    --fd-gray: #5b6470;
+    --fd-gray-fill: #f0f1f3;
+    --fd-teal: #3a8d9b;
+    --fd-teal-fill: #edf6f8;
+    --fd-green: #3b876a;
+    --fd-green-fill: #eef5f1;
+    --fd-red: #b5475f;
+    --fd-red-fill: #f9eef1;
+    --fd-orange: #b9692d;
+    --fd-orange-fill: #fbf3eb;
+    --fd-purple: #6c4fc8;
+    --fd-purple-fill: #f3effc;
+}
+.flowd .fd-tone-gray {
+    --tl: var(--fd-gray);
+    --tf: var(--fd-gray-fill);
+}
+.flowd .fd-tone-teal {
+    --tl: var(--fd-teal);
+    --tf: var(--fd-teal-fill);
+}
+.flowd .fd-tone-green {
+    --tl: var(--fd-green);
+    --tf: var(--fd-green-fill);
+}
+.flowd .fd-tone-red {
+    --tl: var(--fd-red);
+    --tf: var(--fd-red-fill);
+}
+.flowd .fd-tone-orange {
+    --tl: var(--fd-orange);
+    --tf: var(--fd-orange-fill);
+}
+.flowd .fd-tone-purple {
+    --tl: var(--fd-purple);
+    --tf: var(--fd-purple-fill);
+}
+.flowd-controls {
     display: flex;
     align-items: center;
     gap: 2px;
     padding: 0 8px;
-    border-left: 1px solid var(--line);
     align-self: stretch;
+    border-left: 1px solid var(--line);
 }
-.seq-controls button {
+.flowd-controls button {
     display: grid;
     place-items: center;
     width: 28px;
@@ -1287,263 +1357,156 @@ button {
     color: var(--fg-dim);
     cursor: pointer;
 }
-.seq-controls button:hover:not(:disabled) {
+.flowd-controls button:hover:not(:disabled) {
     background: var(--kbd-bg);
     color: var(--fg);
 }
-.seq-controls button:disabled {
+.flowd-controls button:disabled {
     opacity: 0.35;
     cursor: default;
 }
-.seq-count {
-    min-width: 40px;
-    text-align: right;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--fg-dim);
-    font-variant-numeric: tabular-nums;
+.flowd-canvas {
+    padding: 14px;
+    overflow-x: auto;
+    background-image:
+        linear-gradient(var(--fd-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--fd-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
 }
-.seq-body {
-    padding: 22px 16px 18px;
-}
-.seq-actors {
-    display: flex;
-}
-.seq-actor {
-    flex: 1 1 0;
-    min-width: 0;
-    margin: 0 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 9px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    background: var(--bg-elev);
-    text-align: center;
-    transition:
-        border-color 0.3s,
-        background 0.3s;
-}
-.seq-actor.is-active {
-    border-color: var(--accent);
-    background: color-mix(in oklab, var(--accent) 12%, var(--bg-elev));
-}
-.seq-actor-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--fg);
-}
-.seq-actor-sub {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--fg-dim);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 100%;
-}
-.seq-lanes {
-    position: relative;
-    padding: 10px 0 6px;
-}
-.seq-lifeline {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 0;
-    border-left: 1px dashed var(--line-strong);
-    transition: border-color 0.3s;
-}
-.seq-lifeline.is-active {
-    border-left-style: solid;
-    border-left-color: color-mix(in oklab, var(--accent) 70%, transparent);
-}
-.seq-row {
-    position: relative;
+.flowd-canvas svg {
     display: block;
     width: 100%;
-    padding: 7px 0;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: opacity 0.35s;
+    min-width: 600px;
+    height: auto;
+    font-family: var(--font-mono);
 }
-.seq-row:hover {
-    background: color-mix(in oklab, var(--fg) 4%, transparent);
+.fd-lane rect {
+    fill: var(--fd-lane-fill);
+    stroke: var(--fd-lane-line);
+    stroke-width: 1.5;
 }
-.seq-row:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
+.fd-lane-title {
+    fill: var(--fd-lane-text);
+    font-size: 15px;
+    stroke: var(--fd-lane-solid);
+    stroke-width: 7px;
+    stroke-linejoin: round;
+    paint-order: stroke;
 }
-.seq-row.is-future {
-    opacity: 0.2;
+.fd-group rect {
+    fill: none;
+    stroke: var(--tl);
+    stroke-width: 1.4;
+    stroke-dasharray: 6 5;
+    opacity: 0.75;
 }
-.seq-row.is-past {
-    opacity: 0.7;
+.fd-group text {
+    fill: var(--tl);
+    font-size: 12px;
+    font-weight: 600;
 }
-.seq-msg-span {
-    display: block;
+.fd-node rect {
+    fill: var(--tf);
+    stroke: var(--tl);
+    stroke-width: 2.4;
+    transition:
+        stroke-width 0.3s,
+        filter 0.3s;
 }
-.seq-msg-label {
-    display: block;
-    padding: 0 10px 5px;
+.fd-node.is-active rect {
+    stroke-width: 3.2;
+    filter: drop-shadow(0 0 10px color-mix(in oklab, var(--tl) 55%, transparent));
+}
+.fd-icon path {
+    fill: none;
+    stroke: var(--tl);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.fd-node-title {
+    fill: var(--fd-title);
+    font-size: 17px;
+    font-weight: 600;
+}
+.fd-node-sub {
+    fill: var(--fd-sub);
+    font-size: 13px;
+}
+.fd-edge path {
+    fill: none;
+    stroke: var(--tl);
+    stroke-width: 2.4;
+    transition: stroke-width 0.3s;
+}
+.fd-edge.is-dashed path {
+    stroke-dasharray: 8 6;
+}
+.fd-edge.is-active path {
+    stroke-width: 3.2;
+}
+.fd-arrow {
+    fill: var(--tl);
+}
+/* Bright dashes running along the active edge, in the direction of the flow. */
+.fd-edge path.fd-flow {
+    stroke: var(--fd-title);
+    stroke-width: 1.6;
+    stroke-dasharray: 3 11;
+    opacity: 0.85;
+    marker-end: none;
+    animation: fd-flow 0.6s linear infinite;
+}
+.fd-packet {
+    fill: var(--tl);
+    stroke: var(--fd-bg);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 6px var(--tl));
+}
+.fd-label rect {
+    fill: var(--fd-pill);
+    stroke: color-mix(in oklab, var(--tl) 25%, transparent);
+    stroke-width: 1;
+}
+.fd-label text {
+    fill: var(--tl);
+    font-size: 12.5px;
+}
+.fd-label.is-active rect {
+    stroke: var(--tl);
+}
+.flowd-caption {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-height: 44px;
+    padding: 11px 16px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--fg-muted);
+}
+.flowd-step {
+    flex: none;
     font-family: var(--font-mono);
     font-size: 12px;
-    line-height: 1.4;
-    color: var(--fg-muted);
-    text-align: center;
-    overflow-wrap: break-word;
-}
-.seq-row.is-current .seq-msg-label {
-    color: var(--fg);
-}
-.seq-msg-line {
-    position: relative;
-    display: block;
-    height: 0;
     color: var(--accent);
-    border-top: 1.5px solid currentColor;
-    transform-origin: left center;
+    font-variant-numeric: tabular-nums;
 }
-.seq-msg.is-reply .seq-msg-line {
-    color: var(--layer-2);
-    border-top-style: dashed;
-}
-.seq-msg-line::after {
-    content: "";
-    position: absolute;
-    top: -5.75px;
-    right: -1px;
-    border-style: solid;
-    border-width: 5px 0 5px 8px;
-    border-color: transparent transparent transparent currentColor;
-}
-.seq-msg.is-reverse .seq-msg-line {
-    transform-origin: right center;
-}
-.seq-msg.is-reverse .seq-msg-line::after {
-    right: auto;
-    left: -1px;
-    border-width: 5px 8px 5px 0;
-    border-color: transparent currentColor transparent transparent;
-}
-.seq-packet {
-    position: absolute;
-    top: -4.75px;
-    left: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: currentColor;
-    box-shadow: 0 0 10px currentColor;
-    opacity: 0;
-}
-.seq-row.is-current .seq-msg-line {
-    animation: seq-draw 0.55s ease-out both;
-}
-.seq-row.is-current .seq-packet {
-    animation: seq-packet 1.3s 0.45s ease-in-out infinite;
-}
-.seq-row.is-current.is-reverse .seq-packet {
-    animation-name: seq-packet-reverse;
-}
-.seq-note-box {
-    display: block;
-    padding: 6px 10px;
-    border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent);
-    border-radius: 6px;
-    background: color-mix(in oklab, var(--accent) 7%, transparent);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    line-height: 1.45;
-    color: var(--fg-muted);
-    overflow-wrap: anywhere;
-}
-.seq-row.is-current .seq-note-box {
-    color: var(--fg);
-    border-color: var(--accent);
-    animation: seq-pop 0.35s ease-out both;
-}
-@keyframes seq-draw {
-    from {
-        transform: scaleX(0);
-    }
+@keyframes fd-flow {
     to {
-        transform: scaleX(1);
-    }
-}
-@keyframes seq-packet {
-    0% {
-        left: 0;
-        opacity: 0;
-    }
-    12%,
-    88% {
-        opacity: 1;
-    }
-    100% {
-        left: calc(100% - 8px);
-        opacity: 0;
-    }
-}
-@keyframes seq-packet-reverse {
-    0% {
-        left: calc(100% - 8px);
-        opacity: 0;
-    }
-    12%,
-    88% {
-        opacity: 1;
-    }
-    100% {
-        left: 0;
-        opacity: 0;
-    }
-}
-@keyframes seq-pop {
-    from {
-        opacity: 0;
-        transform: translateY(4px);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-@media (max-width: 640px) {
-    .seq-body {
-        padding: 18px 8px 14px;
-    }
-    .seq-actor {
-        margin: 0 4px;
-        padding: 7px 4px;
-    }
-    .seq-actor-sub {
-        display: none;
-    }
-    .seq-msg-label,
-    .seq-note-box {
-        font-size: 11px;
-    }
-    /* Notes get the width between the outer lifelines on small screens. */
-    .seq-note-box {
-        margin-left: 16.66% !important;
-        width: 66.66% !important;
+        stroke-dashoffset: -14;
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .seq-row.is-current .seq-msg-line,
-    .seq-row.is-current .seq-packet,
-    .seq-row.is-current .seq-note-box {
+    .fd-edge path.fd-flow {
         animation: none;
     }
+    .fd-packet {
+        display: none;
+    }
 }
+
 .codeblock pre::-webkit-scrollbar {
     height: 6px;
 }
