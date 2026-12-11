@@ -1,6 +1,7 @@
-import { type MouseEvent, useLayoutEffect, useRef } from "react";
+import type { MouseEvent } from "react";
 import { Link, useLocation } from "react-router";
 import { useLang } from "~/application/hooks/useLang";
+import { useSidebarScroll } from "~/application/hooks/useSidebarScroll";
 import { moduleGroups } from "./modules/modulePages";
 
 interface DocsSidebarProps {
@@ -22,33 +23,10 @@ interface SideGroup {
     items: SideItem[];
 }
 
-/**
- * Each docs page mounts its own sidebar, so its scroll offset would reset to the
- * top on every navigation. Keep it at module level so it survives remounts.
- */
-let savedScrollTop = 0;
-
 export function DocsSidebar({ activeId, onScrollTo }: DocsSidebarProps) {
     const [, , t] = useLang();
     const { pathname } = useLocation();
-    const sideRef = useRef<HTMLElement>(null);
-
-    useLayoutEffect(() => {
-        const side = sideRef.current;
-        if (!side) return;
-        side.scrollTop = savedScrollTop;
-
-        // Make sure the selected entry is visible (e.g. after a deep link or a reload).
-        const active = side.querySelector<HTMLElement>(".side-link.active, .title.active");
-        if (active) {
-            const sideBox = side.getBoundingClientRect();
-            const box = active.getBoundingClientRect();
-            if (box.top < sideBox.top || box.bottom > sideBox.bottom) {
-                side.scrollTop += box.top - sideBox.top - (sideBox.height - box.height) / 2;
-            }
-        }
-        savedScrollTop = side.scrollTop;
-    }, [pathname]);
+    const scroll = useSidebarScroll("docs");
 
     const SIDEBAR: SideGroup[] = [
         {
@@ -126,13 +104,7 @@ export function DocsSidebar({ activeId, onScrollTo }: DocsSidebarProps) {
     const normPath = pathname.replace(/\/$/, "") || "/";
 
     return (
-        <aside
-            className="docs-side"
-            ref={sideRef}
-            onScroll={(e) => {
-                savedScrollTop = e.currentTarget.scrollTop;
-            }}
-        >
+        <aside className="docs-side" {...scroll}>
             {SIDEBAR.map((group) => {
                 const groupPath = group.path.replace(/\/$/, "");
                 const isCurrent =

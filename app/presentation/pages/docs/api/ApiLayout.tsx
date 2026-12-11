@@ -2,6 +2,7 @@ import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { useCmdK } from "~/application/hooks/useCmdK";
 import { useLang } from "~/application/hooks/useLang";
+import { useSidebarScroll } from "~/application/hooks/useSidebarScroll";
 import { useTweaks } from "~/application/hooks/useTweaks";
 import { SearchDialog } from "~/presentation/components/shared/SearchDialog";
 import { TopNav } from "~/presentation/components/shared/TopNav";
@@ -30,9 +31,10 @@ function ApiSidebar() {
     const [, , t] = useLang();
     const { pathname } = useLocation();
     const normPath = pathname.replace(/\/$/, "") || "/";
+    const scroll = useSidebarScroll("api");
 
     return (
-        <aside className="docs-side">
+        <aside className="docs-side" {...scroll}>
             <div className="side-group">
                 <Link to="/api" viewTransition className={"title" + (normPath === "/api" ? " active" : "")}>
                     {t.api_title}

@@ -2,6 +2,7 @@ import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { useCmdK } from "~/application/hooks/useCmdK";
 import { useLang } from "~/application/hooks/useLang";
+import { useSidebarScroll } from "~/application/hooks/useSidebarScroll";
 import { useTweaks } from "~/application/hooks/useTweaks";
 import { SearchDialog } from "~/presentation/components/shared/SearchDialog";
 import { TopNav } from "~/presentation/components/shared/TopNav";
@@ -24,9 +25,10 @@ function RecipesSidebar() {
     const [lang, , t] = useLang();
     const { pathname } = useLocation();
     const normPath = pathname.replace(/\/$/, "") || "/";
+    const scroll = useSidebarScroll("recipes");
 
     return (
-        <aside className="docs-side">
+        <aside className="docs-side" {...scroll}>
             <div className="side-group">
                 <Link to="/recipes" viewTransition className={"title" + (normPath === "/recipes" ? " active" : "")}>
                     {t.rec_title}

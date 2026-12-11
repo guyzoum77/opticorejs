@@ -2,6 +2,7 @@ import { Fragment, type MouseEvent, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useCmdK } from "~/application/hooks/useCmdK";
 import { useLang } from "~/application/hooks/useLang";
+import { useSidebarScroll } from "~/application/hooks/useSidebarScroll";
 import { useTweaks } from "~/application/hooks/useTweaks";
 import { SearchDialog } from "~/presentation/components/shared/SearchDialog";
 import { TopNav } from "~/presentation/components/shared/TopNav";
@@ -18,9 +19,10 @@ const TWEAK_DEFAULTS = { accent: "#0B5DF4", theme: "dark", density: "comfortable
 
 function TutorialSidebar({ current }: { current: TutorialStep }) {
     const [lang, , t] = useLang();
+    const scroll = useSidebarScroll("tutorial");
 
     return (
-        <aside className="docs-side">
+        <aside className="docs-side" {...scroll}>
             <div className="side-group">
                 <Link to="/tutorial" viewTransition className="title active">
                     {t.tuto_title}
